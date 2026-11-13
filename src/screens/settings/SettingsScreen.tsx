@@ -24,7 +24,7 @@ import { switchAccount } from '@/utils/accountUtils';
 
 import { RecentSearches } from '@/screens/search/utils/recentSearches';
 import i18n from 'i18n';
-import { HELP_URL } from '@/constants/url';
+import { HELP_CENTER_URL } from '@/constants/brand';
 import { openURL } from '@/utils/urlUtils';
 
 import {
@@ -252,7 +252,7 @@ const SettingsScreen = () => {
   }, [activeLocale]);
 
   const openHelpCenter = () => {
-    openURL({ URL: HELP_URL });
+    openURL({ URL: HELP_CENTER_URL });
   };
 
   // const openSystemSettings = () => {
@@ -351,8 +351,9 @@ const SettingsScreen = () => {
     },
   ];
 
-  const supportList: GenericListType[] = [
-    {
+  // SmartBiz: only the support links that are set for this build.
+  const supportItems: (GenericListType | false)[] = [
+    !!HELP_CENTER_URL && {
       hasChevron: true,
       title: i18n.t('SETTINGS.READ_DOCS'),
       icon: <SwitchIcon />,
@@ -360,7 +361,7 @@ const SettingsScreen = () => {
       subtitleType: 'light',
       onPressListItem: openHelpCenter,
     },
-    {
+    !!process.env.EXPO_PUBLIC_CHATWOOT_WEBSITE_TOKEN && {
       hasChevron: true,
       title: i18n.t('SETTINGS.CHAT_WITH_US'),
       icon: <ChatwootIcon />,
@@ -369,6 +370,7 @@ const SettingsScreen = () => {
       onPressListItem: () => toggleWidget(true),
     },
   ];
+  const supportList = supportItems.filter((item): item is GenericListType => !!item);
 
   const listContent = (
     <SafeAreaView
@@ -422,7 +424,9 @@ const SettingsScreen = () => {
           <SettingsList sectionTitle={i18n.t('SETTINGS.PREFERENCES')} list={preferencesList} />
         </Animated.View>
         <Animated.View style={tailwind.style('pt-6')}>
-          <SettingsList sectionTitle={i18n.t('SETTINGS.SUPPORT')} list={supportList} />
+          {supportList.length > 0 && (
+            <SettingsList sectionTitle={i18n.t('SETTINGS.SUPPORT')} list={supportList} />
+          )}
         </Animated.View>
         <Animated.View style={tailwind.style('pt-6 mx-4')}>
           <Button

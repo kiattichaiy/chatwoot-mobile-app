@@ -29,6 +29,7 @@ import ru from './ru.json';
 import sr from './sr.json';
 import sv from './sv.json';
 import ta from './ta.json';
+import th from './th.json';
 import tr from './tr.json';
 import uk from './uk.json';
 import vi from './vi.json';
@@ -67,6 +68,7 @@ i18n.translations = {
   sr,
   sv,
   ta,
+  th,
   tr,
   uk,
   vi,
