@@ -34,6 +34,17 @@ import { TabParamList } from './AppTabs';
 import { useAppSelector } from '@/hooks';
 import { CapsuleFill } from './CapsuleFill';
 import { SideToolbarSlot } from './SideToolbarSlot';
+import i18n from '@/i18n';
+
+// SmartBiz: Android bottom tabs show a label under the icon (clearer for new
+// users, like the web sidebar). The floating iOS capsule and the side rail stay
+// icon-only.
+const TAB_LABEL_KEYS: Record<string, string> = {
+  Inbox: 'NOTIFICATION.INBOX',
+  Conversations: 'FOOTER.CONVERSATION',
+  Settings: 'FOOTER.SETTINGS',
+};
+export const SHOW_TAB_LABELS = Platform.OS === 'android';
 
 const tabExitSpringConfig = { damping: 20, stiffness: 360, mass: 1 };
 const tabEnterSpringConfig = { damping: 30, stiffness: 360, mass: 1 };
@@ -200,6 +211,18 @@ const TabItem = (props: any) => {
           route={route}
           compact={vertical ? sideIconSize : floating ? 26 : undefined}
         />
+        {SHOW_TAB_LABELS && !vertical && !floating && TAB_LABEL_KEYS[route.name] ? (
+          <Animated.Text
+            numberOfLines={1}
+            style={tailwind.style(
+              'text-[12px] leading-[16px] text-center -mt-[8px]',
+              isFocused
+                ? 'text-blue-700 font-inter-semibold-20'
+                : 'text-gray-900 font-inter-medium-24',
+            )}>
+            {i18n.t(TAB_LABEL_KEYS[route.name])}
+          </Animated.Text>
+        ) : null}
       </Pressable>
     </Animated.View>
   );
@@ -284,7 +307,7 @@ export const BottomTabBar = ({ state, descriptors, navigation }: BottomTabBarPro
                 ],
           android: [
             tailwind.style(
-              'flex flex-row absolute w-full bottom-0 pl-[72px] pr-[71px] pt-[11px] bg-white',
+              'flex flex-row absolute w-full bottom-0 pl-[40px] pr-[40px] pt-[6px] bg-white',
               `h-[${tabBarHeight}px] pb-[${bottom + 11}px]`,
             ),
           ],
