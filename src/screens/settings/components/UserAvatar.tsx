@@ -6,20 +6,7 @@ import { AvailabilityStatus } from '@/types/common/AvailabilityStatus';
 
 import { cx, styleAdapter } from '@/utils';
 import { userStatusList } from '@/constants';
-
-function getInitials(name: string) {
-  if (!name) {
-    return;
-  }
-  const [firstName, lastName] = name.split(' ');
-
-  const initials =
-    firstName && lastName
-      ? `${firstName.charAt(0)}${lastName.charAt(0)}`
-      : `${firstName.charAt(0)}${firstName.charAt(1)}`;
-
-  return initials.toUpperCase();
-}
+import { avatarTint, getInitials } from '@/components-next/common/avatar/Avatar';
 
 const getBgColorBasedOnStatus = (status: AvailabilityStatus) => {
   return userStatusList.find(value => value.status === status)?.statusColor || '';
@@ -96,11 +83,16 @@ export const UserAvatar: React.FC<Partial<UserAvatarProps>> = props => {
   const isSourceAvailable = useMemo(() => (src ? true : false), [src]);
   const [imageAvailable, setImageAvailable] = useState(isSourceAvailable);
   const loadFallback = () => setImageAvailable(false);
+  // Same soft colour per name as the conversation avatars.
+  const tint = !(imageAvailable && src) && name ? avatarTint(name) : null;
 
   return (
     <View
       style={[
-        tailwind.style('relative items-center justify-center bg-gray-100 rounded-full h-24 w-24'),
+        tailwind.style(
+          'relative items-center justify-center bg-gray-100 rounded-full h-24 w-24',
+          tint?.bg,
+        ),
         styleAdapter(style),
       ]}
       {...boxProps}>
@@ -109,7 +101,10 @@ export const UserAvatar: React.FC<Partial<UserAvatarProps>> = props => {
       ) : name ? (
         <Text
           style={[
-            tailwind.style('text-center uppercase text-gray-800 font-inter-medium-24 text-3xl'),
+            tailwind.style(
+              'text-center uppercase text-gray-800 font-inter-semibold-20 text-3xl',
+              tint?.ink,
+            ),
           ]}
           adjustsFontSizeToFit
           allowFontScaling={false}>
