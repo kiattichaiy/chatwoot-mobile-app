@@ -6,7 +6,7 @@ import Animated from 'react-native-reanimated';
 import { Sheet } from '@/components-next/common/sheet/Sheet';
 import { AppBarChip, AppBarIconButton, AppBarTitle, AppSearchBar } from '@/components-next/app-bar';
 import { DoubleCheckIcon, InboxFilterIcon } from '@/svg-icons';
-import { IOS_DESIGN, useIsSplitLayout, useSideTabBarLayout } from '@/utils';
+import { useIsSplitLayout, useSideTabBarLayout } from '@/utils';
 import { InboxFilters } from './InboxFilters';
 import { InboxSortMenu, useIsInboxSortChanged } from './InboxSortMenu';
 import i18n from '@/i18n';
@@ -57,7 +57,7 @@ export const InboxHeader = (props: InboxHeaderProps) => {
 
   return (
     <Animated.View style={[{ paddingTop: sideTabBar?.contentTopPadding ?? 0 }]}>
-      {isSplit || (IOS_DESIGN && !isSideLayout) ? (
+      {isSplit ? (
         <Animated.View style={tailwind.style('flex flex-row items-center px-4 pt-1 pb-3')}>
           <Animated.View style={tailwind.style('w-24 flex-row items-center')}>
             <GlassCircleButton
