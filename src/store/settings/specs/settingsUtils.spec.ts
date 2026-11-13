@@ -3,6 +3,7 @@ import {
   checkValidUrl,
   extractDomain,
   repairPersistedWebSocketUrl,
+  usesPlainHttp,
 } from '../settingsUtils';
 
 describe('extractDomain', () => {
@@ -73,6 +74,19 @@ describe('buildWebSocketUrl', () => {
   ])('builds the cable endpoint for %s', (host, expected) => {
     expect(buildWebSocketUrl(host)).toBe(expected);
   });
+
+  it('uses ws:// for a plain HTTP server', () => {
+    expect(buildWebSocketUrl('localhost:3000', false)).toBe('ws://localhost:3000/cable');
+  });
+});
+
+describe('usesPlainHttp', () => {
+  it('is only on when allowed and typed with http://', () => {
+    expect(usesPlainHttp(' http://localhost:3000 ', true)).toBe(true);
+    expect(usesPlainHttp('http://localhost:3000', false)).toBe(false);
+    expect(usesPlainHttp('https://app.example.com', true)).toBe(false);
+    expect(usesPlainHttp('localhost:3000', true)).toBe(false);
+  });
 });
 
 describe('repairPersistedWebSocketUrl', () => {
@@ -90,6 +104,16 @@ describe('repairPersistedWebSocketUrl', () => {
       installationUrl: 'https://app.chatwoot.com/',
       webSocketUrl: 'wss://app.chatwoot.com/cable',
     });
+  });
+
+  it('keeps ws:// for a server set up over plain HTTP', () => {
+    const state = stateWith({
+      baseUrl: 'localhost:3000',
+      installationUrl: 'http://localhost:3000/',
+      webSocketUrl: 'ws://localhost:3000/cable',
+    });
+
+    expect(repairPersistedWebSocketUrl(state)).toBe(state);
   });
 
   it('leaves the rest of the persisted state untouched', () => {

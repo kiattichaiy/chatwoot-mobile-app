@@ -44,6 +44,8 @@ Copy `.env.example` to `.env`. SmartBiz-specific variables:
 - `EXPO_PUBLIC_SMARTBIZ_SERVER_URL`: server shown on the first screen and used for
   universal links (`https://chat.example.co.th`). Empty = users type the server.
 - `EXPO_PUBLIC_SMARTBIZ_HELP_URL`: help centre link in Settings (hidden when empty).
+- `EXPO_PUBLIC_ALLOW_HTTP`: `true` only for test builds. A server typed as `http://host:port`
+  is then used over plain HTTP / WS and Android allows cleartext traffic. Store builds: `false`.
 - `EXPO_PUBLIC_IOS_BUNDLE_ID`, `EXPO_PUBLIC_ANDROID_PACKAGE`: store identifiers,
   must be registered in your own Apple Developer / Google Play accounts.
 - `EXPO_OWNER`, `EXPO_PUBLIC_PROJECT_ID`, `EXPO_PUBLIC_APP_SLUG`: your Expo (EAS) project.

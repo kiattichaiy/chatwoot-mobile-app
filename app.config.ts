@@ -11,6 +11,8 @@ const SERVER_HOST = (process.env.EXPO_PUBLIC_SMARTBIZ_SERVER_URL || '')
   .trim()
   .replace(/^https?:\/\//, '')
   .replace(/\/+$/, '');
+// Test builds only: allow plain HTTP to a dev / LAN server (src/constants/brand.ts).
+const ALLOW_HTTP = process.env.EXPO_PUBLIC_ALLOW_HTTP === 'true';
 
 export default ({ config }: ConfigContext): ExpoConfig => {
   return {
@@ -134,6 +136,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
             compileSdkVersion: 36,
             targetSdkVersion: 36,
             enableProguardInReleaseBuilds: true,
+            usesCleartextTraffic: ALLOW_HTTP,
           },
         },
       ],
