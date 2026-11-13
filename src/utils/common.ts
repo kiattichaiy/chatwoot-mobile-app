@@ -61,6 +61,7 @@ export const useTabBarHeight = () => {
   const { bottom } = useSafeAreaInsets();
   const sideTabBar = useSideTabBarLayout();
   if (sideTabBar) return bottom;
-  // Android adds 14dp for the tab labels (SHOW_TAB_LABELS in BottomTabBar).
-  return Platform.OS === 'ios' ? TAB_BAR_HEIGHT : TAB_BAR_HEIGHT - 21 + 14 + bottom;
+  // Android: floating 60dp bar, 12dp above the inset, plus 12dp so the last
+  // list row clears it (BottomTabBar).
+  return Platform.OS === 'ios' ? TAB_BAR_HEIGHT : 60 + 12 + 12 + bottom;
 };
