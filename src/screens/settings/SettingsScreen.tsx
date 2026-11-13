@@ -9,7 +9,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
-import Animated, { SlideInRight, SlideOutRight } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 // import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackActions, useNavigation } from '@react-navigation/native';
@@ -93,8 +93,6 @@ import { isVoiceCallEnabled } from '@/utils/inboxUtils';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import { showToast } from '@/utils/toastUtils';
 import { PaneHeader } from '@/navigation/split/PaneHeader';
-import { PageHeader } from '@/navigation/split/PageHeader';
-import { SwipeBackPage } from '@/navigation/split/SwipeBackPage';
 import { getVoipToken } from '@/services/voice/chatwootCalls';
 import { callActions } from '@/store/call/callActions';
 
@@ -114,15 +112,12 @@ const SettingsScreen = () => {
   const isSplit = useIsSplitLayout();
   const { width } = useWindowDimensions();
   const [pane, setPane] = useState<SettingsPane>('availability');
-  const [iosPage, setIosPage] = useState<SettingsPane | null>(null);
   const openPane = (next: SettingsPane, openSheetInstead: () => void) => () => {
     if (isSplit) {
       hapticSelection?.();
       setPane(next);
-    } else if (IOS_DESIGN) {
-      hapticSelection?.();
-      setIosPage(next);
     } else {
+      // SmartBiz: phones (iOS and Android) open the setting in a bottom sheet.
       openSheetInstead();
     }
   };
@@ -561,25 +556,6 @@ const SettingsScreen = () => {
             </ScrollView>
           </SafeAreaView>
         </>
-      ) : null}
-      {!isSplit && IOS_DESIGN && iosPage ? (
-        <Animated.View
-          entering={SlideInRight.duration(280)}
-          exiting={SlideOutRight.duration(240)}
-          style={tailwind.style('absolute inset-0')}>
-          <SwipeBackPage
-            onBack={() => setIosPage(null)}
-            style={tailwind.style('flex-1 bg-gray-50')}>
-            <SafeAreaView edges={['top', 'left', 'right']} style={tailwind.style('flex-1')}>
-              <PageHeader title={titleFor(iosPage)} onBack={() => setIosPage(null)} />
-              <ScrollView
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={tailwind.style('px-4 pt-2', `pb-[${tabBarHeight}px]`)}>
-                {renderPaneCard(iosPage)}
-              </ScrollView>
-            </SafeAreaView>
-          </SwipeBackPage>
-        </Animated.View>
       ) : null}
     </View>
   );
