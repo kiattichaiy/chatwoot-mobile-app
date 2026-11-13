@@ -23,7 +23,14 @@ import type {
 import { getVoipToken, isSystemCallUiAvailable } from '@/services/voice/chatwootCalls';
 import I18n from '@/i18n';
 import { URL_TYPE } from '@/constants/url';
-import { checkValidUrl, extractDomain, handleApiError, buildWebSocketUrl } from './settingsUtils';
+import {
+  checkValidUrl,
+  extractDomain,
+  handleApiError,
+  buildWebSocketUrl,
+  usesPlainHttp,
+} from './settingsUtils';
+import { ALLOW_HTTP } from '@/constants/brand';
 import { showToast } from '@/utils/toastUtils';
 import { isUnactionablePushError } from '@/utils/sentryUtils';
 
@@ -47,8 +54,9 @@ export const settingsActions = {
     async (url, { rejectWithValue }) => {
       try {
         const installationUrl = extractDomain({ url });
-        const INSTALLATION_URL = `${URL_TYPE}${installationUrl}/`;
-        const WEB_SOCKET_URL = buildWebSocketUrl(installationUrl);
+        const plainHttp = usesPlainHttp(url, ALLOW_HTTP);
+        const INSTALLATION_URL = `${plainHttp ? 'http://' : URL_TYPE}${installationUrl}/`;
+        const WEB_SOCKET_URL = buildWebSocketUrl(installationUrl, !plainHttp);
 
         if (!checkValidUrl({ url: INSTALLATION_URL })) {
           throw new Error(I18n.t('CONFIGURE_URL.ERROR'));

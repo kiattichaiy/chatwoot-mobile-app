@@ -21,5 +21,10 @@ const parseServer = (value: string | undefined) => {
 
 export const DEFAULT_SERVER = parseServer(process.env.EXPO_PUBLIC_SMARTBIZ_SERVER_URL);
 
+// Test builds only (EXPO_PUBLIC_ALLOW_HTTP=true): a server typed with
+// "http://" is used over plain HTTP / WS, e.g. a dev or LAN server without a
+// certificate. Store builds leave it off: HTTPS only.
+export const ALLOW_HTTP = process.env.EXPO_PUBLIC_ALLOW_HTTP === 'true';
+
 // "Read docs" in Settings; hidden when not set.
 export const HELP_CENTER_URL = (process.env.EXPO_PUBLIC_SMARTBIZ_HELP_URL || '').trim();

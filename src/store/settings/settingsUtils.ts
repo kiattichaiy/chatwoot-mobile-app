@@ -43,7 +43,15 @@ export const extractDomain = ({ url }: { url: string }) => {
  * The Action Cable endpoint for a host. Always derived from the extracted host,
  * since a scheme left in the value produces an endpoint that never connects.
  */
-export const buildWebSocketUrl = (host: string) => `wss://${host}/cable`;
+export const buildWebSocketUrl = (host: string, secure = true) =>
+  `${secure ? 'wss' : 'ws'}://${host}/cable`;
+
+/**
+ * SmartBiz: plain HTTP only in test builds (ALLOW_HTTP) and only when the
+ * value was typed with "http://".
+ */
+export const usesPlainHttp = (url: string, allowHttp: boolean) =>
+  allowHttp && /^http:\/\//i.test(url.trim());
 
 /**
  * Replaces a persisted websocket URL that disagrees with the stored host, which
@@ -52,12 +60,15 @@ export const buildWebSocketUrl = (host: string) => `wss://${host}/cable`;
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const repairPersistedWebSocketUrl = (state: any) => {
-  const { baseUrl, webSocketUrl } = state?.settings ?? {};
+  const { baseUrl, installationUrl, webSocketUrl } = state?.settings ?? {};
   if (!baseUrl) {
     return state;
   }
 
-  const expectedUrl = buildWebSocketUrl(baseUrl);
+  // The scheme chosen at setup lives in installationUrl (SmartBiz test builds
+  // may use http://, see usesPlainHttp).
+  const secure = !/^http:\/\//i.test(installationUrl ?? '');
+  const expectedUrl = buildWebSocketUrl(baseUrl, secure);
   if (webSocketUrl === expectedUrl) {
     return state;
   }
