@@ -99,8 +99,9 @@ export const InboxHeader = (props: InboxHeaderProps) => {
               <Icon icon={<DoubleCheckIcon />} size={24} />
             </Pressable>
           </Animated.View>
-          <Animated.View style={tailwind.style('flex-1')}>
+          <Animated.View style={tailwind.style('flex-2')}>
             <Animated.Text
+              numberOfLines={1}
               style={tailwind.style(
                 'text-[18px] font-inter-semibold-20 leading-[24px] text-center text-gray-950',
               )}>
