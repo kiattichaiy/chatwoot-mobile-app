@@ -1,5 +1,3 @@
-import { IOS_DESIGN } from './common';
-
 export const IOS_LIST_TEXT = {
   title: 'text-[17px] leading-[22px]',
   notificationTitle: 'text-[15px] leading-[20px]',
@@ -11,4 +9,5 @@ export const IOS_LIST_TEXT = {
   readTitle: 'font-inter-420-20',
 };
 
-export const useIOSListText = () => IOS_DESIGN;
+// SmartBiz: iOS lists use the same typography as Android (one look on both).
+export const useIOSListText = () => false;

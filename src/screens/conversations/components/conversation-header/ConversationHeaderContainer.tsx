@@ -3,7 +3,7 @@ import React, { useEffect, useMemo } from 'react';
 import Animated from 'react-native-reanimated';
 
 import { useConversationListStateContext } from '@/context';
-import { IOS_DESIGN, useHaptic, useSideTabBarLayout } from '@/utils';
+import { IOS_DESIGN, useHaptic, useIsSplitLayout, useSideTabBarLayout } from '@/utils';
 import { getFilteredConversations } from '@/store/conversation/conversationSelectors';
 import { selectUserId } from '@/store/auth/authSelectors';
 import {
@@ -40,6 +40,7 @@ export const ConversationHeader = () => {
   const tailwind = useTailwind();
   const currentState = useAppSelector(selectCurrentState);
   const sideTabBar = useSideTabBarLayout();
+  const isSplit = useIsSplitLayout();
 
   const filters = useAppSelector(selectFilters);
   const dispatch = useAppDispatch();
@@ -105,7 +106,9 @@ export const ConversationHeader = () => {
   return (
     <Animated.View
       style={[
-        IOS_DESIGN || sideTabBar ? tailwind.style('z-10') : tailwind.style('bg-white z-10'),
+        sideTabBar || (IOS_DESIGN && isSplit)
+          ? tailwind.style('z-10')
+          : tailwind.style('bg-white z-10'),
         { paddingTop: sideTabBar?.contentTopPadding ?? 0 },
       ]}>
       <ConversationHeaderPresenter

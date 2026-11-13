@@ -129,7 +129,8 @@ const SettingsScreen = () => {
   const dispatch = useAppDispatch();
   const tabBarHeight = useTabBarHeight();
   const sideTabBar = useSideTabBarLayout();
-  const hasOverlayHeader = IOS_DESIGN || sideTabBar !== null;
+  // SmartBiz: phones (iOS and Android) share the plain header above the list.
+  const hasOverlayHeader = sideTabBar !== null || (IOS_DESIGN && isSplit);
   const scrollEdge = useScrollEdge();
   const [headerHeight, setHeaderHeight] = useState(0);
   // SmartBiz: cards sit on the grey canvas, like the web dashboard.

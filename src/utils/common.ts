@@ -1,12 +1,7 @@
 import { Platform, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import {
-  SIDE_STATUS_COLUMN_SHIFT,
-  SIDE_TAB_BAR_GAP,
-  SIDE_TAB_BAR_WIDTH,
-  TAB_BAR_HEIGHT,
-} from '@/constants';
+import { SIDE_STATUS_COLUMN_SHIFT, SIDE_TAB_BAR_GAP, SIDE_TAB_BAR_WIDTH } from '@/constants';
 
 export type SideTabBarLayout = {
   edge: 'left' | 'right';
@@ -57,11 +52,16 @@ export const useIsSplitLayout = () => {
   return sideTabBar !== null && width - left - right >= SPLIT_VIEW_MIN_WIDTH;
 };
 
+// Distance of the floating phone tab bar from the screen bottom: iOS lets it
+// overlap the home indicator area a little, Android keeps clear of the nav bar.
+export const phoneTabBarBottom = (bottomInset: number) =>
+  Platform.OS === 'ios' ? Math.max(bottomInset - 14, 12) : bottomInset + 12;
+
 export const useTabBarHeight = () => {
   const { bottom } = useSafeAreaInsets();
   const sideTabBar = useSideTabBarLayout();
   if (sideTabBar) return bottom;
-  // Android: floating 60dp bar, 12dp above the inset, plus 12dp so the last
-  // list row clears it (BottomTabBar).
-  return Platform.OS === 'ios' ? TAB_BAR_HEIGHT : 60 + 12 + 12 + bottom;
+  // Phones: floating 60dp bar (BottomTabBar) plus 12dp so the last list row
+  // clears it.
+  return 60 + phoneTabBarBottom(bottom) + 12;
 };

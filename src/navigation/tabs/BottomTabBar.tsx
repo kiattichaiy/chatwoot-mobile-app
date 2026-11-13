@@ -24,7 +24,7 @@ import {
   NewChatIcon,
 } from '@/svg-icons';
 import {
-  IOS_DESIGN,
+  phoneTabBarBottom,
   useHaptic,
   useScaleAnimation,
   useSideTabBarLayout,
@@ -38,9 +38,9 @@ import { SideToolbarSlot } from './SideToolbarSlot';
 import i18n from '@/i18n';
 import { selectUnreadNotifications } from '@/store/notification/notificationSelectors';
 
-// SmartBiz: on Android phones the tabs sit in a floating white capsule, icons
-// only, next to a "new conversation" button (iOS keeps its own capsule).
-const ANDROID_FLOATING = Platform.OS === 'android';
+// SmartBiz: on phones (iOS and Android alike) the tabs sit in a floating white
+// capsule, icons only, next to a "new conversation" button. Tablets keep the
+// side rail.
 
 const tabExitSpringConfig = { damping: 20, stiffness: 360, mass: 1 };
 const tabEnterSpringConfig = { damping: 30, stiffness: 360, mass: 1 };
@@ -75,19 +75,23 @@ const TabBarIcons = ({ focused, route, compact }: TabBarIconsProps) => {
 };
 
 type TabBarBackgroundProps = BlurViewProps &
-  PropsWithChildren & { capsule?: boolean; capsuleRadius?: number };
+  PropsWithChildren & { capsule?: boolean; capsuleRadius?: number; plain?: boolean };
 
 const FLOATING_BAR_HEIGHT = 60;
 const FLOATING_TAB_WIDTH = 76;
-// Space between the floating bar and the bottom inset (Android).
-export const ANDROID_BAR_GAP = 12;
-const androidShadow = { elevation: 6, shadowColor: '#101828' };
-const androidCapsuleStyle = (tailwind: ReturnType<typeof useTailwind>) => [
+const phoneBarShadow = {
+  elevation: 6,
+  shadowColor: '#101828',
+  shadowOffset: { width: 0, height: 4 },
+  shadowRadius: 12,
+  shadowOpacity: 0.1,
+};
+const phoneCapsuleStyle = (tailwind: ReturnType<typeof useTailwind>) => [
   tailwind.style(
     'flex-row items-center px-1.5 rounded-full bg-white border border-gray-300',
     `h-[${FLOATING_BAR_HEIGHT}px]`,
   ),
-  androidShadow,
+  phoneBarShadow,
 ];
 
 const useLiquidGlass = Platform.OS === 'ios' && isLiquidGlassAvailable();
@@ -105,7 +109,7 @@ const capsuleBorder = useLiquidGlass ? '' : 'border border-blackA-A3';
 
 const TabBarBackground = (props: TabBarBackgroundProps) => {
   const tailwind = useTailwind();
-  const { children, style, blurAmount, blurType, capsule, capsuleRadius } = props;
+  const { children, style, blurAmount, blurType, capsule, capsuleRadius, plain } = props;
 
   const currentState = useAppSelector(selectCurrentState);
 
@@ -140,7 +144,7 @@ const TabBarBackground = (props: TabBarBackgroundProps) => {
   // BlurView does not reliably apply flex/positioning styles under the New
   // Architecture, so the layout lives on a plain Animated.View and BlurView is
   // only an absolute-fill background behind the tab items.
-  return Platform.OS === 'ios' ? (
+  return Platform.OS === 'ios' && !plain ? (
     capsule ? (
       <Animated.View style={[style, animatedTabBarStyle, capsuleShadow]}>
         <CapsuleFill {...{ blurAmount, blurType }} radius={capsuleRadius} />
@@ -232,10 +236,9 @@ const TabItem = (props: any) => {
 export const BottomTabBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
   const tailwind = useTailwind();
   const hapticSelection = useHaptic();
-  const tabBarHeight = useTabBarHeight();
   const { bottom } = useSafeAreaInsets();
   const sideTabBar = useSideTabBarLayout();
-  const floating = (IOS_DESIGN || ANDROID_FLOATING) && !sideTabBar;
+  const floating = !sideTabBar;
   const hasUnreadInbox = useAppSelector(selectUnreadNotifications).length > 0;
   const openNewConversation = React.useCallback(() => {
     hapticSelection?.();
@@ -299,41 +302,15 @@ export const BottomTabBar = ({ state, descriptors, navigation }: BottomTabBarPro
       <TabBarBackground
         blurAmount={25}
         blurType={tailwind.isDark ? 'dark' : 'light'}
-        capsule={!!sideTabBar || floating}
-        capsuleRadius={
-          floating ? FLOATING_BAR_HEIGHT / 2 : sideTabBar ? sideTabBar.width / 2 : undefined
-        }
-        style={Platform.select({
-          ios: floating
+        capsule={!!sideTabBar}
+        plain={!sideTabBar}
+        capsuleRadius={sideTabBar ? sideTabBar.width / 2 : undefined}
+        style={
+          sideTabBar
             ? [
                 tailwind.style(
-                  'flex flex-row absolute self-center items-center px-1.5 rounded-full',
-                  capsuleBorder,
-                  `h-[${FLOATING_BAR_HEIGHT}px]`,
-                ),
-                { bottom: Math.max(bottom - 14, 12) },
-              ]
-            : sideTabBar
-              ? [
-                  tailwind.style(
-                    'flex flex-col absolute items-center py-[3px] gap-1.5 rounded-full',
-                    capsuleBorder,
-                    `w-[${sideTabBar.width}px] bottom-[${bottom + 16}px]`,
-                  ),
-                  sideTabBar.edge === 'right'
-                    ? { right: sideTabBar.offset }
-                    : { left: sideTabBar.offset },
-                ]
-              : [
-                  tailwind.style(
-                    'flex flex-row absolute w-full bottom-0 pl-[72px] pr-[71px] pt-[11px] pb-8 bg-[#00000009]',
-                    `h-[${tabBarHeight}px]`,
-                  ),
-                ],
-          android: sideTabBar
-            ? [
-                tailwind.style(
-                  'flex flex-col absolute items-center py-[3px] gap-1.5 rounded-full bg-white',
+                  'flex flex-col absolute items-center py-[3px] gap-1.5 rounded-full',
+                  Platform.OS === 'ios' ? capsuleBorder : 'bg-white',
                   `w-[${sideTabBar.width}px] bottom-[${bottom + 16}px]`,
                 ),
                 sideTabBar.edge === 'right'
@@ -342,15 +319,12 @@ export const BottomTabBar = ({ state, descriptors, navigation }: BottomTabBarPro
               ]
             : [
                 tailwind.style('flex flex-row absolute self-center items-center gap-3'),
-                { bottom: bottom + ANDROID_BAR_GAP },
-              ],
-        })}>
-        {!sideTabBar && !floating && (
-          <Animated.View style={tailwind.style('absolute inset-0 h-[1px] bg-gray-300')} />
-        )}
-        {Platform.OS === 'android' && !sideTabBar ? (
+                { bottom: phoneTabBarBottom(bottom) },
+              ]
+        }>
+        {!sideTabBar ? (
           <>
-            <Animated.View style={androidCapsuleStyle(tailwind)}>{tabItems}</Animated.View>
+            <Animated.View style={phoneCapsuleStyle(tailwind)}>{tabItems}</Animated.View>
             <Pressable
               onPress={openNewConversation}
               accessibilityRole="button"
@@ -360,7 +334,7 @@ export const BottomTabBar = ({ state, descriptors, navigation }: BottomTabBarPro
                   `h-[${FLOATING_BAR_HEIGHT}px] w-[${FLOATING_BAR_HEIGHT}px] items-center justify-center rounded-[20px]`,
                   pressed ? 'bg-blue-800' : 'bg-blue-700',
                 ),
-                androidShadow,
+                phoneBarShadow,
               ]}>
               <Animated.View style={tailwind.style('h-7 w-7')}>
                 <NewChatIcon />

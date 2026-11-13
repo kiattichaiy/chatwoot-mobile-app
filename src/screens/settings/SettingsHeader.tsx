@@ -3,14 +3,15 @@ import React from 'react';
 import Animated from 'react-native-reanimated';
 
 import i18n from 'i18n';
-import { IOS_DESIGN, useSideTabBarLayout } from '@/utils';
+import { IOS_DESIGN, useIsSplitLayout, useSideTabBarLayout } from '@/utils';
 import { AppBarTitle } from '@/components-next/app-bar';
 
 export const SettingsHeader = () => {
   const tailwind = useTailwind();
   const sideTabBar = useSideTabBarLayout();
+  const isSplit = useIsSplitLayout();
 
-  if (sideTabBar || IOS_DESIGN) {
+  if (sideTabBar || (IOS_DESIGN && isSplit)) {
     return (
       <Animated.View style={{ paddingTop: sideTabBar?.contentTopPadding ?? 0 }}>
         <Animated.View style={tailwind.style('flex flex-row items-center px-4 pt-1 pb-3')}>
