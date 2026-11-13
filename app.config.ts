@@ -38,6 +38,11 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           'This app does not use Apple Music, but a system API may require this permission.',
         UIBackgroundModes: ['fetch', 'remote-notification', 'audio', 'voip'],
         ITSAppUsesNonExemptEncryption: false,
+        // Test builds only (EXPO_PUBLIC_ALLOW_HTTP=true): let the app reach a
+        // server typed as http://host:port, like usesCleartextTraffic on Android.
+        ...(ALLOW_HTTP
+          ? { NSAppTransportSecurity: { NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true } }
+          : {}),
       },
       // Please use the relative path to the google-services.json file
       googleServicesFile: process.env.EXPO_PUBLIC_IOS_GOOGLE_SERVICES_FILE,

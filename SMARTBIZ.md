@@ -83,6 +83,12 @@ npx expo run:android   # or run:ios (macOS), needs a development build
 eas build --profile production --platform all
 ```
 
+iOS without a Mac: EAS builds on Expo's cloud Macs. Profiles in `eas.json`:
+`ios-simulator` (needs only an Expo account), `ios-device` (ad hoc, Apple Developer
+account), `production` (App Store / TestFlight). iOS needs the Firebase
+`GoogleService-Info.plist` of the iOS app (`EXPO_PUBLIC_IOS_GOOGLE_SERVICES_FILE`).
+Test builds with `EXPO_PUBLIC_ALLOW_HTTP=true` also allow plain HTTP on iOS (ATS).
+
 Regenerate the icons after a logo change (Pillow):
 
 ```bash
