@@ -1,7 +1,7 @@
 import { useTailwind } from '@/theme/useTailwind';
 import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, AppState, RefreshControl, StatusBar } from 'react-native';
-import Animated, { LinearTransition, SharedValue } from 'react-native-reanimated';
+import Animated, { SharedValue } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SplitView } from '@/navigation/split/SplitView';
 import { SplitEmptyState } from '@/navigation/split/SplitEmptyState';
@@ -396,9 +396,10 @@ const ConversationScreen = () => {
           ) : (
             <>
               <ConversationHeader />
-              <Animated.View
-                style={tailwind.style('flex-1')}
-                layout={LinearTransition.springify().damping(22).stiffness(180)}>
+              {/* No layout transition here: on Android it kept the list at the
+                  header's first measured height, so the taller search-bar header
+                  covered the first row. */}
+              <Animated.View style={tailwind.style('flex-1')}>
                 <ConversationList />
               </Animated.View>
             </>

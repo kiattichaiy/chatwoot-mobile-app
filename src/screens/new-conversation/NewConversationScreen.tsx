@@ -1,5 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, Text, TextInput, View } from 'react-native';
+import {
+  ActivityIndicator,
+  BackHandler,
+  FlatList,
+  Pressable,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -138,6 +146,18 @@ const NewConversationScreen = ({ navigation }: Props) => {
 
   const canSend = !!contact && !!inboxId && message.trim().length > 0 && !sending;
 
+  // Back from the compose step returns to the contact list, not out of the screen.
+  const backToContacts = useCallback(() => {
+    if (!contact || sending) return false;
+    setContact(null);
+    return true;
+  }, [contact, sending]);
+
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', backToContacts);
+    return () => sub.remove();
+  }, [backToContacts]);
+
   const send = async () => {
     if (!contact || !inboxId || !canSend) return;
     setSending(true);
@@ -158,7 +178,12 @@ const NewConversationScreen = ({ navigation }: Props) => {
 
   return (
     <FullScreenPage>
-      <PageHeader title={i18n.t('NEW_CONVERSATION.TITLE')} onBack={navigation.goBack} />
+      <PageHeader
+        title={i18n.t('NEW_CONVERSATION.TITLE')}
+        onBack={() => {
+          if (!backToContacts()) navigation.goBack();
+        }}
+      />
       {!contact ? (
         <View style={tailwind.style('flex-1')}>
           <View

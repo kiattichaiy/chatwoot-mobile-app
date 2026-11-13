@@ -52,7 +52,7 @@ export const AppSearchBar = ({ onSearch, actions }: AppSearchBarProps) => {
         style={tailwind.style('ml-1 h-10 w-10 items-center justify-center')}>
         <Avatar
           size="xl"
-          name={user?.available_name || user?.name || ''}
+          name={user?.name || user?.available_name || ''}
           src={user?.avatar_url ? { uri: user.avatar_url } : undefined}
         />
       </Pressable>
