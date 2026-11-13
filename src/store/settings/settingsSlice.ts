@@ -3,6 +3,7 @@ import { settingsActions } from './settingsActions';
 import * as RootNavigation from '@/utils/navigationUtils';
 import { NotificationSettings } from './settingsTypes';
 import { Theme } from '@/types/common/Theme';
+import { DEFAULT_SERVER } from '@/constants/brand';
 
 interface SettingsState {
   baseUrl: string;
@@ -20,14 +21,14 @@ interface SettingsState {
   pushToken: string;
 }
 const initialState: SettingsState = {
-  baseUrl: 'app.chatwoot.com',
-  installationUrl: 'https://app.chatwoot.com/',
+  baseUrl: DEFAULT_SERVER.host,
+  installationUrl: DEFAULT_SERVER.url,
   uiFlags: {
     isSettingUrl: false,
     isUpdating: false,
     isLocaleSet: false,
   },
-  localeValue: 'en',
+  localeValue: 'th',
   notificationSettings: {
     account_id: 0,
     all_email_flags: [],
@@ -37,7 +38,7 @@ const initialState: SettingsState = {
     selected_push_flags: [],
     user_id: 0,
   },
-  webSocketUrl: 'wss://app.chatwoot.com/cable',
+  webSocketUrl: DEFAULT_SERVER.webSocketUrl,
   theme: 'system',
   version: '',
   pushToken: '',

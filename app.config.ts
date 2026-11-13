@@ -1,17 +1,30 @@
 import { ConfigContext, ExpoConfig } from 'expo/config';
 
+// SmartBiz Mobile (SMARTBIZ.md). Store identifiers and the server domain come
+// from .env so each build can use its own; see .env.example.
+// Keep the scheme in sync with APP_SCHEME in src/constants/brand.ts.
+const APP_SCHEME = 'smartbizapp';
+const BUNDLE_ID = process.env.EXPO_PUBLIC_IOS_BUNDLE_ID || 'com.smartbiz.mobile';
+const ANDROID_PACKAGE = process.env.EXPO_PUBLIC_ANDROID_PACKAGE || 'com.smartbiz.mobile';
+// Conversation links of this server open in the app (universal / app links).
+const SERVER_HOST = (process.env.EXPO_PUBLIC_SMARTBIZ_SERVER_URL || '')
+  .trim()
+  .replace(/^https?:\/\//, '')
+  .replace(/\/+$/, '');
+
 export default ({ config }: ConfigContext): ExpoConfig => {
   return {
-    name: 'Chatwoot',
-    slug: process.env.EXPO_PUBLIC_APP_SLUG || 'chatwoot-mobile',
-    version: '4.11.3',
+    name: 'SmartBiz',
+    slug: process.env.EXPO_PUBLIC_APP_SLUG || 'smartbiz-mobile',
+    // Based on chatwoot-mobile-app 4.11.3 (see SMARTBIZ.md).
+    version: '1.0.0',
     orientation: 'portrait',
     icon: './assets/icon.png',
     userInterfaceStyle: 'automatic',
-    scheme: 'chatwootapp',
+    scheme: APP_SCHEME,
     ios: {
       supportsTablet: true,
-      bundleIdentifier: 'com.chatwoot.app',
+      bundleIdentifier: BUNDLE_ID,
       infoPlist: {
         NSCameraUsageDescription:
           'This app requires access to the camera to upload images and videos.',
@@ -27,11 +40,11 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       // Please use the relative path to the google-services.json file
       googleServicesFile: process.env.EXPO_PUBLIC_IOS_GOOGLE_SERVICES_FILE,
       entitlements: { 'aps-environment': 'production' },
-      associatedDomains: ['applinks:app.chatwoot.com'],
+      associatedDomains: SERVER_HOST ? [`applinks:${SERVER_HOST}`] : [],
     },
     android: {
-      adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#ffffff' },
-      package: 'com.chatwoot.app',
+      adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#0870F8' },
+      package: ANDROID_PACKAGE,
       permissions: [
         'android.permission.CAMERA',
         'android.permission.RECORD_AUDIO',
@@ -44,24 +57,28 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       // Please use the relative path to the google-services.json file
       googleServicesFile: process.env.EXPO_PUBLIC_ANDROID_GOOGLE_SERVICES_FILE,
       intentFilters: [
+        ...(SERVER_HOST
+          ? [
+              {
+                action: 'VIEW',
+                autoVerify: true,
+                data: [
+                  {
+                    scheme: 'https',
+                    host: SERVER_HOST,
+                    pathPrefix: '/app/accounts/',
+                    pathPattern: '/*/conversations/*',
+                  },
+                ],
+                category: ['BROWSABLE', 'DEFAULT'],
+              },
+            ]
+          : []),
         {
           action: 'VIEW',
-          autoVerify: true,
           data: [
             {
-              scheme: 'https',
-              host: 'app.chatwoot.com',
-              pathPrefix: '/app/accounts/',
-              pathPattern: '/*/conversations/*',
-            },
-          ],
-          category: ['BROWSABLE', 'DEFAULT'],
-        },
-        {
-          action: 'VIEW',
-          data: [
-            {
-              scheme: 'chatwootapp',
+              scheme: APP_SCHEME,
             },
           ],
           category: ['BROWSABLE', 'DEFAULT'],
@@ -74,7 +91,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         storybookEnabled: process.env.EXPO_STORYBOOK_ENABLED,
       },
     },
-    owner: 'chatwoot',
+    owner: process.env.EXPO_OWNER || undefined,
     plugins: [
       'expo-font',
       'expo-image',

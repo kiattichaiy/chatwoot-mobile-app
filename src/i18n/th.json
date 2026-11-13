@@ -1,0 +1,716 @@
+{
+  "WELCOME": "ยินดีต้อนรับ",
+  "COMMON": {
+    "ERROR": "ข้อผิดพลาด",
+    "ERROR_TITLE": "เกิดข้อผิดพลาดที่ไม่คาดคิด",
+    "REPORT_MESSAGE": "เราแจ้งปัญหานี้ให้ทีมงานทราบแล้ว โปรดปิดแอปแล้วเปิดใหม่อีกครั้ง",
+    "CLOSE": "ปิด"
+  },
+  "FOOTER": {
+    "HOME": "หน้าแรก",
+    "CONVERSATION": "การสนทนา",
+    "NOTIFICATION": "การแจ้งเตือน",
+    "SETTINGS": "ตั้งค่า"
+  },
+  "CONFIGURE_URL": {
+    "ENTER_URL": "URL ของเซิร์ฟเวอร์",
+    "DESCRIPTION": "ใส่ URL ของเซิร์ฟเวอร์ SmartBiz ของคุณ",
+    "URL_ERROR": "กรอก URL ที่ถูกต้อง",
+    "URL_REQUIRED": "ต้องระบุ URL",
+    "CONNECT": "เชื่อมต่อ",
+    "CHANGE_LANGUAGE": "เปลี่ยนภาษา",
+    "ERROR": "URL ของเซิร์ฟเวอร์ไม่ถูกต้อง"
+  },
+  "LOGIN": {
+    "TITLE": "เข้าสู่ระบบบัญชีของคุณ",
+    "DESCRIPTION": "คุณเชื่อมต่อกับ {{baseUrl}} อยู่",
+    "EMAIL": "อีเมล",
+    "PASSWORD": "รหัสผ่าน",
+    "EMAIL_REQUIRED": "ต้องระบุอีเมล",
+    "EMAIL_ERROR": "กรอกอีเมลที่ถูกต้อง",
+    "PASSWORD_REQUIRED": "ต้องระบุรหัสผ่าน",
+    "PASSWORD_ERROR": "กรอกรหัสผ่านที่ถูกต้อง",
+    "LOGIN": "เข้าสู่ระบบ",
+    "LOGIN_LOADING": "กำลังเข้าสู่ระบบ...",
+    "LOGIN_VIA_SSO": "เข้าสู่ระบบผ่าน SSO",
+    "SSO_AUTH_FAILED": "การยืนยันตัวตนผ่าน SSO ล้มเหลว โปรดตรวจสอบข้อมูลเข้าสู่ระบบแล้วลองอีกครั้ง",
+    "SSO_INVALID_RESPONSE": "การตอบกลับจาก SSO ไม่ถูกต้อง โปรดลองอีกครั้ง",
+    "SSO_UNEXPECTED_ERROR": "เกิดข้อผิดพลาดที่ไม่คาดคิดระหว่างเข้าสู่ระบบผ่าน SSO โปรดลองอีกครั้ง",
+    "FORGOT_PASSWORD": "ลืมรหัสผ่าน?",
+    "RESET_HERE": "รีเซ็ตที่นี่",
+    "NO_ACCOUNT": "ยังไม่มีบัญชีใช่ไหม",
+    "CREATE_ACCOUNT": "สร้างบัญชีใหม่",
+    "SETTINGS": "ตั้งค่า",
+    "CHANGE_LANGUAGE": "เปลี่ยนภาษา",
+    "TERMS": "ข้อกำหนดและเงื่อนไข",
+    "CHANGE_URL": "เปลี่ยน URL",
+    "MFA_SETUP_REQUIRED": {
+      "TITLE": "ต้องใช้การยืนยันตัวตนแบบสองขั้นตอน",
+      "MESSAGE": "บัญชีของคุณต้องใช้การยืนยันตัวตนแบบสองขั้นตอน เข้าสู่ระบบ SmartBiz บนเว็บเพื่อตั้งค่า แล้วกลับมาที่นี่",
+      "OPEN_WEB": "เปิดเว็บแอป",
+      "DISMISS": "ตกลง"
+    }
+  },
+  "FORGOT_PASSWORD": {
+    "EMAIL": "กรอกอีเมลของคุณ",
+    "EMAIL_ERROR": "กรอกอีเมลที่ถูกต้อง",
+    "RESET_HERE": "รีเซ็ตรหัสผ่าน",
+    "HEADER_TITLE": "รีเซ็ตรหัสผ่าน",
+    "TITLE": "ลืมรหัสผ่าน?",
+    "SUB_TITLE": "ไม่ต้องกังวล เราช่วยคุณได้",
+    "API_SUCCESS": "ส่งลิงก์รีเซ็ตรหัสผ่านไปที่อีเมลของคุณแล้ว"
+  },
+  "MFA": {
+    "TITLE": "การยืนยันตัวตนแบบสองขั้นตอน",
+    "CANCEL": "ยกเลิกและกลับไปหน้าเข้าสู่ระบบ",
+    "EMAIL": {
+      "TITLE": "ตรวจสอบอีเมลของคุณ",
+      "DESCRIPTION": "คุณกำลังเข้าสู่ระบบจากอุปกรณ์ใหม่",
+      "INSTRUCTIONS": "กรอกรหัส 6 หลักจากอีเมลของคุณ",
+      "REMEMBER_DEVICE": "ไม่ต้องถามอีกบนอุปกรณ์นี้เป็นเวลา 30 วัน"
+    },
+    "TABS": {
+      "AUTHENTICATOR_APP": "แอปยืนยันตัวตน",
+      "BACKUP_CODE": "รหัสสำรอง"
+    },
+    "INSTRUCTIONS": {
+      "AUTHENTICATOR": "กรอกรหัส 6 หลักจากแอปยืนยันตัวตนของคุณ",
+      "BACKUP": "กรอกรหัสสำรองรหัสใดรหัสหนึ่งของคุณ"
+    },
+    "PLACEHOLDERS": {
+      "BACKUP_CODE": "กรอกรหัสสำรอง"
+    },
+    "BUTTONS": {
+      "VERIFY": "ยืนยัน",
+      "VERIFYING": "กำลังยืนยัน..."
+    }
+  },
+  "CONVERSATION": {
+    "HEADER": {
+      "TITLE": "การสนทนา",
+      "CLEAR_FILTER": "ล้าง",
+      "SEARCH": "ค้นหา",
+      "FILTER": "ตัวกรอง",
+      "CLOSE": "ปิด",
+      "SELECT_ALL": "เลือกทั้งหมด",
+      "SELECT_ALL_TITLE": "เลือกทั้งหมด",
+      "DESELECT_ALL": "ยกเลิกการเลือกทั้งหมด",
+      "SELECT_ITEMS": "เลือกรายการ",
+      "SELECTED_COUNT": "เลือกแล้ว %{count} รายการ",
+      "DONE": "เสร็จ",
+      "MORE": "เพิ่มเติม",
+      "BACK_TO_MESSAGES": "กลับไปที่ข้อความ",
+      "BACK": "ย้อนกลับ",
+      "VOICE_CALL_FAILED": "ไม่สามารถเริ่มการโทรได้",
+      "WHATSAPP_CALL_FAILED": "ไม่สามารถเริ่มการโทรผ่าน WhatsApp ได้",
+      "WHATSAPP_CALL_PERMISSION_REQUESTED": "ส่งคำขออนุญาตโทรไปยังผู้ติดต่อแล้ว โปรดลองอีกครั้งเมื่อผู้ติดต่อยอมรับ",
+      "WHATSAPP_CALL_PERMISSION_PENDING": "เพิ่งส่งคำขออนุญาตโทรไปเมื่อไม่นานนี้ โปรดลองอีกครั้งเมื่อผู้ติดต่อยอมรับ",
+      "CALL_UNAVAILABLE": "ยังโทรจากแอปไม่ได้ โปรดเริ่มการโทรจากเว็บแอป"
+    },
+    "BULK": {
+      "LABEL": "ป้ายกำกับ",
+      "ASSIGN": "มอบหมาย",
+      "STATUS": "สถานะ",
+      "ADD_LABEL": "เพิ่มป้ายกำกับ",
+      "ASSIGN_TO": "มอบหมายให้",
+      "SEARCH_AGENTS": "ค้นหาพนักงาน",
+      "SEARCH_LABELS": "ค้นหาป้ายกำกับ"
+    },
+    "SPLIT_VIEW": {
+      "EMPTY": "เลือกการสนทนาเพื่อดูที่นี่"
+    },
+    "FILTERS": {
+      "RESET": "รีเซ็ตตัวกรอง",
+      "AGENT": {
+        "SEARCH_AGENT": "ค้นหาพนักงาน"
+      },
+      "INBOX": {
+        "TITLE": "กรองตามกล่องข้อความ"
+      },
+      "SORT_BY": {
+        "TITLE": "เรียงตาม",
+        "OPTIONS": {
+          "LATEST": "ล่าสุด",
+          "SORT_ON_CREATED_AT": "วันที่สร้าง",
+          "SORT_ON_PRIORITY": "ความสำคัญ"
+        }
+      },
+      "STATUS": {
+        "TITLE": "กรองตามสถานะ",
+        "OPTIONS": {
+          "OPEN": "เปิด",
+          "PENDING": "รอดำเนินการ",
+          "SNOOZED": "เลื่อนเวลา",
+          "RESOLVED": "เสร็จสิ้น",
+          "ALL": "ทั้งหมด"
+        }
+      },
+      "ASSIGNEE_TYPE": {
+        "TITLE": "กรองตามผู้รับผิดชอบ",
+        "OPTIONS": {
+          "ME": "ฉัน",
+          "UNASSIGNED": "ยังไม่มอบหมาย",
+          "ALL": "ทั้งหมด"
+        }
+      }
+    },
+    "ASSIGNEE": {
+      "LABELS": {
+        "SEARCH_LABELS": "ค้นหาป้ายกำกับ"
+      },
+      "AGENTS": {
+        "SEARCH_AGENT": "ค้นหาพนักงาน"
+      },
+      "STATUS": {
+        "HEADER_TITLE": "กำหนดสถานะ",
+        "TITLE": "กรองตามสถานะ",
+        "OPTIONS": {
+          "OPEN": "เปิด",
+          "PENDING": "รอดำเนินการ",
+          "SNOOZED": "เลื่อนเวลา",
+          "RESOLVED": "เสร็จสิ้น",
+          "ALL": "ทั้งหมด"
+        }
+      }
+    },
+    "DEFAULT_HEADER_TITLE": "การสนทนา",
+    "UPDATING": "กำลังอัปเดต...",
+    "MINE": "ของฉัน",
+    "UN_ASSIGNED": "ยังไม่มอบหมาย",
+    "ALL": "ทั้งหมด",
+    "EMPTY": "ไม่มีการสนทนาที่เปิดอยู่ในกลุ่มนี้",
+    "PICTURE_CONTENT": "ข้อความรูปภาพ",
+    "ATTACHMENT_CONTENT": "ไฟล์แนบ",
+    "DOWNLOAD": "ดาวน์โหลด",
+    "TODAY": "วันนี้",
+    "YESTERDAY": "เมื่อวาน",
+    "TYPE_MESSAGE": "พิมพ์ข้อความ",
+    "EXPAND_REPLY": "ขยายช่องตอบกลับ",
+    "COMPOSE": {
+      "REPLY": "ตอบกลับ",
+      "PRIVATE_NOTE": "โน้ตส่วนตัว",
+      "CLOSE": "ปิด",
+      "SEND": "ส่ง"
+    },
+    "TYPING": "กำลังพิมพ์",
+    "ALL_CONVERSATION_LOADED": "โหลดการสนทนาครบแล้ว",
+    "ASSIGN": "มอบหมายการสนทนา",
+    "FILE_SIZE_LIMIT": "ไฟล์แนบต้องมีขนาดไม่เกิน 5MB",
+    "SHARE": "แชร์การสนทนา",
+    "DETAILS": "รายละเอียด",
+    "LABELS": "ป้ายกำกับการสนทนา",
+    "ASSIGNED_AGENT": "พนักงานที่ได้รับมอบหมาย",
+    "TEAM": "ทีม",
+    "PRIVATE_MSG_INPUT": "เฉพาะพนักงานเท่านั้นที่มองเห็นข้อความนี้",
+    "PRIVATE_NOTE_SHORT": "โน้ตส่วนตัว",
+    "UNSUPPORTED_MESSAGE": "ไม่รองรับข้อความนี้ ดูข้อความนี้ได้ในแอป Facebook / Instagram",
+    "NOT_FOUND": {
+      "TITLE": "โหลดการสนทนาไม่ได้",
+      "RETRY": "ลองอีกครั้ง",
+      "BACK_TO_HOME": "กลับไปหน้าแรก",
+      "CLOSE": "ปิด",
+      "PANE_DESCRIPTION": "ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง การสนทนานี้อาจถูกลบหรือย้ายไปแล้ว",
+      "DESCRIPTION": "ดูเหมือนว่าจะโหลดการสนทนานี้ไม่ได้ อาจเกิดจากปัญหาเครือข่าย หรือการสนทนานี้ไม่มีอยู่แล้ว กดปุ่มลองอีกครั้งเพื่อโหลดใหม่"
+    },
+    "BOT": "บอท",
+    "EMAIL_HEAD": {
+      "TO": "ถึง",
+      "CC": "สำเนา",
+      "BCC": "สำเนาลับ",
+      "CC_BCC": "สำเนา/สำเนาลับ",
+      "REMOVE_CC": "ลบสำเนาและสำเนาลับ",
+      "REMOVE_BCC": "ลบสำเนาลับ"
+    },
+    "SELF_ASSIGN": "มอบหมายให้ฉัน",
+    "UN_ASSIGN": "ยกเลิกการมอบหมาย",
+    "CONVERSATION_NOT_FOUND": "โหลดการสนทนาไม่ได้",
+    "MARK_AS_PENDING": "ตั้งเป็นรอดำเนินการ",
+    "RESOLVE": "เสร็จสิ้น",
+    "REOPEN": "เปิดอีกครั้ง",
+    "OPEN": "เปิด",
+    "SNOOZE_UNTIL": "พักการสนทนาจนถึง",
+    "SNOOZE_UNTIL_NEXT_REPLY": "จนกว่าจะมีการตอบกลับ",
+    "SNOOZE_UNTIL_TOMORROW": "จนถึงพรุ่งนี้",
+    "SNOOZE_UNTIL_NEXT_WEEK": "จนถึงสัปดาห์หน้า",
+    "SNOOZE": "พักการสนทนา",
+    "CHANGE_PRIORITY": "เปลี่ยนความสำคัญ",
+    "MESSAGES": "ข้อความ",
+    "UNDEFINED_VARIABLES_TITLE": "ตัวแปรที่ยังไม่ได้กำหนด",
+    "UNDEFINED_VARIABLES_CLOSE": "ปิด",
+    "DELETE_MESSAGE_TITLE": "ต้องการลบข้อความนี้ใช่ไหม",
+    "DELETE_MESSAGE_SUB_TITLE": "การดำเนินการนี้ย้อนกลับไม่ได้",
+    "COPY_MESSAGE": "คัดลอกข้อความแล้ว",
+    "STORY_NOT_AVAILABLE": "สตอรี่นี้ไม่มีให้ดูแล้ว",
+    "AUDIO_NOT_AVAILABLE": "โหลดไฟล์เสียงนี้ไม่ได้",
+    "FILE_LOAD_ERROR": "โหลดไฟล์ไม่สำเร็จ",
+    "FILE_PREVIEW_ERROR": "ดูตัวอย่างไฟล์ไม่ได้",
+    "DELETE_MESSAGE_SUCCESS": "ลบข้อความสำเร็จแล้ว",
+    "NO_CONTENT": "ไม่มีเนื้อหา",
+    "ASSIGN_CHANGE": "เปลี่ยนผู้รับผิดชอบการสนทนาแล้ว",
+    "TEAM_CHANGE": "เปลี่ยนทีมการสนทนาแล้ว",
+    "STATUS_CHANGE": "เปลี่ยนสถานะการสนทนาแล้ว",
+    "PRIORITY_CHANGE": "เปลี่ยนความสำคัญของการสนทนาแล้ว",
+    "PARTICIPANT_CHANGE": "เปลี่ยนผู้เข้าร่วมการสนทนาแล้ว",
+    "CHANGE_STATUS": "เปลี่ยนสถานะ",
+    "SEARCH_TEAM": "ค้นหาทีม",
+    "PRIORITY": {
+      "TITLE": "ความสำคัญ",
+      "OPTIONS": {
+        "NONE": "ไม่มี",
+        "URGENT": "เร่งด่วน",
+        "HIGH": "สูง",
+        "MEDIUM": "ปานกลาง",
+        "LOW": "ต่ำ"
+      },
+      "CHANGE_PRIORITY": {
+        "SELECT_PLACEHOLDER": "ไม่มี",
+        "INPUT_PLACEHOLDER": "เลือกความสำคัญ",
+        "NO_RESULTS": "ไม่พบผลลัพธ์",
+        "SUCCESSFUL": "เปลี่ยนความสำคัญของการสนทนา ID %{conversationId} เป็น %{priority} แล้ว",
+        "FAILED": "เปลี่ยนความสำคัญไม่สำเร็จ โปรดลองอีกครั้ง"
+      }
+    },
+    "ITEM": {
+      "ASSIGN": "มอบหมาย",
+      "STATUS": "สถานะ"
+    },
+    "ATTACHMENTS": {
+      "image": {
+        "CONTENT": "ข้อความรูปภาพ"
+      },
+      "audio": {
+        "CONTENT": "ข้อความเสียง"
+      },
+      "video": {
+        "CONTENT": "ข้อความวิดีโอ"
+      },
+      "file": {
+        "CONTENT": "ไฟล์แนบ"
+      },
+      "location": {
+        "CONTENT": "ตำแหน่งที่ตั้ง"
+      },
+      "fallback": {
+        "CONTENT": "แชร์ลิงก์"
+      },
+      "contact": {
+        "CONTENT": "แชร์ผู้ติดต่อ"
+      }
+    },
+    "LONG_PRESS_ACTIONS": {
+      "COPY": "คัดลอก",
+      "REPLY": "ตอบกลับ",
+      "DELETE_MESSAGE": "ลบข้อความ",
+      "TRANSLATE": "แปล"
+    },
+    "FAILED_TO_SEND": "ส่งไม่สำเร็จ",
+    "RETRY_MESSAGE": "ลองอีกครั้ง",
+    "RETRY_MESSAGE_ERROR": "ส่งข้อความซ้ำไม่สำเร็จ",
+    "TRANSLATE_SUCCESS": "แปลข้อความแล้ว",
+    "TRANSLATE_ERROR": "แปลข้อความไม่สำเร็จ",
+    "VIEW_ORIGINAL": "ดูต้นฉบับ",
+    "VIEW_TRANSLATED": "ดูคำแปล",
+    "EMAIL_HEADER": {
+      "FROM": "จาก",
+      "TO": "ถึง",
+      "BCC": "สำเนาลับ",
+      "CC": "สำเนา",
+      "SUBJECT": "หัวเรื่อง",
+      "EXPAND": "ขยายอีเมล"
+    },
+    "ACTIONS": {
+      "ASSIGNEE": {
+        "EMPTY": "ยังไม่มอบหมาย",
+        "ASSIGN": "มอบหมาย",
+        "EDIT": "แก้ไข"
+      },
+      "TEAM": {
+        "EMPTY": "ยังไม่ได้มอบหมายทีม",
+        "ASSIGN": "มอบหมาย"
+      },
+      "PRIORITY": {
+        "EMPTY": "ยังไม่ได้กำหนดความสำคัญ",
+        "EDIT": "แก้ไข"
+      }
+    },
+    "VOICE_CALL": {
+      "INCOMING_CALL": "สายเข้า",
+      "OUTGOING_CALL": "สายออก",
+      "CALL_IN_PROGRESS": "กำลังสนทนา",
+      "NO_ANSWER_OUTBOUND_LABEL": "ไม่มีผู้รับสาย",
+      "NO_ANSWER_OUTBOUND_SUBTEXT": "ผู้ติดต่อไม่รับสาย",
+      "MISSED_CALL": "สายที่ไม่ได้รับ",
+      "JOIN_CALL": "เข้าร่วมสาย",
+      "CALL_BACK": "โทรกลับ",
+      "MISSED_CALL_INBOUND_SUBTEXT": "ไม่มีพนักงานรับสาย",
+      "MISSED_CALL_DECLINED_BY": "ปฏิเสธโดย %{agentName}",
+      "MISSED_CALL_OUTSIDE_HOURS": "นอกเวลาทำการ",
+      "CALL_ENDED": "วางสายแล้ว",
+      "HANDLED_BY": "ดูแลโดย %{agentName}",
+      "NOT_ANSWERED_YET": "ยังไม่มีผู้รับสาย",
+      "CALLING": "กำลังโทร…",
+      "TRANSCRIPT": "บันทึกการสนทนา",
+      "TRANSCRIPT_SHOW_MORE": "แสดงเพิ่มเติม",
+      "TRANSCRIPT_SHOW_LESS": "แสดงน้อยลง"
+    },
+    "VOICE_WIDGET": {
+      "INCOMING_CALL": "สายเข้า",
+      "UNKNOWN_CALLER": "ไม่ทราบผู้โทร",
+      "END_CALL_TO_SWITCH_ACCOUNT": "วางสายก่อนสลับบัญชี",
+      "MICROPHONE_BLOCKED_TITLE": "ไมโครโฟนถูกปิดสำหรับ SmartBiz",
+      "MICROPHONE_BLOCKED_BODY": "การโทรต้องใช้ไมโครโฟน เปิดสิทธิ์ในการตั้งค่าเพื่อโทรออกและรับสายจากแอป",
+      "OPEN_SETTINGS": "เปิดการตั้งค่า",
+      "NOT_NOW": "ไว้ทีหลัง",
+      "REJECT_CALL": "ปฏิเสธสาย",
+      "JOIN_CALL": "รับสาย",
+      "END_CALL": "วางสาย",
+      "GO_TO_CONVERSATION": "เปิดการสนทนา",
+      "ANSWER_UNAVAILABLE": "ยังรับสายจากแอปไม่ได้ โปรดรับสายจากเว็บแอป",
+      "REJECT_FAILED": "ปฏิเสธสายไม่สำเร็จ",
+      "CALLING": "กำลังโทร…",
+      "RINGING": "กำลังเรียกสาย…",
+      "CONNECTING": "กำลังเชื่อมต่อ…",
+      "MUTE": "ปิดเสียง",
+      "UNMUTE": "เปิดเสียง",
+      "SPEAKER": "ลำโพง",
+      "AUDIO_ROUTE": "เสียง",
+      "ON_HOLD": "พักสายอยู่",
+      "RESUME": "กลับมาต่อสาย",
+      "INCOMING_CALLS_COUNT": "สายเข้า %{count} สาย",
+      "END_AND_ANSWER": "วางสายเดิมและรับสาย",
+      "SILENCE_ALL": "ปิดเสียงทั้งหมดสำหรับฉัน",
+      "ANSWERING_ENDS_CURRENT": "การรับสายจะวางสายที่คุณคุยอยู่",
+      "ANSWERING_THIS_ENDS_CURRENT": "การรับสายนี้จะวางสายที่คุณคุยอยู่",
+      "TAP_HINT": "แตะที่สายเพื่อรับหรือปฏิเสธ การปิดเสียงทั้งหมดจะซ่อนสายเหล่านี้สำหรับคุณเท่านั้น สายจะยังดังสำหรับพนักงานคนอื่น",
+      "RINGING_FOR": "ดังมาแล้ว %{duration}",
+      "CALL_SCREEN_TITLE": "SmartBiz Audio",
+      "VIEW": "ดู",
+      "HOLD": "พักสาย",
+      "ROUTE_EARPIECE": "หูฟังโทรศัพท์",
+      "ROUTE_SPEAKER": "ลำโพง",
+      "ROUTE_BLUETOOTH": "บลูทูธ",
+      "ROUTE_WIRED": "หูฟังแบบมีสาย",
+      "ANSWERED_ELSEWHERE": "พนักงานคนอื่นรับสายนี้แล้ว",
+      "CALL_ALREADY_ENDED": "ผู้โทรวางสายก่อนที่คุณจะรับ",
+      "JOIN_FAILED": "เชื่อมต่อสายไม่สำเร็จ",
+      "MINIMISE": "ย่อหน้าจอการโทร",
+      "RETURN_TO_CALL": "กลับไปที่สาย"
+    }
+  },
+  "FILTER": {
+    "ALL_INBOXES": "ทุกกล่องข้อความ",
+    "FILTER_BY_ASSIGNEE_TYPE": "กรองตามผู้รับผิดชอบ",
+    "FILTER_BY_CONVERSATION_STATUS": "กรองตามสถานะการสนทนา",
+    "SORT_BY": "เรียงตาม",
+    "FILTER_BY_INBOX": "กรองตามกล่องข้อความ",
+    "HEADER_TITLE": "ตัวกรองการสนทนา",
+    "CHOOSE_INBOX": "เลือกกล่องข้อความ",
+    "CHOOSE_STATUS": "สถานะการสนทนา",
+    "OPEN": "เปิด",
+    "RESOLVED": "เสร็จสิ้น",
+    "BOT": "บอท",
+    "SUBMIT": "ยืนยัน",
+    "PENDING": "รอดำเนินการ",
+    "SNOOZED": "เลื่อนเวลา"
+  },
+  "SETTINGS": {
+    "HEADER_TITLE": "ตั้งค่า",
+    "SET_AVAILABILITY": "ตั้งสถานะเป็น",
+    "CHANGE_AVAILABILITY": "ตั้งสถานะการทำงาน",
+    "AVAILABILITY_ERROR": "เปลี่ยนสถานะไม่สำเร็จ โปรดลองอีกครั้ง",
+    "AVAILABILITY": "สถานะการทำงาน",
+    "STATUS": "สถานะ",
+    "RECEIVE_CONVERSATIONS": "รับการสนทนา",
+    "RECEIVE_VOICE_CALLS": "รับสายโทร",
+    "WORK_PAUSED": "คุณจะไม่ได้รับการสนทนาหรือสายใหม่จนกว่าจะกลับมาออนไลน์",
+    "PREFERENCES": "การตั้งค่าทั่วไป",
+    "ABOUT": "เกี่ยวกับ",
+    "SUPPORT": "ความช่วยเหลือ",
+    "SWITCH_ACCOUNT": "สลับบัญชี",
+    "CHANGE_LANGUAGE": "เปลี่ยนภาษา",
+    "NOTIFICATIONS": "การแจ้งเตือน",
+    "NOTIFICATION_PREFERENCES": "การตั้งค่าการแจ้งเตือน",
+    "READ_DOCS": "อ่านคู่มือ",
+    "CHAT_WITH_US": "คุยกับเรา",
+    "LOGOUT": "ออกจากระบบ",
+    "SUBMIT": "ยืนยัน",
+    "SET_LANGUAGE": "ตั้งค่าภาษา",
+    "DEBUG_ACTIONS": "เครื่องมือดีบัก",
+    "APPEARANCE": "รูปลักษณ์",
+    "APPEARANCE_SYSTEM": "ตามระบบ",
+    "APPEARANCE_LIGHT": "สว่าง",
+    "APPEARANCE_DARK": "มืด",
+    "APPEARANCE_SYSTEM_DESCRIPTION": "ตามระบบจะใช้รูปลักษณ์เดียวกับอุปกรณ์ของคุณ"
+  },
+  "NOTIFICATION": {
+    "SPLIT_VIEW_EMPTY": "เลือกการแจ้งเตือนเพื่อดูการสนทนา",
+    "HEADER_TITLE": "การแจ้งเตือน",
+    "INBOX": "กล่องข้อความ",
+    "EMPTY": "ยังไม่มีการแจ้งเตือน",
+    "EMPTY_MORE_TEXT": "การแจ้งเตือนจะแสดงที่นี่เมื่อคุณเริ่มได้รับ",
+    "ALL_NOTIFICATION_LOADED": "โหลดการแจ้งเตือนครบแล้ว",
+    "MARK_ALL": "ทำเครื่องหมายว่าอ่านแล้วทั้งหมด",
+    "CANCEL": "ยกเลิก",
+    "DELETE": "ลบ",
+    "TYPES": {
+      "CONVERSATION_MENTION": "คุณถูกกล่าวถึงในการสนทนา",
+      "CONVERSATION_CREATION": "มีการสร้างการสนทนาใหม่",
+      "CONVERSATION_ASSIGNMENT": "มีการสนทนาที่มอบหมายให้คุณ",
+      "ASSIGNED_CONVERSATION_NEW_MESSAGE": "มีข้อความใหม่ในการสนทนาที่ได้รับมอบหมาย",
+      "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "มีข้อความใหม่ในการสนทนาที่คุณเข้าร่วม",
+      "SLA_MISSED_FIRST_RESPONSE": "การสนทนาพลาดเป้าหมาย SLA การตอบกลับครั้งแรก",
+      "SLA_MISSED_NEXT_RESPONSE": "การสนทนาพลาดเป้าหมาย SLA การตอบกลับครั้งถัดไป",
+      "SLA_MISSED_RESOLUTION": "การสนทนาพลาดเป้าหมาย SLA การเสร็จสิ้น",
+      "VOICE_CALL_MISSED": "สายที่ไม่ได้รับ"
+    },
+    "FILTERS": {
+      "SORT_BY": {
+        "TITLE": "เรียงตาม",
+        "OPTIONS": {
+          "ASC": "เก่าสุด",
+          "DESC": "ใหม่สุด"
+        }
+      }
+    },
+    "ALERTS": {
+      "MARK_AS_READ": "ทำเครื่องหมายการแจ้งเตือนว่าอ่านแล้ว",
+      "MARK_AS_UNREAD": "ทำเครื่องหมายการแจ้งเตือนว่ายังไม่อ่าน",
+      "SNOOZE": "เลื่อนเวลาการแจ้งเตือนแล้ว",
+      "DELETE": "ลบการแจ้งเตือนแล้ว",
+      "MARK_ALL_READ": "ทำเครื่องหมายการแจ้งเตือนทั้งหมดว่าอ่านแล้ว",
+      "DELETE_ALL": "ลบการแจ้งเตือนทั้งหมดแล้ว",
+      "DELETE_ALL_READ": "ลบการแจ้งเตือนที่อ่านแล้วทั้งหมดแล้ว"
+    }
+  },
+  "AVAILABILITY": {
+    "ONLINE": "ออนไลน์",
+    "BUSY": "ไม่ว่าง",
+    "OFFLINE": "ออฟไลน์"
+  },
+  "NOTIFICATION_PREFERENCE": {
+    "TITLE": "การตั้งค่าการแจ้งเตือน",
+    "EMAIL": "การแจ้งเตือนทางอีเมล",
+    "PUSH": "การแจ้งเตือนแบบพุช",
+    "CONVERSATION_CREATE_PUSH": "มีการสร้างการสนทนาใหม่",
+    "CONVERSATION_ASSIGNEE_PUSH": "มีการมอบหมายการสนทนาให้คุณ",
+    "CONVERSATION_ASSIGNED_NEW_MESSAGE_PUSH": "มีข้อความใหม่ในการสนทนาที่ได้รับมอบหมาย",
+    "CONVERSATION_MENTION": "มีการกล่าวถึงคุณในการสนทนา",
+    "CONVERSATION_PARTICIPATING_NEW_MESSAGE_PUSH": "มีข้อความใหม่ในการสนทนาที่คุณเข้าร่วม",
+    "CONVERSATION_SLA_MISSED_FIRST_RESPONSE": "การสนทนาพลาด SLA การตอบกลับครั้งแรก",
+    "CONVERSATION_SLA_MISSED_NEXT_RESPONSE": "การสนทนาพลาด SLA การตอบกลับครั้งถัดไป",
+    "CONVERSATION_SLA_MISSED_RESOLUTION": "การสนทนาพลาด SLA การเสร็จสิ้น",
+    "VOICE_CALL_MISSED": "คุณพลาดสาย"
+  },
+  "CONVERSATION_DETAILS": {
+    "TITLE": "แอตทริบิวต์",
+    "BROWSER": "เบราว์เซอร์",
+    "OPERATING_SYSTEM": "ระบบปฏิบัติการ",
+    "INITIATED_AT": "เริ่มเมื่อ",
+    "INITIATED_FROM": "เริ่มจาก",
+    "IP_ADDRESS": "ที่อยู่ IP",
+    "CONVERSATION_ID": "ID การสนทนา",
+    "CLIPBOARD_SUCCESS": "คัดลอกไปยังคลิปบอร์ดแล้ว"
+  },
+  "CONTACT_DETAILS": {
+    "TITLE": "รายละเอียดผู้ติดต่อ",
+    "EMAIL": "อีเมล",
+    "PHONE_NUMBER": "หมายเลขโทรศัพท์",
+    "PHONE": "โทรศัพท์",
+    "CALL": "โทร",
+    "CALL_OPTIONS_TITLE": "เลือกวิธีโทร",
+    "PHONE_DIALER": "แอปโทรศัพท์",
+    "LOCATION": "ที่อยู่",
+    "COMPANY": "บริษัท",
+    "CONTACT_ATTRIBUTES": "แอตทริบิวต์ผู้ติดต่อ",
+    "VALUE_UNAVAILABLE": "ไม่มีข้อมูล"
+  },
+  "CONVERSATION_PARTICIPANTS": {
+    "TITLE": "ผู้เข้าร่วม",
+    "TOTAL_PARTICIPANTS_TEXT": "มีผู้เข้าร่วม %{count} คน",
+    "TOTAL_PARTICIPANT_TEXT": "มีผู้เข้าร่วม %{count} คน",
+    "NO_PARTICIPANTS_TEXT": "ยังไม่มีผู้เข้าร่วม",
+    "WATCH_CONVERSATION": "เข้าร่วมการสนทนา",
+    "YOU_ARE_WATCHING": "คุณเข้าร่วมอยู่",
+    "NO_RECORDS_FOUND": "ไม่พบผลลัพธ์",
+    "SELECT_PARTICIPANTS": "เลือกพนักงาน",
+    "ADD_PARTICIPANTS": "เลือกผู้เข้าร่วม",
+    "REMAINING_PARTICIPANTS_TEXT": "คนอื่น",
+    "REMAINING_PARTICIPANT_TEXT": "คนอื่น",
+    "ADD_PARTICIPANT": "เพิ่มผู้เข้าร่วม"
+  },
+  "CONTACT_ATTRIBUTES": {
+    "TITLE": "แอตทริบิวต์ผู้ติดต่อ"
+  },
+  "CONVERSATION_ACTION": {
+    "TITLE": "การดำเนินการ",
+    "OPTIONS": {
+      "OPEN": "เปิด",
+      "PENDING": "รอดำเนินการ",
+      "SNOOZED": "เลื่อนเวลา",
+      "RESOLVED": "เสร็จสิ้น"
+    }
+  },
+  "CONVERSATION_ATTACHMENT": {
+    "OPTIONS": {
+      "PHOTOS": "รูปภาพ",
+      "CAMERA": "กล้อง",
+      "ATTACH_FILE": "แนบไฟล์",
+      "MACROS": "มาโคร",
+      "WHATSAPP_TEMPLATES": "เทมเพลต WhatsApp"
+    }
+  },
+  "CONVERSATION_TEAMS": {
+    "TITLE": "มอบหมายทีม",
+    "SELECT_TEAM": "เลือกทีม",
+    "NO_RESULT": "ไม่พบทีม"
+  },
+  "CONVERSATION_LABELS": {
+    "TITLE": "ป้ายกำกับการสนทนา",
+    "ADD_LABEL": "เพิ่มป้ายกำกับ",
+    "EMPTY_LIST": "โปรดเพิ่มป้ายกำกับในบัญชีของคุณ",
+    "NO_LABEL": "ยังไม่มีป้ายกำกับ",
+    "UPDATE_LABEL": "อัปเดตป้ายกำกับสำเร็จแล้ว",
+    "SELECTED": "ที่เลือก",
+    "NOT_SELECTED": "ยังไม่ได้เลือกป้ายกำกับ",
+    "NO_RESULT": "ไม่พบป้ายกำกับ"
+  },
+  "CONTACT_LABELS": {
+    "TITLE": "ป้ายกำกับผู้ติดต่อ",
+    "ADD_LABEL": "เพิ่มป้ายกำกับ",
+    "EMPTY_LIST": "โปรดเพิ่มป้ายกำกับในบัญชีของคุณ",
+    "NO_LABEL": "ยังไม่มีป้ายกำกับ",
+    "UPDATE_LABEL": "อัปเดตป้ายกำกับสำเร็จแล้ว",
+    "SELECTED": "ที่เลือก",
+    "NOT_SELECTED": "ยังไม่ได้เลือกป้ายกำกับ",
+    "NO_RESULT": "ไม่พบป้ายกำกับ"
+  },
+  "CONVERSATION_AGENTS": {
+    "TITLE": "มอบหมายพนักงาน",
+    "SELECT_AGENT": "เลือกพนักงาน",
+    "NO_RESULT": "ไม่พบพนักงาน"
+  },
+  "AGENT": {
+    "TITLE": "เลือกพนักงาน"
+  },
+  "TEAMS": {
+    "TITLE": "เลือกทีม",
+    "EMPTY": "โปรดเพิ่มทีมในบัญชีของคุณเพื่อมอบหมายการสนทนาให้ทีม",
+    "CHANGE_TEAMS": "เปลี่ยนทีมการสนทนาแล้ว"
+  },
+  "ERRORS": {
+    "COMMON_ERROR": "เชื่อมต่อเซิร์ฟเวอร์ SmartBiz ไม่ได้ โปรดลองอีกครั้งภายหลัง",
+    "UNABLE_TO_OPEN_LINK": "เปิดลิงก์นี้ไม่ได้",
+    "OfFLINE": "เชื่อมต่อ Wi-Fi หรือเครือข่ายมือถือเพื่อกลับมาออนไลน์",
+    "CANNOT_FETCH": "เกิดข้อผิดพลาดในการโหลดข้อมูล โปรดลองอีกครั้ง",
+    "AUTH": "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง",
+    "NO_ACCOUNTS_MESSAGE": "คุณไม่มีสิทธิ์เข้าถึงบัญชี SmartBiz ใด ๆ",
+    "UNEXPECTED_TITLE": "เกิดข้อผิดพลาด",
+    "UNEXPECTED_DESCRIPTION": "แอปพบปัญหาที่ไม่คาดคิด ลองอีกครั้งได้โดยไม่ต้องเปิดแอปใหม่",
+    "TRY_AGAIN": "ลองอีกครั้ง"
+  },
+  "SUCCESS": {
+    "AUTH": "เข้าสู่ระบบสำเร็จ"
+  },
+  "SERVER_UPGRADE": {
+    "TITLE": "ต้องอัปเกรดเซิร์ฟเวอร์",
+    "WARNING_FOR_AGENT": "ดูเหมือนว่าเซิร์ฟเวอร์ SmartBiz ที่คุณใช้ไม่รองรับแอปมือถือนี้ โปรดติดต่อผู้ดูแลระบบเพื่ออัปเกรดเซิร์ฟเวอร์ SmartBiz",
+    "WARNING_FOR_ADMIN": "ดูเหมือนว่าเซิร์ฟเวอร์ SmartBiz ที่คุณใช้ไม่รองรับแอปมือถือนี้ ต้องอัปเกรดเซิร์ฟเวอร์เป็นเวอร์ชัน %{minimumVersion} ขึ้นไป"
+  },
+  "EXIT": {
+    "TITLE": "ออก",
+    "SUBTITLE": "ต้องการออกจากแอปใช่ไหม",
+    "CANCEL": "ยกเลิก",
+    "OK": "ตกลง"
+  },
+  "BANNER": {
+    "TWILIO_WHATSAPP_CAN_REPLY": "คุณตอบกลับการสนทนานี้ได้ด้วยข้อความเทมเพลตเท่านั้น เนื่องจาก",
+    "TWILIO_WHATSAPP_24_HOURS_WINDOW": "ข้อจำกัดช่วงเวลาส่งข้อความ 24 ชั่วโมง",
+    "24_HOURS_WINDOW": "ข้อจำกัดช่วงเวลาส่งข้อความ 24 ชั่วโมง",
+    "CANNOT_REPLY": "คุณตอบกลับไม่ได้เนื่องจาก",
+    "ANONYMOUS_CALLER_CANNOT_REPLY": "ไม่สามารถส่งข้อความได้ เนื่องจากไม่มีเบอร์โทรศัพท์ของผู้โทรรายนี้"
+  },
+  "SLA": {
+    "FRT": "FRT",
+    "NRT": "NRT",
+    "RT": "RT",
+    "STATUS": {
+      "FRT": "FRT %{status}",
+      "NRT": "NRT %{status}",
+      "RT": "RT %{status}",
+      "MISSED": "เกินกำหนด",
+      "DUE": "เหลือเวลา"
+    },
+    "MISSES": {
+      "TITLE": "SLA ที่พลาด",
+      "FRT": "เวลาตอบกลับครั้งแรก",
+      "NRT": "เวลาตอบกลับครั้งถัดไป",
+      "RT": "เวลาในการเสร็จสิ้น",
+      "SHOW_MORE": "อีก {count} รายการ",
+      "HIDE": "ซ่อน {count} แถว"
+    }
+  },
+  "MACRO": {
+    "TITLE": "มาโคร",
+    "SELECT_MACRO": "เลือกมาโคร",
+    "ACTIONS": {
+      "RUN": "เรียกใช้"
+    },
+    "EXECUTION_SUCCESS": "เรียกใช้มาโครสำเร็จแล้ว",
+    "EXECUTION_ERROR": "เรียกใช้มาโครไม่สำเร็จ",
+    "NO_MACROS": "ไม่พบมาโคร"
+  },
+  "CONTENT_TEMPLATE": {
+    "TITLE": "เทมเพลต",
+    "SELECT_TEMPLATE": "เลือกเทมเพลต WhatsApp",
+    "VARIABLES": "ตัวแปร",
+    "SEND": "ส่ง",
+    "NO_TEMPLATES": "ไม่มีเทมเพลต",
+    "NO_RESULTS": "ไม่พบเทมเพลตที่ตรงกับการค้นหา",
+    "SEARCH_PLACEHOLDER": "ค้นหาเทมเพลตที่ต้องการส่ง",
+    "IMAGE_URL": "URL รูปภาพ",
+    "VIDEO_URL": "URL วิดีโอ",
+    "DOCUMENT_URL": "URL เอกสาร",
+    "MEDIA_URL": "URL สื่อ",
+    "IMAGE_URL_PLACEHOLDER": "https://...",
+    "MEDIA_URL_PLACEHOLDER": "https://...",
+    "IMAGE_PREVIEW_FAILED": "โหลดรูปภาพจาก URL ไม่ได้",
+    "DOCUMENT_NAME": "ชื่อเอกสาร",
+    "DOCUMENT_NAME_PLACEHOLDER": "ชื่อไฟล์ (ไม่บังคับ)",
+    "BUTTON_PARAMETERS": "พารามิเตอร์ของปุ่ม"
+  },
+  "SEARCH": {
+    "PLACEHOLDER": "พิมพ์อย่างน้อย 2 ตัวอักษรเพื่อค้นหา",
+    "HINT": "ค้นหาด้วย ID การสนทนา อีเมล หมายเลขโทรศัพท์ หรือข้อความ เพื่อผลการค้นหาที่ดียิ่งขึ้น",
+    "ALL_RESULTS": "ผลลัพธ์ทั้งหมด",
+    "RECENT_SEARCHES": "การค้นหาล่าสุด",
+    "CLEAR_ALL": "ล้างทั้งหมด",
+    "VIEW_MORE": "ดูเพิ่มเติม",
+    "TAP_TO_RETRY": "แตะเพื่อลองอีกครั้ง",
+    "NO_RESULTS": "ไม่พบ{{sectionLabel}}ที่ตรงกับ '{{searchQuery}}'",
+    "ERROR_CANCELLED": "โหลดผลลัพธ์ไม่ได้",
+    "ERROR_GENERIC": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง",
+    "SECTIONS": {
+      "CONTACTS": "ผู้ติดต่อ",
+      "CONVERSATIONS": "การสนทนา",
+      "MESSAGES": "ข้อความ"
+    }
+  },
+  "COPILOT": {
+    "IMPROVE_REPLY": "ปรับปรุงคำตอบ",
+    "CHANGE_TONE": "เปลี่ยนน้ำเสียง",
+    "FIX_GRAMMAR": "แก้ไวยากรณ์",
+    "SUGGEST_REPLY": "แนะนำคำตอบ",
+    "SUMMARIZE": "สรุปการสนทนา",
+    "SUMMARIZE_SHORT": "สรุป",
+    "THINKING": "Copilot กำลังคิด",
+    "FOLLOW_UP_PLACEHOLDER": "ส่งคำสั่งเพิ่มเติมหรือถามต่อ",
+    "SELECT_TONE": "เลือกน้ำเสียง",
+    "TONE_PROFESSIONAL": "มืออาชีพ",
+    "TONE_FRIENDLY": "เป็นกันเอง",
+    "TONE_STRAIGHTFORWARD": "ตรงไปตรงมา",
+    "TONE_CASUAL": "สบาย ๆ",
+    "TONE_CONFIDENT": "มั่นใจ",
+    "GENERATION_FAILED": "สร้างเนื้อหาไม่สำเร็จ โปรดลองอีกครั้ง",
+    "FOLLOW_UP_FAILED": "ส่งคำถามต่อไม่สำเร็จ โปรดลองอีกครั้ง"
+  }
+}
