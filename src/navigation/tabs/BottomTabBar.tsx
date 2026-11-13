@@ -202,7 +202,8 @@ const TabItem = (props: any) => {
             ? tailwind.style(`h-[${buttonSize}px] w-[${buttonSize}px] items-center justify-center`)
             : floating
               ? tailwind.style(`h-[48px] w-[${FLOATING_TAB_WIDTH}px] items-center justify-center`)
-              : undefined
+              : // Centre the icon over its label (the label can be wider than the icon).
+                tailwind.style('items-center')
         }
         onPress={onPress}
         onLongPress={onLongPress}>
