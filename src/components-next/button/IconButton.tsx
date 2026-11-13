@@ -23,9 +23,11 @@ const getButtonStyles = (
   disabled: boolean,
   secondaryBackground?: string,
 ) => {
-  const baseStyles = 'py-[11px] flex-row items-center justify-center rounded-[13px] gap-4';
-  const variantStyles = isPrimary ? 'bg-blue-800' : (secondaryBackground ?? 'bg-gray-50');
-  const pressedStyles = isPrimary ? 'opacity-95' : pressed ? 'bg-gray-100' : '';
+  const baseStyles = 'py-[11px] flex-row items-center justify-center rounded-[10px] gap-4';
+  const variantStyles = isPrimary
+    ? 'bg-blue-700'
+    : (secondaryBackground ?? 'bg-white border border-gray-400');
+  const pressedStyles = isPrimary ? (pressed ? 'bg-blue-800' : '') : pressed ? 'bg-gray-100' : '';
 
   return tailwind.style(baseStyles, variantStyles, pressedStyles, disabled ? 'opacity-40' : '');
 };

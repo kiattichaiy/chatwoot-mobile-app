@@ -130,7 +130,7 @@ export const SearchResultContactItem = ({
       style={({ pressed }) => [
         tailwind.style(
           'flex-row items-start px-4 py-3',
-          !isLast && 'border-b border-b-blackA-A3',
+          !isLast && 'border-b border-b-gray-300',
           pressed ? 'bg-gray-50' : '',
         ),
       ]}

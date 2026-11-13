@@ -38,7 +38,6 @@ type ContactOptionProps = {
 
 const ContactOptionComponent = (props: ContactOptionProps) => {
   const tailwind = useTailwind();
-  const isInContactPane = useIsInContactPane() || IOS_DESIGN;
   const OPTION_WIDTH = (useContainerWidth() - 32 - 12 * 3) / 2;
   const { option, handleOptionPress, disabled = false } = props;
 
@@ -56,7 +55,7 @@ const ContactOptionComponent = (props: ContactOptionProps) => {
         style={({ pressed }) => [
           tailwind.style(
             'flex items-center justify-center flex-1 rounded-xl py-3',
-            isInContactPane ? 'bg-white' : 'bg-gray-50',
+            'bg-white border border-gray-300',
             `w-[${OPTION_WIDTH}px]`,
             pressed ? 'bg-gray-100' : '',
             disabled ? 'opacity-40' : '',

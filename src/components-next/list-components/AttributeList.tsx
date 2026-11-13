@@ -56,8 +56,8 @@ const AttributeItem = (props: AttributeItemProps) => {
       style={({ pressed }) => [
         tailwind.style(
           pressed ? 'bg-gray-100' : '',
-          index === 0 ? 'rounded-t-[13px]' : '',
-          isLastItem ? 'rounded-b-[13px]' : '',
+          index === 0 ? 'rounded-t-[14px]' : '',
+          isLastItem ? 'rounded-b-[14px]' : '',
         ),
       ]}>
       <Animated.View style={tailwind.style('flex flex-row items-center px-3')}>
@@ -70,12 +70,13 @@ const AttributeItem = (props: AttributeItemProps) => {
           style={tailwind.style(
             'flex-1 flex-row items-center justify-between py-[11px]',
             listItem.icon ? 'ml-3' : '',
-            !isLastItem ? 'border-b-[1px] border-b-blackA-A3' : '',
+            !isLastItem ? 'border-b-[1px] border-b-gray-300' : '',
           )}>
           <Animated.View>
             <Animated.Text
               style={tailwind.style(
-                'text-base font-inter-420-20 leading-[22px] tracking-[0.16px] text-gray-950',
+                // SmartBiz web table: muted label column, dark value column.
+                'text-sm font-inter-medium-24 leading-[20px] tracking-[0.16px] text-gray-900',
               )}>
               {listItem.title}
             </Animated.Text>
@@ -85,9 +86,9 @@ const AttributeItem = (props: AttributeItemProps) => {
               numberOfLines={1}
               ellipsizeMode="tail"
               style={tailwind.style(
-                'text-base font-inter-normal-20 leading-[22px] tracking-[0.16px] overflow-hidden',
+                'text-sm font-inter-normal-20 leading-[20px] tracking-[0.16px] overflow-hidden',
                 listItem.subtitleType === 'light' ? 'text-gray-900' : 'text-gray-950',
-                listItem.type === 'link' ? 'text-blue-800 underline' : '',
+                listItem.type === 'link' ? 'text-blue-700' : '',
               )}>
               {expandTabs(formattedValue)}
             </Animated.Text>
@@ -111,10 +112,10 @@ export const AttributeList = (props: AttributeListProps) => {
   return (
     <Animated.View>
       {sectionTitle ? (
-        <Animated.View style={tailwind.style('pl-4 pb-3')}>
+        <Animated.View style={tailwind.style('pl-5 pb-2')}>
           <Animated.Text
             style={tailwind.style(
-              'text-sm font-inter-medium-24 leading-[16px] tracking-[0.32px] text-gray-700',
+              'text-xs font-inter-580-24 leading-[16px] tracking-[0.6px] uppercase text-gray-900',
             )}>
             {sectionTitle}
           </Animated.Text>
@@ -122,7 +123,7 @@ export const AttributeList = (props: AttributeListProps) => {
       ) : null}
       <Animated.View
         style={[
-          tailwind.style('rounded-[13px] mx-4 bg-white'),
+          tailwind.style('rounded-[14px] mx-4 bg-white border border-gray-300'),
           isInPane ? null : styles.listShadow,
         ]}>
         {list.map(
@@ -153,7 +154,7 @@ const styles = StyleSheet.create({
         elevation: 2,
       },
       android: {
-        elevation: 4,
+        elevation: 1,
       },
     }) || {}, // Add fallback empty object
 });

@@ -56,7 +56,7 @@ export const InboxHeader = (props: InboxHeaderProps) => {
   return (
     <Animated.View
       style={[
-        IOS_DESIGN || sideTabBar ? null : tailwind.style('border-b-[1px] border-b-blackA-A3'),
+        IOS_DESIGN || sideTabBar ? null : tailwind.style('border-b-[1px] border-b-gray-300'),
         { paddingTop: sideTabBar?.contentTopPadding ?? 0 },
       ]}>
       {isSplit || (IOS_DESIGN && !isSideLayout) ? (

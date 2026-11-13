@@ -14,6 +14,8 @@ const { plugin } = require('twrnc');
 const { appFont, useSystemFont } = require('./appFont');
 // Call screen colours the Radix palette above does not have
 const callColors = require('./colors/call');
+// SmartBiz web palette over the Radix gray / slate / blue scales
+const { smartbizLight, smartbizDark } = require('./colors/smartbiz');
 
 const chatwootAppColors = {
   ...blackA,
@@ -21,6 +23,8 @@ const chatwootAppColors = {
   ...radixUILightColors,
   ...radixUIDarkColors,
   ...callColors,
+  ...smartbizLight,
+  ...smartbizDark,
 };
 
 export const twConfig = {

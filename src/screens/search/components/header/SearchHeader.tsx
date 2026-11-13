@@ -30,7 +30,7 @@ export function SearchHeader(props: SearchHeaderProps) {
       {IOS_DESIGN ? (
         <IOSSearchHeader {...props} />
       ) : (
-        <Animated.View style={tailwind.style('pt-2 pb-[12px] border-b border-b-blackA-A3')}>
+        <Animated.View style={tailwind.style('pt-2 pb-[12px] border-b border-b-gray-300')}>
           <Animated.View style={tailwind.style('flex flex-row items-center gap-2 pl-4 pr-2')}>
             <Pressable
               hitSlop={8}

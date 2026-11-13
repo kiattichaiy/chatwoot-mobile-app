@@ -2,7 +2,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 import { IconProps } from '../../types';
 
 export const CheckCircleIcon = ({
-  stroke = '#858585',
+  stroke = '#8690A3',
   strokeWidth = 2,
 }: IconProps): JSX.Element => {
   return (

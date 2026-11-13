@@ -60,7 +60,7 @@ type AudioPlayerProps = AudioBubbleProps;
 export const AudioBubblePlayer = React.memo((props: AudioPlayerProps) => {
   const tailwind = useTailwind();
   const { audioSrc, contentType, extension, variant } = props;
-  const onFilledBubble = variant === MESSAGE_VARIANTS.USER || variant === MESSAGE_VARIANTS.ERROR;
+  const onFilledBubble = variant === MESSAGE_VARIANTS.AGENT || variant === MESSAGE_VARIANTS.ERROR;
   const iconColor = onFilledBubble ? 'white' : tailwind.color('text-gray-950');
 
   const [isSoundLoading, setIsSoundLoading] = useState(false);

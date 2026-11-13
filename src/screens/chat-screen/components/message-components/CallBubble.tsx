@@ -24,7 +24,7 @@ type CallBubbleProps = {
 };
 
 const isLightOnDark = (variant: string) =>
-  variant === MESSAGE_VARIANTS.USER || variant === MESSAGE_VARIANTS.ERROR;
+  variant === MESSAGE_VARIANTS.AGENT || variant === MESSAGE_VARIANTS.ERROR;
 
 const callState = (display: ReturnType<typeof getVoiceCallDisplay>): CallBubbleState => {
   if (display.isFailed) return 'missed';

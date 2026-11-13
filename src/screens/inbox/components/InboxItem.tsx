@@ -57,7 +57,7 @@ export const InboxItemComponent = (props: InboxItemProps) => {
         'py-3 border-b-[1px]',
         iosText ? 'ml-4 mr-1.5 pr-2.5' : 'ml-3 pr-4',
         iosText && isRead ? (tailwind.isDark ? 'opacity-80' : 'opacity-50') : '',
-        isRowSelected ? 'border-b-transparent' : 'border-b-blackA-A3',
+        isRowSelected ? 'border-b-transparent' : 'border-b-gray-300',
       )}>
       <Animated.View style={tailwind.style('')}>
         <AnimatedNativeView

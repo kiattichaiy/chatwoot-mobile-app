@@ -32,7 +32,9 @@ export const FilterButton = (props: FilterButtonProps) => {
   return (
     <Animated.View style={animatedStyle}>
       <Pressable
-        style={tailwind.style('px-3 py-[7px] rounded-lg bg-gray-100 flex flex-row items-center')}
+        style={tailwind.style(
+          'px-3 py-[7px] rounded-lg bg-white border border-gray-300 flex flex-row items-center',
+        )}
         onPress={onPress}
         {...handlers}>
         <Animated.Text

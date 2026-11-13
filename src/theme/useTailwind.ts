@@ -3,7 +3,10 @@ import { twConfig } from './tailwind.config';
 import { tailwind } from './tailwind';
 import { useSystemFont } from './appFont';
 import { useAppAppearance } from './appearance';
-import darkPalette from './colors/dark';
+import radixDarkPalette from './colors/dark';
+import { smartbizDark, SMARTBIZ_COLORS } from './colors/smartbiz';
+
+const darkPalette = { ...radixDarkPalette, ...smartbizDark };
 
 const darkColors = Object.fromEntries(
   Object.entries(darkPalette).map(([name, shades]) => [name.replace(/Dark$/, ''), shades]),
@@ -17,8 +20,8 @@ const dark = create({
       colors: {
         ...twConfig.theme.extend.colors,
         ...darkColors,
-        gray: { ...darkColors.gray, 50: '#111113' },
-        surface: '#1C1C1E',
+        gray: darkColors.gray,
+        surface: SMARTBIZ_COLORS.cardDark,
         call: {
           muted: darkColors.gray[900],
           'ring-text': darkColors.blue[900],

@@ -46,7 +46,7 @@ export const FloatingSlaPill = ({
             style={[StyleSheet.absoluteFill, { borderRadius: 16 }]}
           />
         ) : null}
-        <Icon icon={<SLAIcon color={isMissed ? '#E13D45' : '#858585'} />} size={14} />
+        <Icon icon={<SLAIcon color={isMissed ? '#E13D45' : '#8690A3'} />} size={14} />
         <Animated.Text
           style={tailwind.style(
             'text-[13px] leading-[18px] font-inter-medium-24',

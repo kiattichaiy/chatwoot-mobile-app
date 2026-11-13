@@ -132,7 +132,7 @@ export const SearchResultMessageItem = ({
       style={({ pressed }) => [
         tailwind.style(
           'px-4 py-3',
-          !isLast && 'border-b border-b-blackA-A3',
+          !isLast && 'border-b border-b-gray-300',
           pressed ? 'bg-gray-50' : '',
         ),
       ]}

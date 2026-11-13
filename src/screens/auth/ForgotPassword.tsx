@@ -80,7 +80,7 @@ const ForgotPassword = () => {
                   style={[
                     tailwind.style(
                       'text-base font-inter-normal-20 tracking-[0.24px] leading-[20px] android:leading-[18px]',
-                      'py-2 px-3 rounded-xl text-gray-950 bg-blackA-A4',
+                      'py-2 px-3 rounded-[10px] text-gray-950 bg-white border border-gray-400',
                       'h-10',
                     ),
                   ]}

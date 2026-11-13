@@ -86,7 +86,7 @@ export const NotificationPreferences = () => {
             <Animated.View
               style={tailwind.style(
                 'flex-1 flex-row items-center justify-between min-h-[44px] py-[11px] pr-4 gap-3',
-                index < typedPushFlags.length - 1 ? 'border-b-[1px] border-b-blackA-A3' : '',
+                index < typedPushFlags.length - 1 ? 'border-b-[1px] border-b-gray-300' : '',
               )}>
               <Animated.Text
                 style={tailwind.style(
@@ -118,7 +118,7 @@ export const NotificationPreferences = () => {
             {preferenceLabel(item)}
           </Animated.Text>
           <Switch
-            trackColor={{ false: '#C9D7E3', true: '#1F93FF' }}
+            trackColor={{ false: '#C9D7E3', true: '#465FFF' }}
             thumbColor="#FFFFFF"
             style={styles.switch}
             ios_backgroundColor="#C9D7E3"

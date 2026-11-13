@@ -41,7 +41,7 @@ const ListItem = (props: ListItemProps) => {
         </Animated.View>
         <Animated.View
           style={tailwind.style(
-            'flex-1 py-[11px] ml-2 border-b-[1px] border-b-blackA-A3 flex-row justify-between items-center pr-3',
+            'flex-1 py-[11px] ml-2 border-b-[1px] border-b-gray-300 flex-row justify-between items-center pr-3',
           )}>
           <Animated.Text
             style={tailwind.style(

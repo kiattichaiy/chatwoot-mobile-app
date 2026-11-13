@@ -18,8 +18,8 @@ type ReplyMessageBubbleProps = {
 };
 
 const variantBaseMap = {
-  [MESSAGE_VARIANTS.AGENT]: 'bg-white',
-  [MESSAGE_VARIANTS.USER]: 'bg-blackA-A7',
+  [MESSAGE_VARIANTS.USER]: 'bg-white',
+  [MESSAGE_VARIANTS.AGENT]: 'bg-blackA-A7',
 };
 
 export const ReplyMessageBubble = (props: ReplyMessageBubbleProps) => {

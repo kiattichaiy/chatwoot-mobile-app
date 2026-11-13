@@ -56,7 +56,7 @@ export const ReplySendOrMicButton = ({
           style={({ pressed }) =>
             tailwind.style(
               'h-9 w-9 rounded-full items-center justify-center',
-              isPrivateMessage ? 'bg-amber-700' : 'bg-blue-800',
+              isPrivateMessage ? 'bg-amber-700' : 'bg-blue-700',
               pressed && 'opacity-80',
             )
           }>
