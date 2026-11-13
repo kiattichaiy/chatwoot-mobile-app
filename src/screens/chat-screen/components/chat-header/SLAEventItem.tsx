@@ -3,6 +3,7 @@ import React from 'react';
 import { Text, Animated } from 'react-native';
 import { SLAEvent } from '@/types/common/SLA';
 import { format, fromUnixTime } from 'date-fns';
+import { dateFnsLocale, isThaiLocale } from '@/utils/dateTimeUtils';
 
 interface SlaEventsProps {
   label: string;
@@ -12,7 +13,11 @@ interface SlaEventsProps {
 export const SlaEvents = ({ label, items }: SlaEventsProps) => {
   const tailwind = useTailwind();
   const formatDate = (timestamp: number) =>
-    format(fromUnixTime(timestamp), 'MMM dd, yyyy, hh:mm a');
+    format(
+      fromUnixTime(timestamp),
+      isThaiLocale() ? 'd MMM yyyy, HH:mm' : 'MMM dd, yyyy, hh:mm a',
+      { locale: dateFnsLocale() },
+    );
 
   return (
     <Animated.View style={tailwind.style('flex flex-row justify-between')}>
