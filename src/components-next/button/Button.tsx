@@ -69,7 +69,11 @@ export const Button = ({
         accessible
         accessibilityRole="button"
         accessibilityState={{ disabled }}
-        style={({ pressed }) => getButtonStyles(tailwind, isPrimary, pressed)}
+        style={({ pressed }) => [
+          getButtonStyles(tailwind, isPrimary, pressed),
+          // Faded while it cannot be used (like disabled buttons on the web).
+          disabled ? { opacity: 0.45 } : null,
+        ]}
         {...handlers}>
         <Animated.Text style={getTextStyles(tailwind, isPrimary, isDestructive)}>
           {text}

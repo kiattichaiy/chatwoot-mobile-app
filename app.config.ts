@@ -41,7 +41,12 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         // Test builds only (EXPO_PUBLIC_ALLOW_HTTP=true): let the app reach a
         // server typed as http://host:port, like usesCleartextTraffic on Android.
         ...(ALLOW_HTTP
-          ? { NSAppTransportSecurity: { NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true } }
+          ? {
+              NSAppTransportSecurity: {
+                NSAllowsArbitraryLoads: true,
+                NSAllowsLocalNetworking: true,
+              },
+            }
           : {}),
       },
       // Please use the relative path to the google-services.json file
