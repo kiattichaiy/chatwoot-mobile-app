@@ -61,5 +61,6 @@ export const useTabBarHeight = () => {
   const { bottom } = useSafeAreaInsets();
   const sideTabBar = useSideTabBarLayout();
   if (sideTabBar) return bottom;
-  return Platform.OS === 'ios' ? TAB_BAR_HEIGHT : TAB_BAR_HEIGHT - 21 + bottom;
+  // Android adds 14dp for the tab labels (SHOW_TAB_LABELS in BottomTabBar).
+  return Platform.OS === 'ios' ? TAB_BAR_HEIGHT : TAB_BAR_HEIGHT - 21 + 14 + bottom;
 };

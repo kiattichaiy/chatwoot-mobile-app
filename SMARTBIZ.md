@@ -32,6 +32,9 @@ and `custom/docs/specs/ui-redesign.md` §7.18-7.20 in the smartbiz repo).
 | Filters / header actions | White chips with a grey border | `common/filters/FilterButton.tsx`, `chat-header/ChatHeader.tsx` |
 | Navigation | Active tab in primary on a soft primary wash, cool grey hairlines | `navigation/tabs/BottomTabBar.tsx`, `svg-icons/tabs/*` |
 | Icons | Default grey `#8690A3`, accents `#465FFF` | `svg-icons/**` |
+| Launch screen | Square logo tile + "SmartBiz" word mark, 200 dp wide on white (inside the Android 12 circle crop) | `assets/splash-icon.png`, `app.config.ts` (expo-splash-screen) |
+| Sign-in screens | Centred brand block (72 dp logo + word mark), 48 px fields, Thai-safe line heights | `screens/auth/components/BrandHeader.tsx`, `screens/auth/*` |
+| Headers / tabs / avatars | 18 px semibold centred titles; Android tab labels under the icons; initials avatars on a soft colour picked from the name (Thai leading vowels skipped) | `*Header*.tsx`, `navigation/tabs/BottomTabBar.tsx`, `components-next/common/avatar/Avatar.tsx` |
 
 Kept on purpose (the server relies on them): the `X-Chatwoot-*` request headers and
 the client name `Chatwoot Mobile` in `src/services/APIService.ts`, the `@chatwoot/*`

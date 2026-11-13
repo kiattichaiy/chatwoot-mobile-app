@@ -27,12 +27,37 @@ export const removeEmoji = (text: string) => {
   return '';
 };
 
+// Thai leading vowels (เ แ โ ใ ไ) are written before the consonant; the
+// initial is the consonant, so "สมชาย ใจดี" gives "สจ".
+const THAI_LEADING_VOWELS = /^[เ-ไ]/;
+
+// SmartBiz: initials sit on a soft colour picked from the name, so people are
+// easier to tell apart (light tint + dark ink, both themes).
+const AVATAR_TINTS = [
+  { bg: 'bg-blue-100', ink: 'text-blue-800' },
+  { bg: 'bg-teal-100', ink: 'text-teal-900' },
+  { bg: 'bg-amber-100', ink: 'text-amber-900' },
+  { bg: 'bg-violet-100', ink: 'text-violet-900' },
+  { bg: 'bg-ruby-100', ink: 'text-ruby-900' },
+  { bg: 'bg-green-100', ink: 'text-green-900' },
+];
+
+export function avatarTint(name: string) {
+  let hash = 0;
+  for (let i = 0; i < name.length; i += 1) {
+    hash = (hash * 31 + name.charCodeAt(i)) % 2147483647;
+  }
+  return AVATAR_TINTS[hash % AVATAR_TINTS.length];
+}
+
 export function getInitials(name: string) {
   const userNameWithoutEmoji = removeEmoji(name).trimStart();
   if (!userNameWithoutEmoji) {
     return;
   }
-  const [firstName, lastName] = userNameWithoutEmoji.split(' ');
+  const [firstName, lastName] = userNameWithoutEmoji
+    .split(' ')
+    .map(part => (part.length > 1 ? part.replace(THAI_LEADING_VOWELS, '') : part));
   const initials =
     firstName && lastName
       ? `${firstName.charAt(0)}${lastName.charAt(0)}`
@@ -114,13 +139,21 @@ export const Avatar: React.FC<Partial<AvatarProps>> = props => {
 
   const [imageAvailable, setImageAvailable] = useState(isSourceAvailable);
   const loadFallback = () => setImageAvailable(false);
+  const showsInitials =
+    fallback === undefined && !(imageAvailable && src) && !!name && !isPhoneNumberName(name);
+  const tint = showsInitials && name ? avatarTint(name) : null;
 
   return (
     <View
       style={[
         avatarTheme.borderRadius.size[size],
         tailwind.style(
-          cx(avatarTheme.base, avatarTheme.size[size], !isSquared ? avatarTheme.circular : ''),
+          cx(
+            avatarTheme.base,
+            tint?.bg,
+            avatarTheme.size[size],
+            !isSquared ? avatarTheme.circular : '',
+          ),
         ),
         styleAdapter(style),
       ]}
@@ -160,7 +193,8 @@ export const Avatar: React.FC<Partial<AvatarProps>> = props => {
                 'w-full',
                 avatarTheme.initials.base,
                 avatarTheme.initials.size[size],
-                'font-inter-medium-24',
+                'font-inter-semibold-20',
+                tint?.ink,
                 initialsClassName,
               ),
             ),

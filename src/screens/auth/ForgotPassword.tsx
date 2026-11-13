@@ -49,14 +49,24 @@ const ForgotPassword = () => {
         <Animated.ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={tailwind.style('px-6 pt-16')}>
-          <Icon icon={<KeyRoundIcon />} size={40} />
-          <View style={tailwind.style('pt-6 gap-4')}>
-            <Animated.Text style={tailwind.style('text-2xl text-gray-950 font-inter-semibold-20')}>
+          <View style={tailwind.style('items-center')}>
+            <View
+              style={tailwind.style(
+                'w-16 h-16 rounded-full bg-blue-100 items-center justify-center',
+              )}>
+              <Icon icon={<KeyRoundIcon />} size={32} />
+            </View>
+          </View>
+          <View style={tailwind.style('pt-6 gap-2 items-center')}>
+            <Animated.Text
+              style={tailwind.style(
+                'text-[22px] leading-[30px] text-gray-950 font-inter-semibold-20 text-center',
+              )}>
               {i18n.t('FORGOT_PASSWORD.TITLE')}
             </Animated.Text>
             <Animated.Text
               style={tailwind.style(
-                'font-inter-normal-20 leading-[18px] tracking-[0.32px] text-gray-900',
+                'text-[15px] font-inter-normal-20 leading-[22px] text-gray-900 text-center',
               )}>
               {i18n.t('FORGOT_PASSWORD.SUB_TITLE')}
             </Animated.Text>
@@ -73,15 +83,15 @@ const ForgotPassword = () => {
             }}
             render={({ field: { onChange, onBlur, value } }) => (
               <View style={tailwind.style('pt-8 mb-8 gap-2')}>
-                <Animated.Text style={tailwind.style('font-inter-420-20 text-gray-950')}>
+                <Animated.Text style={tailwind.style('text-sm font-inter-medium-24 text-gray-950')}>
                   {i18n.t('LOGIN.EMAIL')}
                 </Animated.Text>
                 <TextInput
                   style={[
                     tailwind.style(
-                      'text-base font-inter-normal-20 tracking-[0.24px] leading-[20px] android:leading-[18px]',
-                      'py-2 px-3 rounded-[10px] text-gray-950 bg-white border border-gray-400',
-                      'h-10',
+                      'text-base font-inter-normal-20 tracking-[0.24px] leading-[22px]',
+                      'px-3.5 rounded-[10px] text-gray-950 bg-white border border-gray-400',
+                      'h-12',
                     ),
                   ]}
                   onBlur={onBlur}

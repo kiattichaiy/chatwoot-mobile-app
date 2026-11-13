@@ -58,7 +58,7 @@ const HeaderTitle = () => {
       <Text
         numberOfLines={1}
         style={tailwind.style(
-          'text-[17px] font-inter-medium-24 tracking-[0.32px] leading-[17px] text-center text-gray-950',
+          'text-[18px] font-inter-semibold-20 leading-[24px] text-center text-gray-950',
         )}>
         {i18n.t('CONVERSATION.HEADER.TITLE')}
       </Text>

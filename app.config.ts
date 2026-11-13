@@ -101,10 +101,11 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       [
         'expo-splash-screen',
         {
-          image: './assets/splash.png',
+          // Square launch icon (logo tile + word mark), 200 dp wide; see make_icons.py.
+          image: './assets/splash-icon.png',
+          imageWidth: 200,
           resizeMode: 'contain',
           backgroundColor: '#ffffff',
-          enableFullScreenImage_legacy: true,
         },
       ],
       [
