@@ -16,6 +16,23 @@ v4.11.3 (MIT, see `LICENSE`), via the fork `kiattichaiy/chatwoot-mobile-app`.
 | Settings | "Read docs" only when `EXPO_PUBLIC_SMARTBIZ_HELP_URL` is set; "Chat with us" only when `EXPO_PUBLIC_CHATWOOT_WEBSITE_TOKEN` is set | `src/screens/settings/SettingsScreen.tsx` |
 | SSO | Callback uses `APP_SCHEME` | `src/utils/ssoUtils.ts`, `src/navigation/index.tsx` |
 
+### Look like the SmartBiz web dashboard
+
+The values come from the web theme (`app/javascript/dashboard/assets/scss/_smartbiz-theme.scss`
+and `custom/docs/specs/ui-redesign.md` §7.18-7.20 in the smartbiz repo).
+
+| Element | Web rule | Mobile files |
+| --- | --- | --- |
+| Palette | Primary indigo `#465FFF` (pressed `#3641F5`), cool grey ink `#1D2939` / `#667085`, borders `#E4E7EC`, canvas `#F9FAFB`; dark = navy `#0C111D` / cards `#161D2C` | `src/theme/colors/smartbiz.ts` replaces the Radix `gray`, `slate`, `blue` scales (keys 50…950 = steps 2…12, so `blue-700` = primary) |
+| Buttons | Solid primary, white secondary with a grey border, 10px radius | `components-next/button/{Button,IconButton,AuthButton}.tsx` |
+| Fields | White, grey border | `screens/auth/{LoginScreen,ConfigURLScreen,ForgotPassword}.tsx` |
+| Cards / lists | White card, 14px radius, hairline border, small shadow, on the grey canvas; uppercase muted section eyebrow | `list-components/{SettingsList,AttributeList}.tsx`, Settings and contact pages |
+| Tables (contact attributes) | Muted label column, dark value column, primary links | `list-components/AttributeList.tsx` |
+| Chat | Agent replies solid primary with white text, customer messages neutral; read ticks light cyan on the primary bubble; send button primary | `message-item/Message.tsx`, `message-components/*Bubble.tsx`, `DeliveryStatus.tsx`, `reply-box/buttons/*` |
+| Filters / header actions | White chips with a grey border | `common/filters/FilterButton.tsx`, `chat-header/ChatHeader.tsx` |
+| Navigation | Active tab in primary on a soft primary wash, cool grey hairlines | `navigation/tabs/BottomTabBar.tsx`, `svg-icons/tabs/*` |
+| Icons | Default grey `#8690A3`, accents `#465FFF` | `svg-icons/**` |
+
 Kept on purpose (the server relies on them): the `X-Chatwoot-*` request headers and
 the client name `Chatwoot Mobile` in `src/services/APIService.ts`, the `@chatwoot/*`
 npm packages, and internal identifiers such as `getChatwootVersion`.

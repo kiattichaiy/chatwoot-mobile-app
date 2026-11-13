@@ -231,7 +231,7 @@ const ContactDetailsScreen = (props: ContactDetailsScreenProps) => {
       style={tailwind.style(
         isInContactPane || IOS_DESIGN
           ? 'flex-1'
-          : `flex-1 bg-white pt-6 ${Platform.OS === 'android' ? 'pt-12' : 'pt-6'}`,
+          : `flex-1 bg-gray-50 pt-6 ${Platform.OS === 'android' ? 'pt-12' : 'pt-6'}`,
       )}>
       <ContactDetailsScreenHeader
         name={name || contactName || ''}

@@ -268,7 +268,7 @@ export const ChatHeader = ({
               onPress={toggleSlaEventsSheet}
               accessibilityRole="button"
               style={tailwind.style('flex-row items-center gap-1')}>
-              <Icon icon={<SLAIcon color={isSlaMissed ? '#E13D45' : '#858585'} />} size={16} />
+              <Icon icon={<SLAIcon color={isSlaMissed ? '#E13D45' : '#8690A3'} />} size={16} />
               {slaType ? (
                 <Animated.Text
                   style={tailwind.style(
@@ -491,9 +491,9 @@ export const ChatHeader = ({
                 hitSlop={4}
                 onPress={toggleSlaEventsSheet}
                 style={tailwind.style(
-                  'flex-row items-center gap-1.5 h-8 pl-[9px] pr-3 rounded-lg bg-gray-100',
+                  'flex-row items-center gap-1.5 h-8 pl-[9px] pr-3 rounded-lg bg-white border border-gray-300',
                 )}>
-                <Icon icon={<SLAIcon color={isSlaMissed ? '#E13D45' : '#858585'} />} size={16} />
+                <Icon icon={<SLAIcon color={isSlaMissed ? '#E13D45' : '#8690A3'} />} size={16} />
                 {slaType ? (
                   <Animated.Text
                     style={tailwind.style(
@@ -510,7 +510,7 @@ export const ChatHeader = ({
                 hitSlop={4}
                 onPress={onToggleChatStatus}
                 style={tailwind.style(
-                  'flex-row items-center gap-1.5 h-8 pl-[9px] pr-3 rounded-lg bg-gray-100',
+                  'flex-row items-center gap-1.5 h-8 pl-[9px] pr-3 rounded-lg bg-white border border-gray-300',
                 )}>
                 <Icon icon={isOpen ? <StatusResolvedIcon /> : <StatusOpenIcon />} size={16} />
                 <Animated.Text

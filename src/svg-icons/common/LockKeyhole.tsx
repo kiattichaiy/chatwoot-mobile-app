@@ -3,7 +3,7 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { IconProps } from '../../types';
 
-export const LockKeyholeIcon = ({ stroke = '#858585' }: IconProps): JSX.Element => {
+export const LockKeyholeIcon = ({ stroke = '#8690A3' }: IconProps): JSX.Element => {
   return (
     <Svg
       width="100%"

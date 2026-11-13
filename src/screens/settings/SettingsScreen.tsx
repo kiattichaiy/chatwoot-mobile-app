@@ -132,7 +132,8 @@ const SettingsScreen = () => {
   const hasOverlayHeader = IOS_DESIGN || sideTabBar !== null;
   const scrollEdge = useScrollEdge();
   const [headerHeight, setHeaderHeight] = useState(0);
-  const pageBackground = IOS_DESIGN && !isSplit ? 'bg-gray-50' : 'bg-white';
+  // SmartBiz: cards sit on the grey canvas, like the web dashboard.
+  const pageBackground = !isSplit ? 'bg-gray-50' : 'bg-white';
   const savedAvailabilityStatus =
     (useSelector(selectCurrentUserAvailability) as AvailabilityStatus) || 'offline';
   const [pendingAvailability, setPendingAvailability] = useState<AvailabilityStatus | null>(null);
@@ -295,7 +296,7 @@ const SettingsScreen = () => {
     },
     {
       title: i18n.t('SETTINGS.RECEIVE_VOICE_CALLS'),
-      icon: <PhoneOutlineIcon stroke="#858585" />,
+      icon: <PhoneOutlineIcon stroke="#8690A3" />,
       checked: workPreferences.accepts_calls,
       disabled: !showWorkPreferences,
       inactive: !isOnline,

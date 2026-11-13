@@ -26,7 +26,7 @@ export const IOSSlaEvents = ({ slaEvents, statusText, isMissed }: SlaEventsProps
             'h-11 w-11 rounded-full items-center justify-center',
             isMissed ? 'bg-ruby-100' : 'bg-gray-100',
           )}>
-          <Icon icon={<SLAIcon color={isMissed ? '#E13D45' : '#858585'} />} size={22} />
+          <Icon icon={<SLAIcon color={isMissed ? '#E13D45' : '#8690A3'} />} size={22} />
         </View>
         {statusText ? (
           <Text

@@ -27,11 +27,11 @@ export const LocationBubble: React.FC<LocationBubbleProps> = props => {
       <Text
         onPress={() => openURL({ URL: mapUrl })}
         style={tailwind.style(
-          variant === MESSAGE_VARIANTS.USER
+          variant === MESSAGE_VARIANTS.AGENT
             ? 'text-base tracking-[0.32px] leading-[22px] font-inter-normal-20 underline'
             : '',
-          variant === MESSAGE_VARIANTS.USER ? 'text-white' : '',
-          variant === MESSAGE_VARIANTS.AGENT ? 'text-gray-950' : '',
+          variant === MESSAGE_VARIANTS.AGENT ? 'text-white' : '',
+          variant === MESSAGE_VARIANTS.USER ? 'text-gray-950' : '',
         )}>
         See on map
       </Text>

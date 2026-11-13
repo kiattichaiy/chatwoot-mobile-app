@@ -172,9 +172,9 @@ const TabItem = (props: any) => {
         tailwind.style(
           'justify-center items-center',
           vertical
-            ? `h-[${buttonSize}px] w-[${buttonSize}px] rounded-full ${isFocused ? 'bg-blackA-A3' : 'bg-transparent'}`
+            ? `h-[${buttonSize}px] w-[${buttonSize}px] rounded-full ${isFocused ? 'bg-blue-100' : 'bg-transparent'}`
             : floating
-              ? `h-[48px] w-[${FLOATING_TAB_WIDTH}px] rounded-full ${isFocused ? 'bg-blackA-A3' : 'bg-transparent'}`
+              ? `h-[48px] w-[${FLOATING_TAB_WIDTH}px] rounded-full ${isFocused ? 'bg-blue-100' : 'bg-transparent'}`
               : 'flex-1 bg-transparent',
         ),
         animatedStyle,
@@ -290,7 +290,7 @@ export const BottomTabBar = ({ state, descriptors, navigation }: BottomTabBarPro
           ],
         })}>
         {!sideTabBar && !floating && (
-          <Animated.View style={tailwind.style('absolute inset-0 h-[1px] bg-blackA-A3')} />
+          <Animated.View style={tailwind.style('absolute inset-0 h-[1px] bg-gray-300')} />
         )}
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key];

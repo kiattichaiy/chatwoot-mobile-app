@@ -3,7 +3,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 import { IconProps } from '../../types';
 
 export const PersonCircleGlyph = ({
-  stroke = '#1F93FF',
+  stroke = '#465FFF',
   strokeWidth = 1.6,
 }: IconProps): JSX.Element => (
   <Svg width="100%" height="100%" viewBox="0 0 24 24" fill="none">

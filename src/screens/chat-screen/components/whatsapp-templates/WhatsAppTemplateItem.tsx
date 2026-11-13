@@ -65,7 +65,7 @@ const WhatsAppTemplateItem = ({ template, onPress, isLastItem }: WhatsAppTemplat
       <View
         style={tailwind.style(
           'py-4 pr-2 gap-[10px]',
-          !isLastItem ? 'border-b-[1px] border-b-blackA-A3' : '',
+          !isLastItem ? 'border-b-[1px] border-b-gray-300' : '',
         )}>
         <View style={tailwind.style('flex-row items-center gap-2')}>
           <Animated.Text

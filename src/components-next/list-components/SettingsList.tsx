@@ -38,11 +38,11 @@ const ListItem = (props: ListItemProps) => {
       }
       style={({ pressed }) => [
         tailwind.style(
-          listItem.isSelected ? 'bg-[#EBEBEB]' : pressed ? 'bg-gray-100' : '',
+          listItem.isSelected ? 'bg-blue-100' : pressed ? 'bg-gray-100' : '',
           listItem.inactive ? 'opacity-40' : '',
 
-          index === 0 ? 'rounded-t-[13px]' : '',
-          isLastItem ? 'rounded-b-[13px]' : '',
+          index === 0 ? 'rounded-t-[14px]' : '',
+          isLastItem ? 'rounded-b-[14px]' : '',
         ),
       ]}>
       <Animated.View style={tailwind.style('flex flex-row items-center pl-3')}>
@@ -56,7 +56,7 @@ const ListItem = (props: ListItemProps) => {
             'flex-1 flex-row items-center justify-between py-[11px]',
             listItem.icon ? 'ml-3' : '',
             !isLastItem ? 'border-b-[1px]' : '',
-            !isLastItem && (hideDivider ? 'border-b-transparent' : 'border-b-blackA-A3'),
+            !isLastItem && (hideDivider ? 'border-b-transparent' : 'border-b-gray-300'),
           )}>
           <Animated.View>
             <Animated.Text
@@ -81,7 +81,7 @@ const ListItem = (props: ListItemProps) => {
                 style={tailwind.style(
                   'h-[22px] w-[22px] items-center justify-center rounded-[6px] border-[1.5px]',
                   listItem.checked && listItem.locked ? 'bg-slate-600 border-slate-600' : '',
-                  listItem.checked && !listItem.locked ? 'bg-blue-800 border-blue-800' : '',
+                  listItem.checked && !listItem.locked ? 'bg-blue-700 border-blue-700' : '',
                   !listItem.checked ? 'border-gray-600' : '',
                 )}>
                 {listItem.checked ? <Icon icon={<TickIcon stroke="#FFFFFF" />} size={14} /> : null}
@@ -103,10 +103,11 @@ export const SettingsList = (props: GenericListProps) => {
   return (
     <Animated.View>
       {sectionTitle ? (
-        <Animated.View style={tailwind.style('pl-4 pb-3')}>
+        <Animated.View style={tailwind.style('pl-5 pb-2')}>
           <Animated.Text
             style={tailwind.style(
-              'text-sm font-inter-medium-24 leading-[16px] tracking-[0.32px] text-gray-700',
+              // SmartBiz web section eyebrow: small, uppercase, muted ink.
+              'text-xs font-inter-580-24 leading-[16px] tracking-[0.6px] uppercase text-gray-900',
             )}>
             {sectionTitle}
           </Animated.Text>
@@ -114,7 +115,11 @@ export const SettingsList = (props: GenericListProps) => {
       ) : null}
       <Animated.View
         style={[
-          tailwind.style('rounded-[13px] mx-4', iosList && isSplit ? 'bg-gray-50' : 'bg-white'),
+          // SmartBiz web card: white, 14px radius, hairline border.
+          tailwind.style(
+            'rounded-[14px] mx-4 border border-gray-300',
+            iosList && isSplit ? 'bg-gray-50' : 'bg-white',
+          ),
           iosList ? null : styles.listShadow,
         ]}>
         {list.map(
@@ -143,7 +148,7 @@ const styles = StyleSheet.create({
         elevation: 2,
       },
       android: {
-        elevation: 4,
+        elevation: 1,
       },
     }) || {}, // Add fallback empty object
 });

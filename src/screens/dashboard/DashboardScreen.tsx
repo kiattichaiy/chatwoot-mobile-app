@@ -95,7 +95,7 @@ const DashboardScreen = ({ paneParams }: DashboardScreenProps = {}) => {
       {paneParams ? <PaneHeader title={title ?? ''} /> : null}
       <Animated.View
         style={tailwind.style(
-          'flex flex-row items-center justify-between px-4 border-b-[1px] border-b-blackA-A3 py-[12px] bg-white',
+          'flex flex-row items-center justify-between px-4 border-b-[1px] border-b-gray-300 py-[12px] bg-white',
           paneParams ? 'hidden' : '',
         )}>
         <Pressable hitSlop={16} onPress={handleBackPress}>

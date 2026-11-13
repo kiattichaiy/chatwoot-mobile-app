@@ -106,18 +106,20 @@ type MessageWrapperProps = {
 
 const variantTextMap = {
   [MESSAGE_VARIANTS.PRIVATE]: 'text-amber-900',
-  [MESSAGE_VARIANTS.AGENT]: 'text-gray-700',
-  [MESSAGE_VARIANTS.USER]: 'text-white',
+  [MESSAGE_VARIANTS.USER]: 'text-gray-700',
+  [MESSAGE_VARIANTS.AGENT]: 'text-white',
   [MESSAGE_VARIANTS.BOT]: 'text-gray-700',
   [MESSAGE_VARIANTS.TEMPLATE]: 'text-gray-700',
   [MESSAGE_VARIANTS.ERROR]: 'text-white',
   [MESSAGE_VARIANTS.EMAIL]: 'text-gray-700',
 };
 
+// SmartBiz (like the web dashboard): the agent's replies (AGENT) are solid
+// primary with white text, the customer's messages (USER) are neutral.
 const variantBaseMap = {
-  [MESSAGE_VARIANTS.AGENT]: 'bg-gray-100',
+  [MESSAGE_VARIANTS.USER]: 'bg-gray-100',
   [MESSAGE_VARIANTS.PRIVATE]: 'bg-amber-100',
-  [MESSAGE_VARIANTS.USER]: 'bg-blue-700',
+  [MESSAGE_VARIANTS.AGENT]: 'bg-blue-700',
   [MESSAGE_VARIANTS.BOT]: 'bg-blue-100',
   [MESSAGE_VARIANTS.TEMPLATE]: 'bg-blue-100',
   [MESSAGE_VARIANTS.ERROR]: 'bg-ruby-700',
@@ -127,16 +129,17 @@ const variantBaseMap = {
 
 const darkVariantBaseMap: Record<string, string> = {
   ...variantBaseMap,
-  [MESSAGE_VARIANTS.USER]: 'bg-[#25292C]',
-  [MESSAGE_VARIANTS.AGENT]: 'bg-[#153E68]',
-  [MESSAGE_VARIANTS.BOT]: 'bg-[#153E68]',
-  [MESSAGE_VARIANTS.TEMPLATE]: 'bg-[#153E68]',
+  // SmartBiz: sent replies are solid primary, customer messages a navy card.
+  [MESSAGE_VARIANTS.AGENT]: 'bg-blue-700',
+  [MESSAGE_VARIANTS.USER]: 'bg-gray-100',
+  [MESSAGE_VARIANTS.BOT]: 'bg-blue-100',
+  [MESSAGE_VARIANTS.TEMPLATE]: 'bg-blue-100',
   [MESSAGE_VARIANTS.PRIVATE]: 'bg-[#332B1C]',
 };
 
 const variantBorderMap = {
-  [MESSAGE_VARIANTS.AGENT]: 'border-gray-100',
   [MESSAGE_VARIANTS.USER]: 'border-gray-100',
+  [MESSAGE_VARIANTS.AGENT]: 'border-gray-100',
   [MESSAGE_VARIANTS.BOT]: 'border-gray-100',
   [MESSAGE_VARIANTS.TEMPLATE]: 'border-gray-100',
   [MESSAGE_VARIANTS.ERROR]: 'border-gray-100',
@@ -195,11 +198,13 @@ const MessageWrapper = ({
     ? shouldShowAvatar && !!item.sameSenderAsBelow
     : shouldGroupWithPrevious && orientation === ORIENTATION.LEFT;
   const isRight = orientation === ORIENTATION.RIGHT;
+  // Ticks on the solid primary bubble (agent replies) must stay readable.
+  const onPrimaryBubble = variant === MESSAGE_VARIANTS.AGENT;
   const bubbleClass = tailwind.isDark
     ? variant === MESSAGE_VARIANTS.EMAIL
       ? isRight
-        ? darkVariantBaseMap[MESSAGE_VARIANTS.AGENT]
-        : darkVariantBaseMap[MESSAGE_VARIANTS.USER]
+        ? 'bg-blue-100'
+        : 'bg-gray-100'
       : darkVariantBaseMap[variant]
     : variantBaseMap[variant];
   const showNameAbove =
@@ -312,8 +317,9 @@ const MessageWrapper = ({
                       channel={channel}
                       sourceId={item.sourceId}
                       errorMessage={item.contentAttributes?.externalError || ''}
-                      deliveredColor="text-gray-700"
-                      sentColor="text-gray-700"
+                      deliveredColor={onPrimaryBubble ? 'text-whiteA-A11' : 'text-gray-700'}
+                      sentColor={onPrimaryBubble ? 'text-whiteA-A11' : 'text-gray-700'}
+                      readColor={onPrimaryBubble ? 'text-[#A5F3FC]' : 'text-blue-800'}
                     />
                   </View>
                 </View>

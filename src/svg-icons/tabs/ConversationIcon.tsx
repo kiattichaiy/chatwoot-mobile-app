@@ -10,7 +10,7 @@ export const ConversationIconOutline = ({ compact }: TabIconProps = {}) => {
       <G clipPath="url(#clip0_1_1630)">
         <Path
           d="M35 25H23.9991C17.935 25 13 20.0646 13 13.999C13 7.93537 17.935 3 23.9992 3C30.065 3 35 7.93537 35 13.999V25Z"
-          stroke={tailwind.color('text-gray-950')}
+          stroke={tailwind.color('text-gray-900')}
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -31,7 +31,7 @@ export const ConversationIconFilled = ({ compact }: TabIconProps = {}) => {
     <Svg {...tabIconCanvas(compact, 49)} fill="none">
       <Path
         d="M35 25H23.9991C17.935 25 13 20.0646 13 13.999C13 7.93537 17.935 3 23.9992 3C30.065 3 35 7.93537 35 13.999V25Z"
-        fill={tailwind.color('text-gray-950')}
+        fill={tailwind.color('text-blue-700')}
       />
     </Svg>
   );

@@ -93,7 +93,7 @@ export const ConversationItemDetail = memo((props: ConversationDetailSubCellProp
       layout={LinearTransition.springify().mass(1).damping(21).stiffness(115)}
       style={tailwind.style(
         'flex-1 border-b-[1px]',
-        isRowSelected ? 'border-b-transparent' : 'border-b-blackA-A3',
+        isRowSelected ? 'border-b-transparent' : 'border-b-gray-300',
         'gap-1 py-3',
         iosText ? 'pr-2.5' : '',
       )}>

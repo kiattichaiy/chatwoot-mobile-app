@@ -3,7 +3,7 @@ import Svg, { Path } from 'react-native-svg';
 
 import { IconProps } from '../../types';
 
-export const FilterIcon = ({ stroke = '#858585' }: IconProps): JSX.Element => {
+export const FilterIcon = ({ stroke = '#8690A3' }: IconProps): JSX.Element => {
   return (
     <Svg width="100%" height="100%" viewBox="0 0 24 24" fill="none">
       <Path
@@ -17,7 +17,7 @@ export const FilterIcon = ({ stroke = '#858585' }: IconProps): JSX.Element => {
   );
 };
 
-export const InboxFilterIcon = ({ stroke = '#858585' }: IconProps): JSX.Element => {
+export const InboxFilterIcon = ({ stroke = '#8690A3' }: IconProps): JSX.Element => {
   return (
     <Svg width="100%" height="100%" viewBox="0 0 24 24" fill="none">
       <Path

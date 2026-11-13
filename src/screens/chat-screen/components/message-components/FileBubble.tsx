@@ -97,7 +97,7 @@ export const FileBubblePreview = (props: FilePreviewProps) => {
           <Spinner
             size={20}
             stroke={
-              variant === MESSAGE_VARIANTS.USER
+              variant === MESSAGE_VARIANTS.AGENT
                 ? tailwind.color('text-white')
                 : tailwind.color('bg-blue-800')
             }
@@ -110,7 +110,7 @@ export const FileBubblePreview = (props: FilePreviewProps) => {
             icon={
               <FileIcon
                 fill={
-                  variant === MESSAGE_VARIANTS.USER
+                  variant === MESSAGE_VARIANTS.AGENT
                     ? tailwind.color('text-white')
                     : tailwind.color('text-blue-800')
                 }
@@ -127,10 +127,10 @@ export const FileBubblePreview = (props: FilePreviewProps) => {
             style={[
               tailwind.style(
                 isComposed ? 'max-w-[248px]' : 'max-w-[170px]',
-                variant === MESSAGE_VARIANTS.USER || variant === MESSAGE_VARIANTS.AGENT
+                variant === MESSAGE_VARIANTS.AGENT || variant === MESSAGE_VARIANTS.USER
                   ? 'text-base tracking-[0.32px] leading-[22px] font-inter-normal-20'
                   : '',
-                variant === MESSAGE_VARIANTS.USER ? 'text-white' : 'text-gray-700',
+                variant === MESSAGE_VARIANTS.AGENT ? 'text-white' : 'text-gray-700',
               ),
               style.androidTextOnlyStyle,
             ]}>
@@ -140,9 +140,9 @@ export const FileBubblePreview = (props: FilePreviewProps) => {
             style={[
               tailwind.style(
                 'border-b-[1px] absolute left-0 right-0 ios:bottom-[1px] android:bottom-0',
-                variant === MESSAGE_VARIANTS.USER
+                variant === MESSAGE_VARIANTS.AGENT
                   ? 'border-white'
-                  : variant === MESSAGE_VARIANTS.AGENT
+                  : variant === MESSAGE_VARIANTS.USER
                     ? 'border-blue-800'
                     : 'border-gray-700',
               ),

@@ -22,7 +22,7 @@ export const SendMessageButton = (props: SendMessageButtonProps) => {
     }
     if (disabled) return 'bg-gray-400';
     if (isPrivateMessage) return 'bg-amber-700';
-    return 'bg-gray-950';
+    return 'bg-blue-700';
   };
 
   return (

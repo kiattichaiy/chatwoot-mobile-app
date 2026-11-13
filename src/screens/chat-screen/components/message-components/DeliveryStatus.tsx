@@ -31,6 +31,7 @@ export const DeliveryStatus = (props: DeliveryStatusProps) => {
     messageType,
     sourceId,
     deliveredColor,
+    readColor,
     sentColor,
     errorMessage,
   } = props;
@@ -148,7 +149,7 @@ export const DeliveryStatus = (props: DeliveryStatusProps) => {
         icon={
           <MessagePendingIcon
             stroke={
-              isOutgoing ? tailwind.color('text-blackA-A12') : tailwind.color('text-whiteA-A12')
+              isOutgoing ? tailwind.color('text-whiteA-A12') : tailwind.color('text-blackA-A12')
             }
           />
         }
@@ -171,7 +172,9 @@ export const DeliveryStatus = (props: DeliveryStatusProps) => {
   if (showReadIndicator()) {
     return (
       <Icon
-        icon={<DoubleCheckIcon renderSecondTick stroke={tailwind.color('text-blue-800')} />}
+        icon={
+          <DoubleCheckIcon renderSecondTick stroke={tailwind.color(readColor || 'text-blue-800')} />
+        }
         size={14}
       />
     );
