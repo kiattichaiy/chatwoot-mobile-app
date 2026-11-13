@@ -97,6 +97,7 @@ const ListItem = (props: ListItemProps) => {
 export const SettingsList = (props: GenericListProps) => {
   const tailwind = useTailwind();
   const { list, sectionTitle } = props;
+  const visibleList = list.filter(listItem => !listItem.disabled);
   const iosList = useIOSListText();
   const isSplit = useIsSplitLayout();
 
@@ -122,17 +123,16 @@ export const SettingsList = (props: GenericListProps) => {
           ),
           iosList ? null : styles.listShadow,
         ]}>
-        {list.map(
-          (listItem, index) =>
-            !listItem.disabled && (
-              <ListItem
-                key={index}
-                {...{ listItem, index }}
-                isLastItem={index === list.length - 1}
-                hideDivider={!!listItem.isSelected || !!list[index + 1]?.isSelected}
-              />
-            ),
-        )}
+        {/* Hidden (disabled) rows are left out first, so the last visible row
+            gets the rounded corners and no divider. */}
+        {visibleList.map((listItem, index) => (
+          <ListItem
+            key={index}
+            {...{ listItem, index }}
+            isLastItem={index === visibleList.length - 1}
+            hideDivider={!!listItem.isSelected || !!visibleList[index + 1]?.isSelected}
+          />
+        ))}
       </Animated.View>
     </Animated.View>
   );

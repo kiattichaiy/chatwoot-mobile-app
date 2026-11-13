@@ -108,6 +108,11 @@ export const AttributeList = (props: AttributeListProps) => {
   const tailwind = useTailwind();
   const isInPane = useIsInDetailPane() || IOS_DESIGN;
   const { list, sectionTitle } = props;
+  // Rows without a value are left out first, so the last visible row gets the
+  // rounded corners and no divider.
+  const visibleList = list.filter(
+    listItem => !listItem.disabled && listItem.subtitle !== undefined && listItem.subtitle !== null,
+  );
 
   return (
     <Animated.View>
@@ -126,18 +131,13 @@ export const AttributeList = (props: AttributeListProps) => {
           tailwind.style('rounded-[14px] mx-4 bg-white border border-gray-300'),
           isInPane ? null : styles.listShadow,
         ]}>
-        {list.map(
-          (listItem, index) =>
-            !listItem.disabled &&
-            listItem.subtitle !== undefined &&
-            listItem.subtitle !== null && (
-              <AttributeItem
-                key={index}
-                {...{ listItem, index }}
-                isLastItem={index === list.length - 1}
-              />
-            ),
-        )}
+        {visibleList.map((listItem, index) => (
+          <AttributeItem
+            key={index}
+            {...{ listItem, index }}
+            isLastItem={index === visibleList.length - 1}
+          />
+        ))}
       </Animated.View>
     </Animated.View>
   );
