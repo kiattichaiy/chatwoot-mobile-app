@@ -21,6 +21,7 @@ import i18n from '@/i18n';
 import { IOS_DESIGN, useIsSplitLayout, useScaleAnimation } from '@/utils';
 import { useHeaderAnimation } from '@/hooks/useHeaderAnimation';
 import { ConversationFilterMenu } from '../conversation-filters/ConversationFilterMenu';
+import { AppBarIconButton, AppBarTitle, AppSearchBar } from '@/components-next/app-bar';
 import { SideLayoutListAction } from './SideLayoutListAction';
 
 type HeaderState = 'Search' | 'Filter' | 'Select' | 'none';
@@ -322,6 +323,26 @@ export const ConversationHeaderPresenter = ({
           onLeftIconPress={onLeftIconPress}
           onClearFilter={onClearFilter}
         />
+      </Animated.View>
+    );
+  }
+
+  if (currentState === 'none') {
+    // SmartBiz: rounded search bar + left-aligned title (Android phones).
+    return (
+      <Animated.View style={tailwind.style('pt-2')}>
+        <AppSearchBar
+          onSearch={onLeftIconPress}
+          actions={
+            <AppBarIconButton
+              icon={<FilterIcon stroke={tailwind.color('text-gray-950')} />}
+              onPress={onRightIconPress}
+              showBadge={filtersAppliedCount > 0}
+              accessibilityLabel={i18n.t('CONVERSATION.HEADER.FILTER')}
+            />
+          }
+        />
+        <AppBarTitle title={i18n.t('CONVERSATION.HEADER.TITLE')} />
       </Animated.View>
     );
   }

@@ -105,7 +105,8 @@
       "WHATSAPP_CALL_FAILED": "Could not start the WhatsApp call.",
       "WHATSAPP_CALL_PERMISSION_REQUESTED": "Sent a call permission request to the contact. Try again once they accept.",
       "WHATSAPP_CALL_PERMISSION_PENDING": "Call permission request already sent recently. Try again once the contact accepts.",
-      "CALL_UNAVAILABLE": "Calling from the app is not available yet. Start the call from the web app."
+      "CALL_UNAVAILABLE": "Calling from the app is not available yet. Start the call from the web app.",
+      "SEARCH_PLACEHOLDER": "Search conversations"
     },
     "BULK": {
       "LABEL": "Label",
@@ -450,6 +451,7 @@
     "EMPTY_MORE_TEXT": "Once you start receiving notifications, they'll appear here.",
     "ALL_NOTIFICATION_LOADED": "All notifications loaded",
     "MARK_ALL": "Mark all as read",
+    "MARK_ALL_SHORT": "Mark all read",
     "CANCEL": "Cancel",
     "DELETE": "Delete",
     "TYPES": {
@@ -712,5 +714,21 @@
     "TONE_CONFIDENT": "Confident",
     "GENERATION_FAILED": "Failed to generate content. Please try again.",
     "FOLLOW_UP_FAILED": "Failed to send follow-up. Please try again."
+  },
+  "NEW_CONVERSATION": {
+    "TITLE": "New conversation",
+    "SEARCH_CONTACT": "Search name, email or phone",
+    "RECENT": "Recent contacts",
+    "RESULTS": "Contacts",
+    "NO_CONTACTS": "No contacts found",
+    "TO": "To",
+    "CHANGE": "Change",
+    "VIA": "Send via",
+    "NO_INBOXES": "This contact cannot be messaged from any of your inboxes",
+    "MESSAGE": "Message",
+    "MESSAGE_PLACEHOLDER": "Type the first message",
+    "SEND": "Send",
+    "SENDING": "Sending...",
+    "ERROR": "Could not start the conversation"
   }
 }

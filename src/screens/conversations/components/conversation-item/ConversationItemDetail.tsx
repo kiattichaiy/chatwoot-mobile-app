@@ -20,7 +20,6 @@ import { SLA } from '@/types/common/SLA';
 import { Inbox } from '@/types/Inbox';
 import { TypingMessage } from './TypingMessage';
 import { IOS_LIST_TEXT, useIOSListText } from '@/utils';
-import { useIsRowSelected } from '@/navigation/split/SelectedRowBackground';
 
 type ConversationDetailSubCellProps = Pick<
   Conversation,
@@ -55,7 +54,6 @@ const checkIfPropsAreSame = (
 export const ConversationItemDetail = memo((props: ConversationDetailSubCellProps) => {
   const tailwind = useTailwind();
   const iosText = useIOSListText();
-  const isRowSelected = useIsRowSelected();
   const {
     id: conversationId,
     priority,
@@ -92,9 +90,8 @@ export const ConversationItemDetail = memo((props: ConversationDetailSubCellProp
     <AnimatedNativeView
       layout={LinearTransition.springify().mass(1).damping(21).stiffness(115)}
       style={tailwind.style(
-        'flex-1 border-b-[1px]',
-        isRowSelected ? 'border-b-transparent' : 'border-b-gray-300',
-        'gap-1 py-3',
+        // SmartBiz: no row dividers; unread rows stand out by weight instead.
+        'flex-1 gap-1 py-3',
         iosText ? 'pr-2.5' : '',
       )}>
       <AnimatedNativeView
@@ -110,7 +107,8 @@ export const ConversationItemDetail = memo((props: ConversationDetailSubCellProp
           <Text
             numberOfLines={1}
             style={tailwind.style(
-              'flex-shrink text-base font-inter-medium-24 tracking-[0.24px] text-gray-950 capitalize',
+              'flex-shrink text-base tracking-[0.24px] text-gray-950 capitalize',
+              unreadCount > 0 ? 'font-inter-semibold-20' : 'font-inter-normal-20',
               iosText && IOS_LIST_TEXT.title,
               iosText && (unreadCount > 0 ? IOS_LIST_TEXT.unreadTitle : IOS_LIST_TEXT.readTitle),
             )}>

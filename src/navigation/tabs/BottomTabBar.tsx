@@ -21,6 +21,7 @@ import {
   InboxIconOutline,
   SettingsIconFilled,
   SettingsIconOutline,
+  NewChatIcon,
 } from '@/svg-icons';
 import {
   IOS_DESIGN,
@@ -35,16 +36,11 @@ import { useAppSelector } from '@/hooks';
 import { CapsuleFill } from './CapsuleFill';
 import { SideToolbarSlot } from './SideToolbarSlot';
 import i18n from '@/i18n';
+import { selectUnreadNotifications } from '@/store/notification/notificationSelectors';
 
-// SmartBiz: Android bottom tabs show a label under the icon (clearer for new
-// users, like the web sidebar). The floating iOS capsule and the side rail stay
-// icon-only.
-const TAB_LABEL_KEYS: Record<string, string> = {
-  Inbox: 'NOTIFICATION.INBOX',
-  Conversations: 'FOOTER.CONVERSATION',
-  Settings: 'FOOTER.SETTINGS',
-};
-export const SHOW_TAB_LABELS = Platform.OS === 'android';
+// SmartBiz: on Android phones the tabs sit in a floating white capsule, icons
+// only, next to a "new conversation" button (iOS keeps its own capsule).
+const ANDROID_FLOATING = Platform.OS === 'android';
 
 const tabExitSpringConfig = { damping: 20, stiffness: 360, mass: 1 };
 const tabEnterSpringConfig = { damping: 30, stiffness: 360, mass: 1 };
@@ -83,6 +79,16 @@ type TabBarBackgroundProps = BlurViewProps &
 
 const FLOATING_BAR_HEIGHT = 60;
 const FLOATING_TAB_WIDTH = 76;
+// Space between the floating bar and the bottom inset (Android).
+export const ANDROID_BAR_GAP = 12;
+const androidShadow = { elevation: 6, shadowColor: '#101828' };
+const androidCapsuleStyle = (tailwind: ReturnType<typeof useTailwind>) => [
+  tailwind.style(
+    'flex-row items-center px-1.5 rounded-full bg-white border border-gray-300',
+    `h-[${FLOATING_BAR_HEIGHT}px]`,
+  ),
+  androidShadow,
+];
 
 const useLiquidGlass = Platform.OS === 'ios' && isLiquidGlassAvailable();
 
@@ -159,7 +165,7 @@ const TabItem = (props: any) => {
   const tailwind = useTailwind();
   const { handlers, animatedStyle } = useScaleAnimation();
 
-  const { onPress, onLongPress, isFocused, options, route, vertical, floating } = props;
+  const { onPress, onLongPress, isFocused, options, route, vertical, floating, showDot } = props;
   const sideTabBar = useSideTabBarLayout();
   const buttonSize = sideTabBar?.buttonSize ?? 34;
   const sideIconSize = Math.round(24 * (sideTabBar?.iconScale ?? 1));
@@ -202,8 +208,7 @@ const TabItem = (props: any) => {
             ? tailwind.style(`h-[${buttonSize}px] w-[${buttonSize}px] items-center justify-center`)
             : floating
               ? tailwind.style(`h-[48px] w-[${FLOATING_TAB_WIDTH}px] items-center justify-center`)
-              : // Centre the icon over its label (the label can be wider than the icon).
-                tailwind.style('items-center')
+              : undefined
         }
         onPress={onPress}
         onLongPress={onLongPress}>
@@ -212,17 +217,12 @@ const TabItem = (props: any) => {
           route={route}
           compact={vertical ? sideIconSize : floating ? 26 : undefined}
         />
-        {SHOW_TAB_LABELS && !vertical && !floating && TAB_LABEL_KEYS[route.name] ? (
-          <Animated.Text
-            numberOfLines={1}
+        {showDot ? (
+          <Animated.View
             style={tailwind.style(
-              'text-[12px] leading-[16px] text-center -mt-[8px]',
-              isFocused
-                ? 'text-blue-700 font-inter-semibold-20'
-                : 'text-gray-900 font-inter-medium-24',
-            )}>
-            {i18n.t(TAB_LABEL_KEYS[route.name])}
-          </Animated.Text>
+              'absolute top-[9px] right-[22px] h-2.5 w-2.5 rounded-full bg-blue-700 border-2 border-white',
+            )}
+          />
         ) : null}
       </Pressable>
     </Animated.View>
@@ -235,7 +235,12 @@ export const BottomTabBar = ({ state, descriptors, navigation }: BottomTabBarPro
   const tabBarHeight = useTabBarHeight();
   const { bottom } = useSafeAreaInsets();
   const sideTabBar = useSideTabBarLayout();
-  const floating = IOS_DESIGN && !sideTabBar;
+  const floating = (IOS_DESIGN || ANDROID_FLOATING) && !sideTabBar;
+  const hasUnreadInbox = useAppSelector(selectUnreadNotifications).length > 0;
+  const openNewConversation = React.useCallback(() => {
+    hapticSelection?.();
+    navigation.navigate('NewConversation' as never);
+  }, [hapticSelection, navigation]);
 
   // Memoize press handlers using useCallback
   const createPressHandler = React.useCallback(
@@ -268,6 +273,25 @@ export const BottomTabBar = ({ state, descriptors, navigation }: BottomTabBarPro
     },
     [navigation],
   );
+
+  const tabItems = state.routes.map((route, index) => {
+    const { options } = descriptors[route.key];
+    const isFocused = state.index === index;
+
+    return (
+      <TabItem
+        key={route.key}
+        options={options}
+        onPress={createPressHandler(route, isFocused)}
+        onLongPress={createLongPressHandler(route)}
+        route={route}
+        isFocused={isFocused}
+        vertical={!!sideTabBar}
+        floating={floating}
+        showDot={route.name === 'Inbox' && hasUnreadInbox && !isFocused}
+      />
+    );
+  });
 
   return (
     <>
@@ -306,33 +330,46 @@ export const BottomTabBar = ({ state, descriptors, navigation }: BottomTabBarPro
                     `h-[${tabBarHeight}px]`,
                   ),
                 ],
-          android: [
-            tailwind.style(
-              'flex flex-row absolute w-full bottom-0 pl-[40px] pr-[40px] pt-[6px] bg-white',
-              `h-[${tabBarHeight}px] pb-[${bottom + 11}px]`,
-            ),
-          ],
+          android: sideTabBar
+            ? [
+                tailwind.style(
+                  'flex flex-col absolute items-center py-[3px] gap-1.5 rounded-full bg-white',
+                  `w-[${sideTabBar.width}px] bottom-[${bottom + 16}px]`,
+                ),
+                sideTabBar.edge === 'right'
+                  ? { right: sideTabBar.offset }
+                  : { left: sideTabBar.offset },
+              ]
+            : [
+                tailwind.style('flex flex-row absolute self-center items-center gap-3'),
+                { bottom: bottom + ANDROID_BAR_GAP },
+              ],
         })}>
         {!sideTabBar && !floating && (
           <Animated.View style={tailwind.style('absolute inset-0 h-[1px] bg-gray-300')} />
         )}
-        {state.routes.map((route, index) => {
-          const { options } = descriptors[route.key];
-          const isFocused = state.index === index;
-
-          return (
-            <TabItem
-              key={route.key}
-              options={options}
-              onPress={createPressHandler(route, isFocused)}
-              onLongPress={createLongPressHandler(route)}
-              route={route}
-              isFocused={isFocused}
-              vertical={!!sideTabBar}
-              floating={floating}
-            />
-          );
-        })}
+        {Platform.OS === 'android' && !sideTabBar ? (
+          <>
+            <Animated.View style={androidCapsuleStyle(tailwind)}>{tabItems}</Animated.View>
+            <Pressable
+              onPress={openNewConversation}
+              accessibilityRole="button"
+              accessibilityLabel={i18n.t('NEW_CONVERSATION.TITLE')}
+              style={({ pressed }) => [
+                tailwind.style(
+                  `h-[${FLOATING_BAR_HEIGHT}px] w-[${FLOATING_BAR_HEIGHT}px] items-center justify-center rounded-[20px]`,
+                  pressed ? 'bg-blue-800' : 'bg-blue-700',
+                ),
+                androidShadow,
+              ]}>
+              <Animated.View style={tailwind.style('h-7 w-7')}>
+                <NewChatIcon />
+              </Animated.View>
+            </Pressable>
+          </>
+        ) : (
+          tabItems
+        )}
       </TabBarBackground>
     </>
   );

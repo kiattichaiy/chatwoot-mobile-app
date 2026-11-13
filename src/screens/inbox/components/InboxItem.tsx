@@ -11,7 +11,6 @@ import { Inbox } from '@/types/Inbox';
 import { ConversationAdditionalAttributes } from '@/types/Conversation';
 import { NotificationTypeIndicator } from './NotificationTypeIndicator';
 import { IOS_LIST_TEXT, useIOSListText } from '@/utils';
-import { useIsRowSelected } from '@/navigation/split/SelectedRowBackground';
 
 type InboxItemProps = {
   isRead: boolean;
@@ -35,7 +34,6 @@ type InboxItemProps = {
 export const InboxItemComponent = (props: InboxItemProps) => {
   const tailwind = useTailwind();
   const iosText = useIOSListText();
-  const isRowSelected = useIsRowSelected();
   const {
     isRead,
     inbox,
@@ -54,10 +52,10 @@ export const InboxItemComponent = (props: InboxItemProps) => {
   return (
     <Animated.View
       style={tailwind.style(
-        'py-3 border-b-[1px]',
+        // SmartBiz: no row dividers (read rows are already dimmed).
+        'py-3',
         iosText ? 'ml-4 mr-1.5 pr-2.5' : 'ml-3 pr-4',
         iosText && isRead ? (tailwind.isDark ? 'opacity-80' : 'opacity-50') : '',
-        isRowSelected ? 'border-b-transparent' : 'border-b-gray-300',
       )}>
       <Animated.View style={tailwind.style('')}>
         <AnimatedNativeView

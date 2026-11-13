@@ -1,11 +1,6 @@
 import { useTailwind } from '@/theme/useTailwind';
 import React, { useEffect, useMemo } from 'react';
-import Animated, {
-  interpolateColor,
-  useAnimatedStyle,
-  useDerivedValue,
-  withSpring,
-} from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { useConversationListStateContext } from '@/context';
 import { IOS_DESIGN, useHaptic, useSideTabBarLayout } from '@/utils';
@@ -66,23 +61,6 @@ export const ConversationHeader = () => {
 
   const hapticSuccess = useHaptic('success');
 
-  const headerBorderColor = tailwind.color('text-blackA-A3') as string;
-
-  const headerOpenState = useDerivedValue(() =>
-    currentState !== 'none' && currentState !== 'Select' ? withSpring(1) : withSpring(0),
-  );
-
-  // This creates a subtle visual effect where the border fades away when the header is in an active state (Search/Filter) and reappears when returning to the default state.
-  const headerBorderAnimation = useAnimatedStyle(() => {
-    return {
-      borderBottomColor: interpolateColor(
-        headerOpenState.value,
-        [0, 1],
-        [headerBorderColor, 'transparent'],
-      ),
-    };
-  }, []);
-
   useEffect(() => {
     if (currentState !== 'none') {
       openedRowIndex.value = -1;
@@ -127,9 +105,7 @@ export const ConversationHeader = () => {
   return (
     <Animated.View
       style={[
-        IOS_DESIGN || sideTabBar
-          ? tailwind.style('z-10')
-          : [tailwind.style('border-b-[1px] bg-white z-10'), headerBorderAnimation],
+        IOS_DESIGN || sideTabBar ? tailwind.style('z-10') : tailwind.style('bg-white z-10'),
         { paddingTop: sideTabBar?.contentTopPadding ?? 0 },
       ]}>
       <ConversationHeaderPresenter

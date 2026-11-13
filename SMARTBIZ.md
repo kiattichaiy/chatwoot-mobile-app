@@ -34,6 +34,8 @@ and `custom/docs/specs/ui-redesign.md` §7.18-7.20 in the smartbiz repo).
 | Icons | Default grey `#8690A3`, accents `#465FFF` | `svg-icons/**` |
 | Launch screen | Square logo tile + "SmartBiz" word mark, 200 dp wide on white (inside the Android 12 circle crop) | `assets/splash-icon.png`, `app.config.ts` (expo-splash-screen) |
 | Sign-in screens | Centred brand block (72 dp logo + word mark), 48 px fields, Thai-safe line heights | `screens/auth/components/BrandHeader.tsx`, `screens/auth/*` |
+| App bar / tab bar (Android phones) | Rounded search bar with the screen actions and the user's avatar (opens Settings), left-aligned page titles; floating white tab capsule (icons, active tab on a soft primary pill, dot on Inbox when unread) next to a primary "new conversation" button; list rows without dividers, unread conversations bold | `components-next/app-bar/AppSearchBar.tsx`, `navigation/tabs/BottomTabBar.tsx`, `*Header*.tsx`, `ConversationItemDetail.tsx`, `InboxItem.tsx` |
+| New conversation | Pick a contact (recent or search), the channel to send through (contactable inboxes), first message; same API as the web dialog | `screens/new-conversation/*` |
 | Headers / tabs / avatars | 18 px semibold centred titles; Android tab labels under the icons; initials avatars on a soft colour picked from the name (Thai leading vowels skipped) | `*Header*.tsx`, `navigation/tabs/BottomTabBar.tsx`, `components-next/common/avatar/Avatar.tsx` |
 
 Kept on purpose (the server relies on them): the `X-Chatwoot-*` request headers and

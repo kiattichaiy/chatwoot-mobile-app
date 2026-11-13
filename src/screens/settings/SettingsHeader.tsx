@@ -4,6 +4,7 @@ import Animated from 'react-native-reanimated';
 
 import i18n from 'i18n';
 import { IOS_DESIGN, useSideTabBarLayout } from '@/utils';
+import { AppBarTitle } from '@/components-next/app-bar';
 
 export const SettingsHeader = () => {
   const tailwind = useTailwind();
@@ -28,18 +29,10 @@ export const SettingsHeader = () => {
     );
   }
 
+  // SmartBiz: left-aligned page title like the conversation and inbox lists.
   return (
-    <Animated.View>
-      <Animated.View style={tailwind.style('flex flex-row px-4 pt-2 pb-[12px]')}>
-        <Animated.View style={tailwind.style('flex-1 justify-center items-center')}>
-          <Animated.Text
-            style={tailwind.style(
-              'text-[18px] font-inter-semibold-20 leading-[24px] text-center text-gray-950',
-            )}>
-            {i18n.t('SETTINGS.HEADER_TITLE')}
-          </Animated.Text>
-        </Animated.View>
-      </Animated.View>
+    <Animated.View style={tailwind.style('pt-2')}>
+      <AppBarTitle title={i18n.t('SETTINGS.HEADER_TITLE')} />
     </Animated.View>
   );
 };
