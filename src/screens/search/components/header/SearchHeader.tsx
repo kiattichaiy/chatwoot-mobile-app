@@ -1,11 +1,9 @@
-import { StatusBar, Pressable } from 'react-native';
-import Animated from 'react-native-reanimated';
+import { ActivityIndicator, StatusBar, Pressable, TextInput, View } from 'react-native';
 
-import { SearchBar } from '@/components-next/common/search';
 import { Icon } from '@/components-next';
-import { ChevronLeft } from '@/svg-icons';
+import { ChevronLeft, CloseIcon } from '@/svg-icons';
 import { useTailwind } from '@/theme/useTailwind';
-import { IOS_DESIGN } from '@/utils';
+import { IOS_DESIGN, useIsSplitLayout } from '@/utils';
 import i18n from 'i18n';
 import { IOSSearchHeader } from './IOSSearchHeader';
 
@@ -19,6 +17,7 @@ export interface SearchHeaderProps {
 
 export function SearchHeader(props: SearchHeaderProps) {
   const tailwind = useTailwind();
+  const isSplit = useIsSplitLayout();
   const { searchText, isLoading, onSearchChange, onClear, onBackPress } = props;
   return (
     <>
@@ -27,29 +26,49 @@ export function SearchHeader(props: SearchHeaderProps) {
         backgroundColor={tailwind.color('bg-white')}
         barStyle={tailwind.isDark ? 'light-content' : 'dark-content'}
       />
-      {IOS_DESIGN ? (
+      {IOS_DESIGN && isSplit ? (
         <IOSSearchHeader {...props} />
       ) : (
-        <Animated.View style={tailwind.style('pt-2 pb-[12px] border-b border-b-gray-300')}>
-          <Animated.View style={tailwind.style('flex flex-row items-center gap-2 pl-4 pr-2')}>
+        // SmartBiz: the same rounded field as the app bar, with back inside it.
+        <View style={tailwind.style('pt-2 pb-2')}>
+          <View
+            style={tailwind.style(
+              'mx-4 h-12 flex-row items-center rounded-full bg-gray-100 pl-1 pr-2',
+            )}>
             <Pressable
               hitSlop={8}
-              style={tailwind.style('h-6 w-6 flex justify-center items-start')}
-              onPress={onBackPress}>
-              <Icon icon={<ChevronLeft />} size={24} />
+              onPress={onBackPress}
+              accessibilityRole="button"
+              accessibilityLabel={i18n.t('CONVERSATION.HEADER.BACK')}
+              style={tailwind.style('h-10 w-10 items-center justify-center')}>
+              <Icon icon={<ChevronLeft />} size={22} />
             </Pressable>
-            <Animated.View style={tailwind.style('flex-1')}>
-              <SearchBar
-                placeholder={i18n.t('SEARCH.PLACEHOLDER')}
-                autoFocus
-                value={searchText}
-                onChangeText={onSearchChange}
-                isLoading={isLoading}
-                onClear={onClear}
-              />
-            </Animated.View>
-          </Animated.View>
-        </Animated.View>
+            <TextInput
+              autoFocus
+              value={searchText}
+              onChangeText={onSearchChange}
+              placeholder={i18n.t('SEARCH.PLACEHOLDER')}
+              placeholderTextColor={tailwind.color('text-gray-800')}
+              autoCapitalize="none"
+              returnKeyType="search"
+              style={tailwind.style(
+                'flex-1 h-12 px-1 py-0 text-base font-inter-normal-20 text-gray-950',
+              )}
+            />
+            {isLoading ? (
+              <ActivityIndicator size="small" style={tailwind.style('mx-2')} />
+            ) : searchText ? (
+              <Pressable
+                onPress={onClear}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel={i18n.t('SEARCH.CLEAR_ALL')}
+                style={tailwind.style('h-10 w-10 items-center justify-center')}>
+                <Icon size={18} icon={<CloseIcon />} />
+              </Pressable>
+            ) : null}
+          </View>
+        </View>
       )}
     </>
   );
