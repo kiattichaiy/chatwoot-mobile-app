@@ -427,7 +427,7 @@ export const ChatHeader = ({
           <Animated.Text
             numberOfLines={1}
             style={tailwind.style(
-              'flex-shrink text-[17px] font-inter-medium-24 tracking-[0.34px] text-gray-950',
+              'flex-shrink text-[17px] leading-[22px] font-inter-semibold-20 text-gray-950',
             )}>
             {name}
           </Animated.Text>

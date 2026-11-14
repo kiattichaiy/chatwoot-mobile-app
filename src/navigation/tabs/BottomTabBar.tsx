@@ -88,7 +88,9 @@ const phoneBarShadow = {
 };
 const phoneCapsuleStyle = (tailwind: ReturnType<typeof useTailwind>) => [
   tailwind.style(
-    'flex-row items-center px-1.5 rounded-full bg-white border border-gray-300',
+    'flex-row items-center px-1.5 rounded-full border',
+    // Dark: lift the capsule off the page (surface) like a raised card.
+    tailwind.isDark ? 'bg-gray-300 border-gray-500' : 'bg-white border-gray-300',
     `h-[${FLOATING_BAR_HEIGHT}px]`,
   ),
   phoneBarShadow,
