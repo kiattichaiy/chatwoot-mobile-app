@@ -55,10 +55,7 @@ export const ContactDetailsScreenHeader = (props: ContactDetailsScreenHeaderProp
   }
 
   return (
-    <Animated.View
-      style={tailwind.style(
-        'flex flex-row items-start px-4 border-b-[1px] border-b-gray-300 py-[13px]',
-      )}>
+    <Animated.View style={tailwind.style('flex flex-row items-start px-4 py-[13px]')}>
       <Pressable hitSlop={16} onPress={handleBackPress} style={tailwind.style('flex-1')}>
         <Animated.View>
           <Icon icon={<CloseIcon />} size={24} />
