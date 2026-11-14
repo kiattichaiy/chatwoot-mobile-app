@@ -6,7 +6,7 @@ import { Icon } from '@/components-next/common';
 import { useTailwind } from '@/theme/useTailwind';
 import type { Message } from '@/types/Message';
 import { HighlightedText } from '../shared/HighlightedText';
-import { IOS_DESIGN, IOS_LIST_TEXT, useScaleAnimation } from '@/utils';
+import { IOS_LIST_TEXT, useScaleAnimation } from '@/utils';
 import { getPlainText } from '@/utils/messageFormatterUtils';
 import { getChannelIcon } from '@/utils/getChannelIcon';
 import { LockIcon } from '@/svg-icons';
@@ -14,6 +14,7 @@ import { useAppSelector } from '@/hooks';
 import { selectInboxById } from '@/store/inbox/inboxSelectors';
 import { LastActivityTime } from '@/screens/conversations/components/conversation-item/LastActivityTime';
 import { ConversationId } from '@/screens/conversations/components/conversation-item/ConversationId';
+import { SEARCH_IOS_DESIGN } from '@/screens/search/config';
 
 type SearchResultMessageItemProps = {
   message: Message;
@@ -55,7 +56,7 @@ export const SearchResultMessageItem = ({
 
   const { animatedStyle, handlers } = useScaleAnimation();
 
-  if (IOS_DESIGN) {
+  if (SEARCH_IOS_DESIGN) {
     return (
       <Pressable
         onPress={onPress}

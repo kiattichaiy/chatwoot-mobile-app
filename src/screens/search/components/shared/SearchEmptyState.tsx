@@ -7,8 +7,8 @@ import type { BaseAnimationBuilder } from 'react-native-reanimated';
 import { useTailwind } from '@/theme/useTailwind';
 import { InfoIcon, SearchIcon } from '@/svg-icons';
 import { Icon } from '@/components-next';
-import { IOS_DESIGN } from '@/utils';
 import i18n from 'i18n';
+import { SEARCH_IOS_DESIGN } from '@/screens/search/config';
 
 interface SearchEmptyStateProps {
   sectionLabel: string;
@@ -34,7 +34,7 @@ export function SearchEmptyState({
     errorMessage ||
     i18n.t('SEARCH.NO_RESULTS', { sectionLabel: sectionLabel.toLowerCase(), searchQuery });
 
-  if (IOS_DESIGN) {
+  if (SEARCH_IOS_DESIGN) {
     const retry = onRetry ? (
       <Pressable onPress={onRetry} hitSlop={8} accessibilityRole="button">
         <Animated.Text

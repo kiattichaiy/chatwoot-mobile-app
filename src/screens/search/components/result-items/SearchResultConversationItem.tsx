@@ -7,10 +7,12 @@ import { useTailwind } from '@/theme/useTailwind';
 import type { Channel } from '@/types';
 import type { Conversation } from '@/types/Conversation';
 import { HighlightedText } from '../shared/HighlightedText';
-import { IOS_DESIGN, IOS_LIST_TEXT, useScaleAnimation } from '@/utils';
+import { IOS_LIST_TEXT, useScaleAnimation } from '@/utils';
 import { getChannelIcon } from '@/utils/getChannelIcon';
 import { LastActivityTime } from '@/screens/conversations/components/conversation-item/LastActivityTime';
 import { ConversationId } from '@/screens/conversations/components/conversation-item/ConversationId';
+import { SEARCH_IOS_DESIGN } from '@/screens/search/config';
+import i18n from '@/i18n';
 
 // Search API returns extra fields not present in the base Conversation type
 type SearchConversation = Conversation & {
@@ -47,14 +49,14 @@ export const SearchResultConversationItem = ({
   const createdAt = conversation.createdAt;
 
   const infoItems = [
-    { label: 'From', value: contactName, show: !!contactName },
-    { label: 'Email', value: contactEmail, show: !!contactEmail },
-    { label: 'Email Subject', value: emailSubject, show: !!emailSubject },
+    { label: i18n.t('SEARCH.INFO_FROM'), value: contactName, show: !!contactName },
+    { label: i18n.t('SEARCH.INFO_EMAIL'), value: contactEmail, show: !!contactEmail },
+    { label: i18n.t('SEARCH.INFO_EMAIL_SUBJECT'), value: emailSubject, show: !!emailSubject },
   ].filter(item => item.show);
 
   const { animatedStyle, handlers } = useScaleAnimation();
 
-  if (IOS_DESIGN) {
+  if (SEARCH_IOS_DESIGN) {
     return (
       <Pressable
         onPress={onPress}

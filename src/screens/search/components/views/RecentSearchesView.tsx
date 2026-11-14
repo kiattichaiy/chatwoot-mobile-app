@@ -3,9 +3,9 @@ import { Pressable, Text, View } from 'react-native';
 
 import { Icon } from '@/components-next/common/icon';
 import { useTailwind } from '@/theme/useTailwind';
-import { IOS_DESIGN } from '@/utils';
 import i18n from 'i18n';
 import { ClockIcon } from '../shared/ClockIcon';
+import { SEARCH_IOS_DESIGN } from '@/screens/search/config';
 
 interface RecentSearchesViewProps {
   recentSearches: string[];
@@ -19,7 +19,7 @@ export function RecentSearchesView({
   onClear,
 }: RecentSearchesViewProps) {
   const tailwind = useTailwind();
-  if (IOS_DESIGN) {
+  if (SEARCH_IOS_DESIGN) {
     return (
       <View>
         <View style={tailwind.style('flex-row items-center justify-between px-4 pt-3 pb-1.5')}>

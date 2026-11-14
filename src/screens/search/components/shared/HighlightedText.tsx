@@ -3,7 +3,7 @@ import { Text, type TextStyle, type StyleProp } from 'react-native';
 import { highlightText } from '@/utils/highlightText';
 import { useTailwind } from '@/theme/useTailwind';
 import { expandTabs } from '@/utils/expandTabs';
-import { IOS_DESIGN } from '@/utils';
+import { SEARCH_IOS_DESIGN } from '@/screens/search/config';
 
 type HighlightedTextProps = {
   text: string;
@@ -20,7 +20,9 @@ export const HighlightedText = ({
 }: HighlightedTextProps) => {
   const tailwind = useTailwind();
   const HIGHLIGHT_STYLE = tailwind.style(
-    IOS_DESIGN ? 'font-inter-semibold-20 text-gray-950' : 'font-inter-medium-24 text-blue-800',
+    SEARCH_IOS_DESIGN
+      ? 'font-inter-semibold-20 text-gray-950'
+      : 'font-inter-medium-24 text-blue-800',
   );
 
   if (!rawText) return null;

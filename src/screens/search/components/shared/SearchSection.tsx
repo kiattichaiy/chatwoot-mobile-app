@@ -18,8 +18,8 @@ import { SearchEmptyState } from './SearchEmptyState';
 import { SearchListItems } from './SearchListItems';
 import { FadeInView } from './FadeInView';
 import { Collapsible } from './Collapsible';
-import { IOS_DESIGN } from '@/utils';
 import i18n from 'i18n';
+import { SEARCH_IOS_DESIGN } from '@/screens/search/config';
 
 const INITIAL_ITEMS_TO_SHOW = 5;
 
@@ -89,7 +89,7 @@ export function SearchSection({
 
   return (
     <Animated.View key={sectionId}>
-      {IOS_DESIGN ? (
+      {SEARCH_IOS_DESIGN ? (
         <FadeInView
           style={tailwind.style('px-4 pt-5 pb-1.5 flex-row items-center justify-between')}>
           <Pressable

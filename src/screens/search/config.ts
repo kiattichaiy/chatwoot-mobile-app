@@ -96,3 +96,7 @@ export const getSearchSectionById = (id: SearchSectionType): SearchSectionConfig
 export const getSearchSectionIds = (): SearchSectionType[] => {
   return SEARCH_SECTIONS.map(section => section.id);
 };
+
+// SmartBiz: search looks the same on iOS and Android (the iOS grouped-list
+// variant is kept but off, like useIOSListText).
+export const SEARCH_IOS_DESIGN: boolean = false;
