@@ -7,7 +7,8 @@ import { useTailwind } from '@/theme/useTailwind';
 import type { Contact } from '@/types/Contact';
 import { HighlightedText } from '../shared/HighlightedText';
 import { expandTabs } from '@/utils/expandTabs';
-import { IOS_DESIGN, IOS_LIST_TEXT, useScaleAnimation } from '@/utils';
+import { IOS_LIST_TEXT, useScaleAnimation } from '@/utils';
+import { SEARCH_IOS_DESIGN } from '@/screens/search/config';
 
 type SearchResultContactItemProps = {
   contact: Contact;
@@ -68,7 +69,7 @@ export const SearchResultContactItem = ({
     return items;
   }, [contact.email, contact.phoneNumber, formattedLocation]);
 
-  if (IOS_DESIGN) {
+  if (SEARCH_IOS_DESIGN) {
     const detailStyle = tailwind.style(
       'font-inter-normal-20 text-gray-700 flex-shrink',
       IOS_LIST_TEXT.body,

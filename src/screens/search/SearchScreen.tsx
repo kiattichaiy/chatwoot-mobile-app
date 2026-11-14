@@ -4,14 +4,13 @@ import { Tabs, type TabItem } from '@/components-next/common/tabs';
 
 import { FullScreenPage } from '@/navigation/split/FullScreenPage';
 import { useTailwind } from '@/theme/useTailwind';
-import { IOS_DESIGN } from '@/utils';
 import { useSearchScreen } from './hooks/useSearchScreen';
 import { SearchHeader } from './components/header/SearchHeader';
 import { SearchScopeTabs } from './components/header/SearchScopeTabs';
 import { SearchContent } from './components/views/SearchContent';
 import { FadeInView } from './components/shared/FadeInView';
 import type { SearchSectionType } from '@/store/search/searchTypes';
-import { SEARCH_SECTIONS } from '@/screens/search/config';
+import { SEARCH_IOS_DESIGN, SEARCH_SECTIONS } from '@/screens/search/config';
 import { createRenderItem } from './utils/renderItem';
 import i18n from 'i18n';
 
@@ -81,7 +80,7 @@ const SearchScreen = () => {
         onBackPress={handleBackPress}
       />
       {searchText.trim().length >= 2 &&
-        (IOS_DESIGN ? (
+        (SEARCH_IOS_DESIGN ? (
           <SearchScopeTabs items={tabItems} activeTabId={activeTab} onTabPress={handleTabChange} />
         ) : (
           <View style={tailwind.style('pl-4 py-6')}>

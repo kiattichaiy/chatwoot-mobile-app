@@ -3,7 +3,7 @@ import { ActivityIndicator, StatusBar, Pressable, TextInput, View } from 'react-
 import { Icon } from '@/components-next';
 import { ChevronLeft, CloseIcon } from '@/svg-icons';
 import { useTailwind } from '@/theme/useTailwind';
-import { IOS_DESIGN, useIsSplitLayout } from '@/utils';
+import { SEARCH_IOS_DESIGN } from '@/screens/search/config';
 import i18n from 'i18n';
 import { IOSSearchHeader } from './IOSSearchHeader';
 
@@ -17,7 +17,6 @@ export interface SearchHeaderProps {
 
 export function SearchHeader(props: SearchHeaderProps) {
   const tailwind = useTailwind();
-  const isSplit = useIsSplitLayout();
   const { searchText, isLoading, onSearchChange, onClear, onBackPress } = props;
   return (
     <>
@@ -26,7 +25,7 @@ export function SearchHeader(props: SearchHeaderProps) {
         backgroundColor={tailwind.color('bg-white')}
         barStyle={tailwind.isDark ? 'light-content' : 'dark-content'}
       />
-      {IOS_DESIGN && isSplit ? (
+      {SEARCH_IOS_DESIGN ? (
         <IOSSearchHeader {...props} />
       ) : (
         // SmartBiz: the same rounded field as the app bar, with back inside it.

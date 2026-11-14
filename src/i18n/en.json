@@ -681,6 +681,9 @@
     "BUTTON_PARAMETERS": "Button parameters"
   },
   "SEARCH": {
+    "INFO_FROM": "From",
+    "INFO_EMAIL": "Email",
+    "INFO_EMAIL_SUBJECT": "Email subject",
     "PLACEHOLDER": "Search (2+ characters)",
     "HINT": "Search by conversation id, email, phone number, messages for better search results.",
     "ALL_RESULTS": "All Results",

@@ -4,14 +4,13 @@ import { FlashListRef } from '@shopify/flash-list';
 
 import { useTailwind } from '@/theme/useTailwind';
 import type { SearchItem, SearchSectionType } from '@/store/search/searchTypes';
-import { SEARCH_SECTIONS } from '@/screens/search/config';
+import { SEARCH_IOS_DESIGN, SEARCH_SECTIONS } from '@/screens/search/config';
 import type { TabType } from '../../hooks/useSearchScreen';
 import { FadeInView } from '../shared/FadeInView';
 import { RecentSearchesView } from './RecentSearchesView';
 import { AllResultsView } from './AllResultsView';
 import { SearchResultsList } from './SearchResultsList';
 import { SearchEmptyState } from '../shared/SearchEmptyState';
-import { IOS_DESIGN } from '@/utils';
 import i18n from 'i18n';
 
 interface SearchContentProps {
@@ -83,11 +82,11 @@ export function SearchContent({
         <View
           style={tailwind.style(
             'flex-1 items-center justify-center',
-            IOS_DESIGN ? 'px-8' : 'px-4',
+            SEARCH_IOS_DESIGN ? 'px-8' : 'px-4',
           )}>
           <Text
             style={tailwind.style(
-              IOS_DESIGN
+              SEARCH_IOS_DESIGN
                 ? 'max-w-[400px] text-[15px] leading-[20px] font-inter-normal-20 text-gray-700 text-center'
                 : 'text-base font-inter-420-20 leading-[22px] tracking-[0.16px] text-gray-700 text-center',
             )}>
