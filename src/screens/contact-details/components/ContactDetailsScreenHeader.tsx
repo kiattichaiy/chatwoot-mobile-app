@@ -36,7 +36,8 @@ export const ContactDetailsScreenHeader = (props: ContactDetailsScreenHeaderProp
         <Animated.View style={tailwind.style('items-center px-4 pt-1')}>
           <Avatar size="4xl" src={thumbnail ? { uri: thumbnail } : undefined} name={name} />
           <Animated.View style={tailwind.style('flex flex-col items-center gap-1 pt-3')}>
-            <Animated.Text style={tailwind.style('text-[21px] font-inter-580-24 text-gray-950')}>
+            <Animated.Text
+              style={tailwind.style('text-[21px] font-inter-semibold-20 text-gray-950')}>
               {name}
             </Animated.Text>
             {bio ? (
@@ -67,7 +68,8 @@ export const ContactDetailsScreenHeader = (props: ContactDetailsScreenHeaderProp
         <Animated.View style={tailwind.style('flex items-center')}>
           <Avatar size="4xl" src={thumbnail ? { uri: thumbnail } : undefined} name={name} />
           <Animated.View style={tailwind.style('flex flex-col items-center gap-1 pt-3')}>
-            <Animated.Text style={tailwind.style('text-[21px] font-inter-580-24 text-gray-950')}>
+            <Animated.Text
+              style={tailwind.style('text-[21px] font-inter-semibold-20 text-gray-950')}>
               {name}
             </Animated.Text>
             <Animated.Text

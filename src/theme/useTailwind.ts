@@ -45,6 +45,9 @@ const dark = create({
 export const darkClasses = (value: string) =>
   value
     .replace(/\bbg-white\b/g, 'bg-surface')
+    // gray-100 equals the dark surface; lift it one step so search fields,
+    // chips and customer bubbles stay visible.
+    .replace(/\bbg-(gray|slate)-100\b/g, 'bg-$1-300')
     .replace(/\btext-gray-(700|800)\b/g, 'text-gray-900')
     .replace(/\bbg-\[#EBEBEB\]/g, 'bg-gray-200')
     .replace(/\b(text|border(?:-[tblrxy])?)-black\b(?!A)/g, '$1-gray-950')
