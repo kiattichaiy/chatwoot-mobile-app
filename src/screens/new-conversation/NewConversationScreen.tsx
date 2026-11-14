@@ -188,7 +188,7 @@ const NewConversationScreen = ({ navigation }: Props) => {
         <View style={tailwind.style('flex-1')}>
           <View
             style={tailwind.style(
-              'mx-4 mt-2 mb-2 h-12 px-4 flex-row items-center gap-3 rounded-full bg-blue-50',
+              'mx-4 mt-2 mb-2 h-12 px-4 flex-row items-center gap-3 rounded-full bg-gray-100',
             )}>
             <Icon size={20} icon={<SearchIcon stroke={tailwind.color('text-gray-900')} />} />
             <TextInput
