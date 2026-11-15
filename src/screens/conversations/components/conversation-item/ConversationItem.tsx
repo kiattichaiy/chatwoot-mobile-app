@@ -11,6 +11,7 @@ import {
   ConversationPriority,
   Label,
   Message,
+  Team,
 } from '@/types';
 import { Inbox } from '@/types/Inbox';
 
@@ -37,6 +38,7 @@ export type ConversationItemProps = {
   lastMessage?: Message | null;
   inboxId: number;
   assignee: Agent | null;
+  team?: Team | null;
 
   // SLA related
   slaPolicyId?: number | null;
@@ -77,6 +79,7 @@ export const ConversationItem = memo(
     lastMessage,
     inboxId,
     assignee,
+    team = null,
     slaPolicyId = null,
     appliedSla = null,
     appliedSlaConversationDetails = {},
@@ -105,6 +108,7 @@ export const ConversationItem = memo(
             unreadCount,
             labels,
             assignee,
+            team,
             senderName,
             timestamp,
             inbox,
