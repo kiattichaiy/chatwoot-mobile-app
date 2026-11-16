@@ -10,6 +10,7 @@ import { Icon } from '@/components-next/common';
 import { Spinner } from '@/components-next/spinner';
 import { MESSAGE_VARIANTS } from '@/constants';
 import { errorMessage } from '@/utils/errorUtils';
+import { fileNameFromUrl } from '@/utils/fileUtils';
 import i18n from '@/i18n';
 
 const generateUniqueFileName = (url: string, originalFileName: string) => {
@@ -39,7 +40,7 @@ export const FileBubblePreview = (props: FilePreviewProps) => {
   const dirs = ReactNativeBlobUtil.fs.dirs;
 
   const [fileDownload, setFileDownload] = useState(false);
-  const fileName = fileSrc.split('/')[fileSrc.split('/').length - 1];
+  const fileName = fileNameFromUrl(fileSrc);
   const uniqueFileName = generateUniqueFileName(fileSrc, fileName);
   const localFilePath = dirs.DocumentDir + `/${uniqueFileName}`;
 
