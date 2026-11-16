@@ -441,7 +441,11 @@
     "APPEARANCE_SYSTEM": "ตามระบบ",
     "APPEARANCE_LIGHT": "สว่าง",
     "APPEARANCE_DARK": "มืด",
-    "APPEARANCE_SYSTEM_DESCRIPTION": "ตามระบบจะใช้รูปลักษณ์เดียวกับอุปกรณ์ของคุณ"
+    "APPEARANCE_SYSTEM_DESCRIPTION": "ตามระบบจะใช้รูปลักษณ์เดียวกับอุปกรณ์ของคุณ",
+    "APP_VERSION": "SmartBiz Mobile %{version} (build %{build})",
+    "SERVER_VERSION": "เซิร์ฟเวอร์: SmartBiz Web %{version} · build %{build}",
+    "SERVER_VERSION_CHATWOOT": "เซิร์ฟเวอร์: Chatwoot %{version}",
+    "VERSION_COPIED": "คัดลอกข้อมูลเวอร์ชันแล้ว"
   },
   "NOTIFICATION": {
     "SPLIT_VIEW_EMPTY": "เลือกการแจ้งเตือนเพื่อดูการสนทนา",

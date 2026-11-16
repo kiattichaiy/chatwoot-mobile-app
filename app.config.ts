@@ -14,12 +14,19 @@ const SERVER_HOST = (process.env.EXPO_PUBLIC_SMARTBIZ_SERVER_URL || '')
 // Test builds only: allow plain HTTP to a dev / LAN server (src/constants/brand.ts).
 const ALLOW_HTTP = process.env.EXPO_PUBLIC_ALLOW_HTTP === 'true';
 
+// SmartBiz release version: bump `version` in package.json (see CHANGELOG.smartbiz.md).
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const APP_VERSION: string = require('./package.json').version;
+// Build number (Android versionCode / iOS buildNumber): must grow with every
+// build; the build scripts pass the commit count of the built source.
+const BUILD_NUMBER = Math.max(1, parseInt(process.env.SMARTBIZ_BUILD_NUMBER ?? '', 10) || 1);
+
 export default ({ config }: ConfigContext): ExpoConfig => {
   return {
     name: 'SmartBiz',
     slug: process.env.EXPO_PUBLIC_APP_SLUG || 'smartbiz-mobile',
     // Based on chatwoot-mobile-app 4.11.3 (see SMARTBIZ.md).
-    version: '1.0.0',
+    version: APP_VERSION,
     orientation: 'portrait',
     icon: './assets/icon.png',
     userInterfaceStyle: 'automatic',
@@ -27,6 +34,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ios: {
       supportsTablet: true,
       bundleIdentifier: BUNDLE_ID,
+      buildNumber: String(BUILD_NUMBER),
       infoPlist: {
         NSCameraUsageDescription:
           'This app requires access to the camera to upload images and videos.',
@@ -57,6 +65,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     android: {
       adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#0870F8' },
       package: ANDROID_PACKAGE,
+      versionCode: BUILD_NUMBER,
       permissions: [
         'android.permission.CAMERA',
         'android.permission.RECORD_AUDIO',

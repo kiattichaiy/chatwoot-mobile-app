@@ -18,6 +18,9 @@ interface SettingsState {
   webSocketUrl: string;
   theme: Theme;
   version: string;
+  // SmartBiz server version + build (empty for servers that do not send it).
+  serverVersion?: string;
+  serverBuild?: string;
   pushToken: string;
 }
 const initialState: SettingsState = {
@@ -90,8 +93,10 @@ export const settingsSlice = createSlice({
         state.uiFlags.isUpdating = false;
       })
       .addCase(settingsActions.getChatwootVersion.fulfilled, (state, action) => {
-        const { version } = action.payload;
+        const { version, smartbiz_version: serverVersion, build } = action.payload;
         state.version = version;
+        state.serverVersion = serverVersion ?? '';
+        state.serverBuild = build ?? '';
       })
       .addCase(settingsActions.saveDeviceDetails.fulfilled, (state, action) => {
         if (action?.payload?.fcmToken) {

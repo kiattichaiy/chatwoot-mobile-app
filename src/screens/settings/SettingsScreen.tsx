@@ -17,6 +17,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import DeviceInfo from 'react-native-device-info';
 import ChatWootWidget from '@chatwoot/react-native-widget';
+import Clipboard from '@react-native-clipboard/clipboard';
 import { useSelector } from 'react-redux';
 import * as Application from 'expo-application';
 import { Account, AvailabilityStatus } from '@/types';
@@ -78,8 +79,9 @@ import { logout } from '@/store/auth/authSlice';
 import { authActions } from '@/store/auth/authActions';
 import {
   selectLocale,
-  selectIsChatwootCloud,
   selectPushToken,
+  selectServerVersion,
+  selectChatwootVersion,
 } from '@/store/settings/settingsSelectors';
 import { settingsActions } from '@/store/settings/settingsActions';
 import { setLocale } from '@/store/settings/settingsSlice';
@@ -177,7 +179,8 @@ const SettingsScreen = () => {
     operatingSystem: Platform.OS, // android/ios
   };
 
-  const isChatwootCloud = useAppSelector(selectIsChatwootCloud);
+  const serverVersion = useAppSelector(selectServerVersion);
+  const chatwootVersion = useAppSelector(selectChatwootVersion);
   const hasVoiceInbox = useAppSelector(state => selectAllInboxes(state).some(isVoiceCallEnabled));
   const supportsWorkPreferences = useAppSelector(selectSupportsWorkPreferences);
   const showWorkPreferences = hasVoiceInbox && supportsWorkPreferences;
@@ -188,7 +191,23 @@ const SettingsScreen = () => {
     toggle: toggleWorkPreference,
   } = useWorkPreferences();
 
-  const chatwootInstance = isChatwootCloud ? `${appName} cloud` : `${appName} self-hosted`;
+  // SmartBiz: app and server versions; tap copies both for support.
+  const appVersionLine = i18n.t('SETTINGS.APP_VERSION', {
+    version: appVersion,
+    build: buildNumber || '-',
+  });
+  const serverVersionLine = serverVersion.version
+    ? i18n.t('SETTINGS.SERVER_VERSION', {
+        version: serverVersion.version,
+        build: serverVersion.build || '-',
+      })
+    : chatwootVersion
+      ? i18n.t('SETTINGS.SERVER_VERSION_CHATWOOT', { version: chatwootVersion })
+      : '';
+  const copyVersions = () => {
+    Clipboard.setString([appVersionLine, serverVersionLine].filter(Boolean).join(' | '));
+    showToast({ message: i18n.t('SETTINGS.VERSION_COPIED') });
+  };
 
   const accounts = useSelector(selectAccounts) || [];
 
@@ -434,11 +453,15 @@ const SettingsScreen = () => {
           />
         </Animated.View>
         <Pressable
-          style={tailwind.style('p-4 items-center')}
+          style={tailwind.style('p-4 items-center gap-0.5')}
+          onPress={copyVersions}
           onLongPress={() => debugActionsSheetRef.current?.present()}>
-          <Text style={tailwind.style('text-sm text-gray-700 ')}>
-            {`${chatwootInstance} ${appVersionDetails}`}
+          <Text style={tailwind.style('text-sm font-inter-medium-24 text-gray-800')}>
+            {appVersionLine}
           </Text>
+          {serverVersionLine ? (
+            <Text style={tailwind.style('text-xs text-gray-700')}>{serverVersionLine}</Text>
+          ) : null}
         </Pressable>
       </Animated.ScrollView>
       {hasOverlayHeader ? (
