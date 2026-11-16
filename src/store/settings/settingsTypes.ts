@@ -62,3 +62,10 @@ export interface PushPayload {
 export interface RemoveDevicePayload {
   push_token: string;
 }
+
+// GET /api of the server. `version` is the Chatwoot version.
+export interface ServerVersion {
+  version: string;
+  smartbiz_version?: string;
+  build?: string;
+}

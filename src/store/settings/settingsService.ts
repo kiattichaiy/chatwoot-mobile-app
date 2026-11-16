@@ -6,6 +6,7 @@ import type {
   PushPayload,
   VoipPushPayload,
   RemoveDevicePayload,
+  ServerVersion,
 } from './settingsTypes';
 
 export class SettingsService {
@@ -30,7 +31,9 @@ export class SettingsService {
     return response.data;
   }
 
-  static async getChatwootVersion(installationUrl: string): Promise<{ version: string }> {
+  // `version` is the Chatwoot version; SmartBiz servers also send their own
+  // `smartbiz_version` and `build`.
+  static async getChatwootVersion(installationUrl: string): Promise<ServerVersion> {
     const response = await axios.get(`${installationUrl}api`);
     return response.data;
   }

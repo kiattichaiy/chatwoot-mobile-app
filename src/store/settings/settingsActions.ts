@@ -18,6 +18,7 @@ import type {
   NotificationSettingsPayload,
   InstallationUrls,
   PushPayload,
+  ServerVersion,
   VoipPushPayload,
 } from './settingsTypes';
 import { getVoipToken, isSystemCallUiAvailable } from '@/services/voice/chatwootCalls';
@@ -91,7 +92,7 @@ export const settingsActions = {
     NotificationSettingsPayload
   >('settings/updateNotificationSettings', SettingsService.updateNotificationSettings),
 
-  getChatwootVersion: createSettingsThunk<{ version: string }, { installationUrl: string }>(
+  getChatwootVersion: createSettingsThunk<ServerVersion, { installationUrl: string }>(
     'settings/getChatwootVersion',
     ({ installationUrl }) => SettingsService.getChatwootVersion(installationUrl),
   ),

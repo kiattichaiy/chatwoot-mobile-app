@@ -38,5 +38,9 @@ export const selectIsChatwootCloud = createSelector(selectSettings, settings =>
 );
 
 export const selectChatwootVersion = createSelector(selectSettings, settings => settings.version);
+export const selectServerVersion = createSelector(selectSettings, settings => ({
+  version: settings.serverVersion ?? '',
+  build: settings.serverBuild ?? '',
+}));
 
 export const selectPushToken = createSelector(selectSettings, settings => settings.pushToken);
