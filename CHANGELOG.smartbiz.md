@@ -18,8 +18,10 @@ SmartBiz Mobile มีเลขเวอร์ชันของตัวเอ�
   1. แก้ `version` ใน `package.json`
   2. เพิ่มหัวข้อในไฟล์นี้
   3. merge เข้า `main`
-  4. ติด tag `vX.Y.Z`
-  5. build
+  4. ติด tag `vX.Y.Z` แล้ว push tag
+  5. build APK จาก commit ที่ติด tag (`build-apk.sh --commit`)
+  6. สร้าง GitHub Release จาก tag โดยใช้หัวข้อของเวอร์ชันนั้นในไฟล์นี้เป็นรายละเอียด แล้วแนบไฟล์ APK และ `.info.txt`
+     (`gh release create vX.Y.Z --title "SmartBiz Mobile X.Y.Z (build N)" --notes-file ... <apk> <info>`)
 
 ## 1.1.0 — 2026-11-16
 
