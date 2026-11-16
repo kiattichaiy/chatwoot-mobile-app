@@ -86,6 +86,7 @@
     }
   },
   "CONVERSATION": {
+    "SELECT_ACTION": "Select action",
     "HEADER": {
       "TITLE": "Conversations",
       "CLEAR_FILTER": "Clear",
@@ -196,7 +197,7 @@
     "TYPING": "typing",
     "ALL_CONVERSATION_LOADED": "All conversations loaded",
     "ASSIGN": "Assign conversation",
-    "FILE_SIZE_LIMIT": "File exceeds the 5MB attachment limit",
+    "FILE_SIZE_LIMIT": "File exceeds the %{size}MB attachment limit",
     "SHARE": "Share conversation",
     "DETAILS": "Details",
     "LABELS": "Conversation labels",

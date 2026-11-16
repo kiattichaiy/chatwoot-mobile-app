@@ -86,6 +86,7 @@
     }
   },
   "CONVERSATION": {
+    "SELECT_ACTION": "เลือกการทำงาน",
     "HEADER": {
       "TITLE": "การสนทนา",
       "CLEAR_FILTER": "ล้าง",
@@ -196,7 +197,7 @@
     "TYPING": "กำลังพิมพ์",
     "ALL_CONVERSATION_LOADED": "โหลดการสนทนาครบแล้ว",
     "ASSIGN": "มอบหมายการสนทนา",
-    "FILE_SIZE_LIMIT": "ไฟล์แนบต้องมีขนาดไม่เกิน 5MB",
+    "FILE_SIZE_LIMIT": "ไฟล์แนบต้องมีขนาดไม่เกิน %{size}MB",
     "SHARE": "แชร์การสนทนา",
     "DETAILS": "รายละเอียด",
     "LABELS": "ป้ายกำกับการสนทนา",
