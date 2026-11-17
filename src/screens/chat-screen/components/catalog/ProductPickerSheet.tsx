@@ -338,6 +338,8 @@ export const ProductPickerSheet = ({ conversationId }: ProductPickerSheetProps) 
     <Sheet
       ref={productPickerSheetRef}
       detents={[0.85]}
+      // Without scrollable TrueSheet hugs content height, so the flex-1 body collapses to 0.
+      scrollable
       onPresent={() => setIsOpen(true)}
       onDismiss={reset}>
       <View style={tailwind.style('flex-1 pt-2')}>
