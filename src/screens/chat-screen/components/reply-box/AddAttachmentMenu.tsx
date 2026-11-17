@@ -20,11 +20,13 @@ import {
 } from '../message-components/CommandOptionsMenu';
 import { renderItem, type MenuItemSpec } from './replyMenuItem';
 import { usePromptPayAvailable } from '../payments/usePromptPayAvailable';
+import { useCatalogAvailable } from '../catalog/useCatalogAvailable';
 
 export const AddAttachmentMenu = ({ children }: PropsWithChildren) => {
   const dispatch = useAppDispatch();
   const haptic = useHaptic();
-  const { whatsAppTemplatesSheetRef, paymentRequestSheetRef } = useRefsContext();
+  const { whatsAppTemplatesSheetRef, paymentRequestSheetRef, productPickerSheetRef } =
+    useRefsContext();
   const splitView = useSplitView();
   const navigation = useNavigation<NativeStackNavigationProp<TabBarExcludedScreenParamList>>();
   const { conversationId } = useChatWindowContext();
@@ -32,6 +34,7 @@ export const AddAttachmentMenu = ({ children }: PropsWithChildren) => {
   const inboxId = conversation?.inboxId;
   const inbox = useAppSelector(state => (inboxId ? selectInboxById(state, inboxId) : undefined));
   const isPaymentAvailable = usePromptPayAvailable(conversationId);
+  const isCatalogAvailable = useCatalogAvailable();
 
   const items: MenuItemSpec[] = [
     {
@@ -70,6 +73,15 @@ export const AddAttachmentMenu = ({ children }: PropsWithChildren) => {
       title: i18n.t('CONVERSATION_ATTACHMENT.OPTIONS.WHATSAPP_TEMPLATES'),
       icon: 'doc.text',
       onSelect: () => whatsAppTemplatesSheetRef.current?.present(),
+    });
+  }
+  // SmartBiz: product cards / order summary (shown when the account has the catalog on).
+  if (isCatalogAvailable) {
+    tools.push({
+      key: 'product_picker',
+      title: i18n.t('CATALOG.MENU'),
+      icon: 'bag',
+      onSelect: () => productPickerSheetRef.current?.present(),
     });
   }
   // SmartBiz: PromptPay payment request (shown when the account has the feature on).

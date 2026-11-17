@@ -752,5 +752,28 @@
     "SENDING": "Sending…",
     "SENT": "Payment QR sent",
     "ERROR": "Could not send the payment QR"
+  },
+  "CATALOG": {
+    "MENU": "Products / order summary",
+    "TITLE": "Products",
+    "ORDER_TITLE": "Order summary",
+    "SEARCH": "Search products",
+    "EMPTY": "No products found",
+    "SELECTED": "%{count} selected",
+    "SEND_CARDS": "Send product cards",
+    "ORDER": "Make an order summary",
+    "SHIPPING": "Shipping (THB)",
+    "DISCOUNT": "Discount (THB)",
+    "NOTE": "Note (optional)",
+    "TOTAL": "Total (THB)",
+    "REQUEST_PAYMENT": "Also send a PromptPay QR for the total",
+    "SEND_ORDER": "Send order summary",
+    "BACK": "Back",
+    "FEE_INVALID": "Shipping and discount must be 0–999,999.99 with at most 2 decimals",
+    "TOTAL_NEGATIVE": "The discount is more than the order",
+    "TOTAL_ZERO": "A PromptPay QR needs a total of at least 0.01",
+    "CARDS_SENT": "Product cards sent",
+    "ORDER_SENT": "Order summary sent",
+    "SEND_ERROR": "Could not send. Please try again."
   }
 }

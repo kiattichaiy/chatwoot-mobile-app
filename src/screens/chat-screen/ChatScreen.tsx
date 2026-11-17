@@ -37,6 +37,7 @@ import { StackActions, useNavigation } from '@react-navigation/native';
 import { MacrosList } from './components/macros/MacrosList';
 import { WhatsAppTemplatesList } from './components/whatsapp-templates';
 import { PaymentRequestSheet } from './components/payments/PaymentRequestSheet';
+import { ProductPickerSheet } from './components/catalog/ProductPickerSheet';
 import { macroActions } from '@/store/macro/macroActions';
 import { useIsInDetailPane, useSplitView } from '@/navigation/split/SplitViewContext';
 import { IOS_DESIGN, useIsSplitLayout, useSideTabBarLayout } from '@/utils';
@@ -54,6 +55,7 @@ export const ChatWindow = (props: ChatScreenProps) => {
       <MacrosList conversationId={props.route.params.conversationId} />
       <WhatsAppTemplatesList conversationId={props.route.params.conversationId} />
       <PaymentRequestSheet conversationId={props.route.params.conversationId} />
+      <ProductPickerSheet conversationId={props.route.params.conversationId} />
     </Animated.View>
   );
 };
