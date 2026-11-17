@@ -23,6 +23,7 @@ interface RefsContextType {
   toneSelectionSheetRef: React.RefObject<SheetRef | null>;
   whatsAppTemplatesSheetRef: React.RefObject<SheetRef | null>;
   paymentRequestSheetRef: React.RefObject<SheetRef | null>;
+  productPickerSheetRef: React.RefObject<SheetRef | null>;
 }
 
 const RefsContext = React.createContext<RefsContextType | undefined>(undefined);
@@ -57,6 +58,7 @@ const RefsProvider: React.FC<Partial<RefsContextType & { children: React.ReactNo
   const toneSelectionSheetRef = useRef<SheetRef>(null);
   const whatsAppTemplatesSheetRef = useRef<SheetRef>(null);
   const paymentRequestSheetRef = useRef<SheetRef>(null);
+  const productPickerSheetRef = useRef<SheetRef>(null);
 
   const { children } = props;
 
@@ -79,6 +81,7 @@ const RefsProvider: React.FC<Partial<RefsContextType & { children: React.ReactNo
     toneSelectionSheetRef,
     whatsAppTemplatesSheetRef,
     paymentRequestSheetRef,
+    productPickerSheetRef,
   };
 
   return <RefsContext.Provider value={contextRefValues}>{children}</RefsContext.Provider>;
