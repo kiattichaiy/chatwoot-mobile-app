@@ -76,7 +76,8 @@ export const QuoteReply = () => {
     list_item: {
       flexDirection: 'row',
       justifyContent: 'flex-start',
-      alignItems: 'center',
+      // Keep the number/bullet on the item's first line when the item wraps.
+      alignItems: 'flex-start',
     },
     bullet_list_icon: {
       marginLeft: 0,
