@@ -22,6 +22,7 @@ import {
   CameraIcon,
   MacrosIcon,
   PhotosIcon,
+  QrCodeIcon,
   WhatsAppMonochromeIcon,
 } from '@/svg-icons';
 import { isAWhatsAppChannel, useHaptic, useScaleAnimation } from '@/utils';
@@ -32,6 +33,7 @@ import { showToast } from '@/utils/toastUtils';
 import { findFileSize } from '@/utils/fileUtils';
 import { selectConversationById } from '@/store/conversation/conversationSelectors';
 import { selectInboxById } from '@/store/inbox/inboxSelectors';
+import { usePromptPayAvailable } from '../payments/usePromptPayAvailable';
 
 export const handleOpenPhotosLibrary = async (dispatch: AppDispatch) => {
   const pickedAssets = await launchImageLibrary({
@@ -186,6 +188,14 @@ const ADD_MENU_OPTIONS = [
   },
 ];
 
+// SmartBiz: PromptPay payment request (shown when the account has the feature on).
+const PAYMENT_MENU_OPTION = {
+  id: 'payment_request',
+  icon: <QrCodeIcon />,
+  titleKey: 'PAYMENTS.MENU',
+  handlePress: () => {},
+};
+
 const TEMPLATES_MENU_OPTION = {
   id: 'whatsapp_templates',
   icon: <WhatsAppMonochromeIcon />,
@@ -213,7 +223,8 @@ const MenuOption = (props: MenuOptionProps) => {
   const tailwind = useTailwind();
   const { index, menuOption } = props;
   const dispatch = useAppDispatch();
-  const { macrosListSheetRef, whatsAppTemplatesSheetRef } = useRefsContext();
+  const { macrosListSheetRef, whatsAppTemplatesSheetRef, paymentRequestSheetRef } =
+    useRefsContext();
   const splitView = useSplitView();
 
   const { animatedStyle, handlers } = useScaleAnimation();
@@ -228,6 +239,9 @@ const MenuOption = (props: MenuOptionProps) => {
     }
     if (menuOption.id === 'whatsapp_templates') {
       whatsAppTemplatesSheetRef.current?.present();
+    }
+    if (menuOption.id === 'payment_request') {
+      paymentRequestSheetRef.current?.present();
     }
   };
 
@@ -259,12 +273,14 @@ export const CommandOptionsMenu = () => {
   const inboxId = conversation?.inboxId;
   const inbox = useAppSelector(state => (inboxId ? selectInboxById(state, inboxId) : undefined));
 
+  const isPaymentAvailable = usePromptPayAvailable(conversationId);
+
   const menuOptions = useMemo(() => {
-    if (inbox && isAWhatsAppChannel(inbox)) {
-      return [...ADD_MENU_OPTIONS, TEMPLATES_MENU_OPTION];
-    }
-    return ADD_MENU_OPTIONS;
-  }, [inbox]);
+    const options = [...ADD_MENU_OPTIONS];
+    if (inbox && isAWhatsAppChannel(inbox)) options.push(TEMPLATES_MENU_OPTION);
+    if (isPaymentAvailable) options.push(PAYMENT_MENU_OPTION);
+    return options;
+  }, [inbox, isPaymentAvailable]);
 
   const perItemHeight = isAndroid ? 53 : 44;
   const containerHeight = perItemHeight * menuOptions.length + (bottom === 0 ? 16 : bottom);

@@ -738,5 +738,19 @@
     "SEND": "Send",
     "SENDING": "Sending...",
     "ERROR": "Could not start the conversation"
+  },
+  "PAYMENTS": {
+    "MENU": "Request payment (PromptPay)",
+    "TITLE": "Request payment",
+    "DESCRIPTION": "Sends the customer a PromptPay QR for this amount. Slips sent back are checked automatically.",
+    "AMOUNT": "Amount (THB)",
+    "AMOUNT_PLACEHOLDER": "e.g. 1,250.00",
+    "AMOUNT_INVALID": "Enter an amount from 0.01 to 9,999,999.99 with at most 2 decimals",
+    "NOTE": "Note (optional)",
+    "NOTE_PLACEHOLDER": "e.g. 2 shirts, size M",
+    "SEND": "Send QR",
+    "SENDING": "Sending…",
+    "SENT": "Payment QR sent",
+    "ERROR": "Could not send the payment QR"
   }
 }
