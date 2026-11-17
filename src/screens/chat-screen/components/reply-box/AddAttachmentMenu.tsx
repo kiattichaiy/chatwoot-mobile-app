@@ -19,17 +19,19 @@ import {
   handleOpenPhotosLibrary,
 } from '../message-components/CommandOptionsMenu';
 import { renderItem, type MenuItemSpec } from './replyMenuItem';
+import { usePromptPayAvailable } from '../payments/usePromptPayAvailable';
 
 export const AddAttachmentMenu = ({ children }: PropsWithChildren) => {
   const dispatch = useAppDispatch();
   const haptic = useHaptic();
-  const { whatsAppTemplatesSheetRef } = useRefsContext();
+  const { whatsAppTemplatesSheetRef, paymentRequestSheetRef } = useRefsContext();
   const splitView = useSplitView();
   const navigation = useNavigation<NativeStackNavigationProp<TabBarExcludedScreenParamList>>();
   const { conversationId } = useChatWindowContext();
   const conversation = useAppSelector(state => selectConversationById(state, conversationId));
   const inboxId = conversation?.inboxId;
   const inbox = useAppSelector(state => (inboxId ? selectInboxById(state, inboxId) : undefined));
+  const isPaymentAvailable = usePromptPayAvailable(conversationId);
 
   const items: MenuItemSpec[] = [
     {
@@ -68,6 +70,15 @@ export const AddAttachmentMenu = ({ children }: PropsWithChildren) => {
       title: i18n.t('CONVERSATION_ATTACHMENT.OPTIONS.WHATSAPP_TEMPLATES'),
       icon: 'doc.text',
       onSelect: () => whatsAppTemplatesSheetRef.current?.present(),
+    });
+  }
+  // SmartBiz: PromptPay payment request (shown when the account has the feature on).
+  if (isPaymentAvailable) {
+    tools.push({
+      key: 'payment_request',
+      title: i18n.t('PAYMENTS.MENU'),
+      icon: 'qrcode',
+      onSelect: () => paymentRequestSheetRef.current?.present(),
     });
   }
 

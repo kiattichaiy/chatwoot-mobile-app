@@ -26,6 +26,7 @@ export * from './Loading';
 export * from './Lock';
 export * from './LockKeyhole';
 export * from './Macros';
+export * from './QrCode';
 export * from './Mail';
 export * from './Overflow';
 export * from './Phone';
