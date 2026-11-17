@@ -69,7 +69,8 @@ const buildStyles = (variant: string, tailwind: ThemeTailwind) => {
     list_item: {
       flexDirection: 'row',
       justifyContent: 'flex-start',
-      alignItems: 'center',
+      // Keep the number/bullet on the item's first line when the item wraps.
+      alignItems: 'flex-start',
       ...textStyle,
     },
     bullet_list_icon: {
