@@ -774,6 +774,7 @@
     "TOTAL_ZERO": "A PromptPay QR needs a total of at least 0.01",
     "CARDS_SENT": "Product cards sent",
     "ORDER_SENT": "Order summary sent",
-    "SEND_ERROR": "Could not send. Please try again."
+    "SEND_ERROR": "Could not send. Please try again.",
+    "VIEW_PRODUCT": "View product"
   }
 }
