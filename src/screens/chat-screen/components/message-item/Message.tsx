@@ -11,6 +11,7 @@ import { IOS_DESIGN, isPhoneNumberName, unixTimestampToReadableTime, useHaptic }
 import {
   ComposedBubble,
   CallBubble,
+  ProductCardsBubble,
   DeliveryStatus,
   TextBubble,
   ActivityBubble,
@@ -605,6 +606,8 @@ export const MessageComponent = (props: MessageComponentProps) => {
       messageContent = <UnsupportedBubble />;
     } else if (contentType === CONTENT_TYPES.VOICE_CALL) {
       messageContent = <CallBubble item={item} variant={variant()} />;
+    } else if (contentType === CONTENT_TYPES.CARDS && !isReplyMessage) {
+      messageContent = <ProductCardsBubble item={item} variant={variant()} />;
     } else if (contentType === CONTENT_TYPES.INCOMING_EMAIL) {
       messageContent = <EmailBubble item={item} variant={variant()} orientation={orientation()} />;
     } else if (isEmailInbox && !item.private) {

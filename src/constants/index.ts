@@ -308,6 +308,7 @@ export const MEDIA_TYPES = [
 export const CONTENT_TYPES = {
   INCOMING_EMAIL: 'incoming_email',
   VOICE_CALL: 'voice_call',
+  CARDS: 'cards',
 };
 
 export const VOICE_CALL_STATUS = {
