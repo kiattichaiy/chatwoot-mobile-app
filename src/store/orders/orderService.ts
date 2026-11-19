@@ -1,4 +1,5 @@
-// Order status and tracking (SmartBiz web custom/docs/specs/order-fulfillment.md §4, §5).
+// Order status and tracking (SmartBiz web custom/docs/specs/order-fulfillment.md §4, §5)
+// and recipient (shipping-labels.md §4, §6).
 import axios from 'axios';
 import { apiService, type AccountScopedRequestConfig } from '@/services/APIService';
 
@@ -17,7 +18,26 @@ export type ChatOrder = {
   created_at: number;
   shipped_at: number | null;
   agent_name: string | null;
+  /** Who the order ships to (web 1.9.0+). */
+  recipient?: Recipient;
 };
+
+export type Recipient = {
+  name?: string;
+  phone?: string;
+  address?: string;
+  postal_code?: string;
+};
+
+export const RECIPIENT_FIELDS = ['name', 'phone', 'address', 'postal_code'] as const;
+export type RecipientField = (typeof RECIPIENT_FIELDS)[number];
+export const RECIPIENT_LIMITS: Record<RecipientField, number> = {
+  name: 100,
+  phone: 20,
+  address: 500,
+  postal_code: 5,
+};
+export const PASTE_LIMIT = 1000;
 
 export type OrderUpdate = {
   status: 'shipped' | 'completed' | 'cancelled';
@@ -62,6 +82,33 @@ export const itemsText = (items: ChatOrder['items'] | null | undefined): string 
 export const trackingText = (order: Pick<ChatOrder, 'carrier' | 'tracking_number'>): string =>
   [order.carrier, order.tracking_number].filter(Boolean).join(' · ');
 
+export const hasAddress = (recipient: Recipient | null | undefined): boolean =>
+  Boolean(recipient?.address);
+
+/** One line: name · phone · address postal code. */
+export const recipientText = (recipient: Recipient | null | undefined): string =>
+  [
+    recipient?.name,
+    recipient?.phone,
+    [recipient?.address, recipient?.postal_code].filter(Boolean).join(' '),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
+/** The i18n key (under ORDERS.RECIPIENT) of the first problem, or ''. */
+export const recipientError = (recipient: Recipient): string => {
+  const tooLong = RECIPIENT_FIELDS.some(
+    field => (recipient[field] ?? '').trim().length > RECIPIENT_LIMITS[field],
+  );
+  if (tooLong) return 'TOO_LONG';
+  const code = (recipient.postal_code ?? '').trim();
+  if (code && !/^\d{5}$/.test(code)) return 'POSTAL_CODE_INVALID';
+  return '';
+};
+
+const trimRecipient = (recipient: Recipient): Recipient =>
+  Object.fromEntries(RECIPIENT_FIELDS.map(field => [field, (recipient[field] ?? '').trim()]));
+
 // 403 = the catalog is off; 404 = an older server or another conversation; 422 = a change that isn't allowed.
 const QUIET: AccountScopedRequestConfig = { quietStatuses: [403, 404, 422] };
 
@@ -71,12 +118,49 @@ const serverError = (error: unknown): string | undefined =>
     : undefined;
 
 export class OrderService {
-  static async list(conversationId: number): Promise<ChatOrder[]> {
-    const response = await apiService.get<{ payload: ChatOrder[] }>(
-      `conversations/${conversationId}/orders`,
-      QUIET,
-    );
-    return response.data.payload;
+  /** The orders and the contact's remembered recipient (web 1.9.0+, else null). */
+  static async list(
+    conversationId: number,
+  ): Promise<{ orders: ChatOrder[]; savedRecipient: Recipient | null }> {
+    const response = await apiService.get<{
+      payload: ChatOrder[];
+      meta?: { saved_recipient?: Recipient | null };
+    }>(`conversations/${conversationId}/orders`, QUIET);
+    return {
+      orders: response.data.payload,
+      savedRecipient: response.data.meta?.saved_recipient ?? null,
+    };
+  }
+
+  static async updateRecipient(
+    conversationId: number,
+    orderId: number,
+    recipient: Recipient,
+  ): Promise<{ ok: true } | { ok: false; error?: string }> {
+    try {
+      await apiService.put(
+        `conversations/${conversationId}/orders/${orderId}`,
+        { recipient: trimRecipient(recipient) },
+        QUIET,
+      );
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, error: serverError(error) };
+    }
+  }
+
+  /** Splits an address typed in the chat; null when the server can't (e.g. older than 1.9.0). */
+  static async parseRecipient(conversationId: number, text: string): Promise<Recipient | null> {
+    try {
+      const response = await apiService.post<Recipient>(
+        `conversations/${conversationId}/orders/parse_recipient`,
+        { text },
+        QUIET,
+      );
+      return response.data;
+    } catch {
+      return null;
+    }
   }
 
   /** Resolves with the server's error text on a 422/403. */

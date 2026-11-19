@@ -1,5 +1,5 @@
 // "Orders" sheet: the conversation's orders with delivery status, ship / complete / cancel
-// (SmartBiz web custom/docs/specs/order-fulfillment.md §7).
+// (SmartBiz web custom/docs/specs/order-fulfillment.md §7) and the recipient (shipping-labels.md §6).
 import React, { useCallback, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,14 +17,23 @@ import {
   CARRIER_LENGTH,
   ORDER_STATUS_STYLE,
   OrderService,
+  PASTE_LIMIT,
+  RECIPIENT_FIELDS,
   TRACKING_LENGTH,
   actionsFor,
+  hasAddress,
   itemsText,
+  recipientError,
+  recipientText,
   trackingText,
   type ChatOrder,
   type OrderAction,
   type OrderUpdate,
+  type Recipient,
+  type RecipientField,
 } from '@/store/orders/orderService';
+
+type Field = 'carrier' | 'tracking' | 'paste' | RecipientField;
 
 type OrdersSheetProps = { conversationId: number };
 
@@ -34,18 +43,25 @@ export const OrdersSheet = ({ conversationId }: OrdersSheetProps) => {
   const { ordersSheetRef } = useRefsContext();
 
   const [orders, setOrders] = useState<ChatOrder[] | null>(null);
+  const [savedRecipient, setSavedRecipient] = useState<Recipient | null>(null);
+  const [addressing, setAddressing] = useState<ChatOrder | null>(null);
+  const [recipient, setRecipient] = useState<Recipient>({});
+  const [pasted, setPasted] = useState('');
+  const [parsing, setParsing] = useState(false);
   const [failed, setFailed] = useState(false);
   const [busyId, setBusyId] = useState<number | null>(null);
   const [shipping, setShipping] = useState<ChatOrder | null>(null);
   const [carrier, setCarrier] = useState('');
   const [tracking, setTracking] = useState('');
   const [notify, setNotify] = useState(true);
-  const [focused, setFocused] = useState<'carrier' | 'tracking' | null>(null);
+  const [focused, setFocused] = useState<Field | null>(null);
 
   const load = useCallback(async () => {
     setFailed(false);
     try {
-      setOrders(await OrderService.list(conversationId));
+      const result = await OrderService.list(conversationId);
+      setOrders(result.orders);
+      setSavedRecipient(result.savedRecipient);
     } catch {
       setFailed(true);
     }
@@ -56,6 +72,7 @@ export const OrdersSheet = ({ conversationId }: OrdersSheetProps) => {
     setFailed(false);
     setBusyId(null);
     setShipping(null);
+    setAddressing(null);
   };
 
   const update = async (order: ChatOrder, payload: OrderUpdate) => {
@@ -108,7 +125,46 @@ export const OrdersSheet = ({ conversationId }: OrdersSheetProps) => {
     if (done) setShipping(null);
   };
 
-  const inputStyle = (field: 'carrier' | 'tracking') =>
+  const startAddressing = (order: ChatOrder) => {
+    setAddressing(order);
+    setRecipient({ ...(order.recipient ?? {}) });
+    setPasted('');
+  };
+
+  const parsePasted = async () => {
+    if (!addressing || !pasted.trim()) return;
+    setParsing(true);
+    const parsed = await OrderService.parseRecipient(conversationId, pasted);
+    setParsing(false);
+    if (!parsed) {
+      showToast({ message: i18n.t('ORDERS.RECIPIENT.PARSE_ERROR') });
+      return;
+    }
+    setRecipient(current => ({
+      ...current,
+      ...Object.fromEntries(
+        RECIPIENT_FIELDS.filter(field => parsed[field]).map(field => [field, parsed[field]]),
+      ),
+    }));
+  };
+
+  const recipientProblem = recipientError(recipient);
+
+  const saveRecipient = async () => {
+    if (!addressing || recipientProblem) return;
+    setBusyId(addressing.id);
+    const result = await OrderService.updateRecipient(conversationId, addressing.id, recipient);
+    setBusyId(null);
+    if (!result.ok) {
+      showToast({ message: result.error || i18n.t('ORDERS.UPDATE_ERROR') });
+      return;
+    }
+    showToast({ message: i18n.t('ORDERS.RECIPIENT.SAVED') });
+    setAddressing(null);
+    await load();
+  };
+
+  const inputStyle = (field: Field) =>
     tailwind.style(
       'px-3 py-2.5 rounded-[10px] border text-base font-inter-420-20 text-gray-950',
       focused === field ? 'border-blue-700' : 'border-blackA-A4',
@@ -138,8 +194,30 @@ export const OrdersSheet = ({ conversationId }: OrdersSheetProps) => {
       <Text style={tailwind.style('pt-0.5 text-xs text-gray-700')}>
         {i18n.t(`SALES.STATUS.${order.payment_status.toUpperCase()}`)}
       </Text>
-      {actionsFor(order).length > 0 && (
+      {order.status !== 'cancelled' && (
+        <Text
+          testID={`order-${order.code}-recipient`}
+          style={tailwind.style(
+            'pt-1 text-sm',
+            hasAddress(order.recipient) ? 'text-gray-950' : 'text-gray-500',
+          )}>
+          {recipientText(order.recipient) || i18n.t('ORDERS.RECIPIENT.NONE')}
+        </Text>
+      )}
+      {order.status !== 'cancelled' && (
         <View style={tailwind.style('flex-row flex-wrap gap-2 pt-2')}>
+          <Pressable
+            testID={`order-${order.code}-address`}
+            disabled={busyId !== null}
+            onPress={() => startAddressing(order)}
+            style={tailwind.style(
+              'px-3 py-1.5 rounded-full bg-gray-100',
+              busyId !== null ? 'opacity-50' : '',
+            )}>
+            <Text style={tailwind.style('text-sm font-inter-medium-24 text-gray-900')}>
+              {i18n.t('ORDERS.RECIPIENT.ACTION')}
+            </Text>
+          </Pressable>
           {actionsFor(order).map(action => (
             <Pressable
               key={action}
@@ -163,6 +241,90 @@ export const OrdersSheet = ({ conversationId }: OrdersSheetProps) => {
         </View>
       )}
     </View>
+  );
+
+  const renderRecipient = (order: ChatOrder) => (
+    <>
+      <Text style={tailwind.style('mb-1.5 text-sm font-inter-medium-24 text-gray-950')}>
+        {i18n.t('ORDERS.RECIPIENT.PASTE')}
+      </Text>
+      <TextInput
+        testID="order-recipient-paste"
+        value={pasted}
+        onChangeText={setPasted}
+        onFocus={() => setFocused('paste')}
+        onBlur={() => setFocused(null)}
+        multiline
+        maxLength={PASTE_LIMIT}
+        textAlignVertical="top"
+        placeholder={i18n.t('ORDERS.RECIPIENT.PASTE_PLACEHOLDER')}
+        placeholderTextColor={tailwind.color('text-gray-500')}
+        style={[inputStyle('paste'), tailwind.style('min-h-[80px]')]}
+      />
+      <View style={tailwind.style('flex-row flex-wrap gap-2 pt-2')}>
+        <Pressable
+          testID="order-recipient-parse"
+          disabled={!pasted.trim() || parsing}
+          onPress={parsePasted}
+          style={tailwind.style(
+            'px-3 py-1.5 rounded-full bg-blue-100',
+            !pasted.trim() || parsing ? 'opacity-50' : '',
+          )}>
+          <Text style={tailwind.style('text-sm font-inter-medium-24 text-blue-900')}>
+            {i18n.t('ORDERS.RECIPIENT.PARSE')}
+          </Text>
+        </Pressable>
+        {savedRecipient && (
+          <Pressable
+            testID="order-recipient-use-saved"
+            onPress={() => setRecipient({ ...savedRecipient })}
+            style={tailwind.style('px-3 py-1.5 rounded-full bg-gray-100')}>
+            <Text style={tailwind.style('text-sm font-inter-medium-24 text-gray-900')}>
+              {i18n.t('ORDERS.RECIPIENT.USE_SAVED')}
+            </Text>
+          </Pressable>
+        )}
+      </View>
+      {RECIPIENT_FIELDS.map(field => (
+        <View key={field}>
+          <Text style={tailwind.style('mt-4 mb-1.5 text-sm font-inter-medium-24 text-gray-950')}>
+            {i18n.t(`ORDERS.RECIPIENT.${field.toUpperCase()}`)}
+          </Text>
+          <TextInput
+            testID={`order-recipient-${field}`}
+            value={recipient[field] ?? ''}
+            onChangeText={value => setRecipient(current => ({ ...current, [field]: value }))}
+            onFocus={() => setFocused(field)}
+            onBlur={() => setFocused(null)}
+            multiline={field === 'address'}
+            keyboardType={
+              field === 'postal_code' ? 'number-pad' : field === 'phone' ? 'phone-pad' : 'default'
+            }
+            style={inputStyle(field)}
+          />
+        </View>
+      ))}
+      {recipientProblem !== '' && (
+        <Text style={tailwind.style('pt-1 text-xs text-ruby-800')}>
+          {i18n.t(`ORDERS.RECIPIENT.${recipientProblem}`)}
+        </Text>
+      )}
+      <View style={tailwind.style('mt-5 gap-2')}>
+        <Button
+          text={i18n.t('ORDERS.SAVE')}
+          disabled={recipientProblem !== '' || busyId !== null}
+          handlePress={saveRecipient}
+        />
+        <Button
+          variant="secondary"
+          text={i18n.t('ORDERS.BACK')}
+          handlePress={() => setAddressing(null)}
+        />
+      </View>
+      <Text style={tailwind.style('pt-3 text-xs text-gray-700')}>
+        {`#${order.code} · ${itemsText(order.items)}`}
+      </Text>
+    </>
   );
 
   const renderList = () => {
@@ -269,12 +431,20 @@ export const OrdersSheet = ({ conversationId }: OrdersSheetProps) => {
     <Sheet ref={ordersSheetRef} detents={[0.85]} scrollable onPresent={load} onDismiss={reset}>
       <View style={tailwind.style('flex-1 pt-2')}>
         <Text style={tailwind.style('px-4 pb-1 text-lg font-inter-semibold-20 text-gray-950')}>
-          {shipping ? i18n.t('ORDERS.SHIP_TITLE', { code: shipping.code }) : i18n.t('ORDERS.TITLE')}
+          {shipping
+            ? i18n.t('ORDERS.SHIP_TITLE', { code: shipping.code })
+            : addressing
+              ? i18n.t('ORDERS.RECIPIENT.TITLE', { code: addressing.code })
+              : i18n.t('ORDERS.TITLE')}
         </Text>
         <ScrollView
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={tailwind.style('px-4', `pb-[${bottom + 16}px]`)}>
-          {shipping ? renderShipping(shipping) : renderList()}
+          {shipping
+            ? renderShipping(shipping)
+            : addressing
+              ? renderRecipient(addressing)
+              : renderList()}
         </ScrollView>
       </View>
     </Sheet>
