@@ -1,11 +1,9 @@
 // SmartBiz: Settings → Shop → Comments (web custom/docs/specs/mobile-comments.md §3).
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  BackHandler,
   FlatList,
-  KeyboardAvoidingView,
   Linking,
-  Modal,
-  Platform,
   Pressable,
   RefreshControl,
   Text,
@@ -13,6 +11,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { FullScreenPage } from '@/navigation/split/FullScreenPage';
@@ -93,6 +92,17 @@ const CommentsScreen = ({ navigation }: CommentsScreenProps) => {
     load(filter, 1);
   }, [filter, load]);
 
+  // The reply sheet is an overlay (not a Modal) so the keyboard pushes it up on Android too;
+  // the back button closes it first.
+  useEffect(() => {
+    if (!replyTo) return undefined;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      setReplyTo(null);
+      return true;
+    });
+    return () => subscription.remove();
+  }, [replyTo]);
+
   const refresh = async () => {
     setRefreshing(true);
     await load(filter, 1);
@@ -121,6 +131,8 @@ const CommentsScreen = ({ navigation }: CommentsScreenProps) => {
       setSentChat(data.conversation_display_id);
     } catch (error) {
       setReplyError(serverError(error) ?? i18n.t('COMMENTS.REPLY_ERROR'));
+      // The server records the failure on the comment; show it in the list too.
+      load(filter, 1);
     } finally {
       setSending(false);
     }
@@ -283,14 +295,10 @@ const CommentsScreen = ({ navigation }: CommentsScreenProps) => {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}
         contentContainerStyle={{ paddingTop: 4, paddingBottom: bottom + 24 }}
       />
-      <Modal
-        visible={!!replyTo}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setReplyTo(null)}>
+      {replyTo ? (
         <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          style={tailwind.style('flex-1 justify-end bg-black/40')}>
+          behavior="padding"
+          style={tailwind.style('absolute inset-0 justify-end bg-black/40')}>
           <Pressable style={tailwind.style('flex-1')} onPress={() => setReplyTo(null)} />
           <View
             testID="comment-reply-sheet"
@@ -370,7 +378,7 @@ const CommentsScreen = ({ navigation }: CommentsScreenProps) => {
             )}
           </View>
         </KeyboardAvoidingView>
-      </Modal>
+      ) : null}
     </FullScreenPage>
   );
 };
