@@ -776,5 +776,29 @@
     "ORDER_SENT": "Order summary sent",
     "SEND_ERROR": "Could not send. Please try again.",
     "VIEW_PRODUCT": "View product"
+  },
+  "SALES": {
+    "SECTION": "Shop",
+    "TITLE": "Sales",
+    "TODAY": "Today",
+    "DAYS": "%{count} days",
+    "BAHT": "THB",
+    "ORDERS_TOTAL": "Order total",
+    "ORDERS_COUNT": "Orders",
+    "PAID_TOTAL": "Paid",
+    "OUTSTANDING_TOTAL": "Awaiting payment",
+    "AGENTS": "By agent",
+    "PRODUCTS": "Best sellers",
+    "ORDERS": "Latest orders",
+    "STATUS": {
+      "NONE": "No payment request",
+      "PENDING": "Awaiting payment",
+      "REVIEW": "Check slip",
+      "PAID": "Paid",
+      "CANCELLED": "Cancelled"
+    },
+    "EMPTY": "No sales in this period. Orders appear when an agent sends an order summary in a chat.",
+    "LOADING": "Loading…",
+    "ERROR": "Could not load sales. Tap to try again."
   }
 }
