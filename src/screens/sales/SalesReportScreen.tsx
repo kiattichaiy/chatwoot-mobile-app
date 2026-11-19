@@ -17,6 +17,7 @@ import {
   type Period,
   type SalesReport,
 } from '@/store/sales/salesService';
+import { ORDER_STATUS_STYLE } from '@/store/orders/orderService';
 
 type SalesReportScreenProps = NativeStackScreenProps<TabBarExcludedScreenParamList, 'SalesReport'>;
 
@@ -68,6 +69,10 @@ const SalesReportScreen = ({ navigation }: SalesReportScreenProps) => {
           key: 'orders_count',
           label: i18n.t('SALES.ORDERS_COUNT'),
           value: String(summary.orders_count),
+          note:
+            summary.to_ship_count !== undefined
+              ? i18n.t('SALES.TO_SHIP', { count: summary.to_ship_count })
+              : undefined,
         },
         {
           key: 'paid_total',
@@ -155,6 +160,11 @@ const SalesReportScreen = ({ navigation }: SalesReportScreenProps) => {
                         </Text>
                       ) : null}
                     </Text>
+                    {'note' in card && card.note ? (
+                      <Text style={tailwind.style('pt-0.5 text-xs text-gray-700')}>
+                        {card.note}
+                      </Text>
+                    ) : null}
                   </View>
                 </View>
               ))}
@@ -225,6 +235,16 @@ const SalesReportScreen = ({ navigation }: SalesReportScreenProps) => {
                               <Text style={tailwind.style('text-sm text-gray-950')}>
                                 {formatBaht(order.total)}
                               </Text>
+                              {order.status && (
+                                <Text
+                                  testID={`sales-order-status-${order.code}`}
+                                  style={tailwind.style(
+                                    'px-2 py-0.5 text-xs rounded-full overflow-hidden',
+                                    ORDER_STATUS_STYLE[order.status],
+                                  )}>
+                                  {i18n.t(`ORDERS.STATUS.${order.status.toUpperCase()}`)}
+                                </Text>
+                              )}
                               <Text
                                 style={tailwind.style(
                                   'px-2 py-0.5 text-xs rounded-full overflow-hidden',
