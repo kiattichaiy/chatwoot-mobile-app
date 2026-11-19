@@ -834,7 +834,24 @@
     "CANCEL_TITLE": "Cancel order #%{code}?",
     "CANCEL_BODY": "An unpaid payment request for this order is cancelled too. A cancelled order can't be reopened.",
     "CANCEL_CONFIRM": "Cancel order",
-    "KEEP": "Keep order"
+    "KEEP": "Keep order",
+    "RECIPIENT": {
+      "TITLE": "Recipient · #%{code}",
+      "NONE": "No shipping address yet",
+      "ACTION": "Address",
+      "PASTE": "Paste the address from the chat",
+      "PASTE_PLACEHOLDER": "e.g. name, phone, address and postal code as the customer typed them",
+      "PARSE": "Split",
+      "PARSE_ERROR": "Could not split the address. Fill in the fields.",
+      "USE_SAVED": "Use saved address",
+      "NAME": "Name",
+      "PHONE": "Phone",
+      "ADDRESS": "Address",
+      "POSTAL_CODE": "Postal code",
+      "TOO_LONG": "A field is too long",
+      "POSTAL_CODE_INVALID": "The postal code must be 5 digits",
+      "SAVED": "Address saved"
+    }
   },
   "PUSH_TEST": {
     "SEND": "Send test notification",

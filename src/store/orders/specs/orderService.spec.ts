@@ -1,9 +1,17 @@
 import { AxiosError, AxiosHeaders } from 'axios';
 import { apiService } from '@/services/APIService';
-import { OrderService, actionsFor, itemsText, trackingText } from '../orderService';
+import {
+  OrderService,
+  actionsFor,
+  hasAddress,
+  itemsText,
+  recipientError,
+  recipientText,
+  trackingText,
+} from '../orderService';
 
 jest.mock('@/services/APIService', () => ({
-  apiService: { get: jest.fn(), put: jest.fn() },
+  apiService: { get: jest.fn(), put: jest.fn(), post: jest.fn() },
 }));
 
 const httpError = (status: number, data: unknown = {}) =>
@@ -36,16 +44,66 @@ describe('order helpers', () => {
     );
     expect(trackingText({ carrier: null, tracking_number: null })).toBe('');
   });
+
+  it('writes the recipient line and checks it', () => {
+    const recipient = {
+      name: 'สมหญิง ใจดี',
+      phone: '0812345678',
+      address: '99/1 บางพลี สมุทรปราการ',
+      postal_code: '10540',
+    };
+    expect(recipientText(recipient)).toBe(
+      'สมหญิง ใจดี · 0812345678 · 99/1 บางพลี สมุทรปราการ 10540',
+    );
+    expect(recipientText({})).toBe('');
+    expect(hasAddress(recipient)).toBe(true);
+    expect(hasAddress({ name: 'x' })).toBe(false);
+    expect(recipientError(recipient)).toBe('');
+    expect(recipientError({ ...recipient, postal_code: '1054' })).toBe('POSTAL_CODE_INVALID');
+    expect(recipientError({ ...recipient, name: 'x'.repeat(101) })).toBe('TOO_LONG');
+  });
 });
 
 describe('OrderService', () => {
   beforeEach(() => jest.clearAllMocks());
 
-  it('lists the conversation orders', async () => {
-    (apiService.get as jest.Mock).mockResolvedValue({ data: { payload: [{ id: 1 }] } });
-
-    expect(await OrderService.list(7)).toEqual([{ id: 1 }]);
+  it('lists the conversation orders and the remembered recipient', async () => {
+    (apiService.get as jest.Mock).mockResolvedValueOnce({ data: { payload: [{ id: 1 }] } });
+    expect(await OrderService.list(7)).toEqual({ orders: [{ id: 1 }], savedRecipient: null });
     expect((apiService.get as jest.Mock).mock.calls[0][0]).toBe('conversations/7/orders');
+
+    (apiService.get as jest.Mock).mockResolvedValueOnce({
+      data: { payload: [], meta: { saved_recipient: { name: 'A' } } },
+    });
+    expect((await OrderService.list(7)).savedRecipient).toEqual({ name: 'A' });
+  });
+
+  it('saves a trimmed recipient and parses pasted text', async () => {
+    (apiService.put as jest.Mock).mockResolvedValueOnce({ data: {} });
+    expect(await OrderService.updateRecipient(7, 3, { name: ' A ', address: 'B' })).toEqual({
+      ok: true,
+    });
+    expect((apiService.put as jest.Mock).mock.calls[0].slice(0, 2)).toEqual([
+      'conversations/7/orders/3',
+      { recipient: { name: 'A', phone: '', address: 'B', postal_code: '' } },
+    ]);
+
+    (apiService.put as jest.Mock).mockRejectedValueOnce(httpError(422, { error: 'ผิด' }));
+    expect(await OrderService.updateRecipient(7, 3, {})).toEqual({ ok: false, error: 'ผิด' });
+
+    (apiService.post as jest.Mock).mockResolvedValueOnce({
+      data: { name: 'A', phone: '0812345678' },
+    });
+    expect(await OrderService.parseRecipient(7, 'A 0812345678')).toEqual({
+      name: 'A',
+      phone: '0812345678',
+    });
+    expect((apiService.post as jest.Mock).mock.calls[0].slice(0, 2)).toEqual([
+      'conversations/7/orders/parse_recipient',
+      { text: 'A 0812345678' },
+    ]);
+    (apiService.post as jest.Mock).mockRejectedValueOnce(httpError(404));
+    expect(await OrderService.parseRecipient(7, 'x')).toBeNull();
   });
 
   it('updates an order and returns the server error text when refused', async () => {
