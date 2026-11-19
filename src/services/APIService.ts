@@ -18,6 +18,7 @@ const nonAccountRoutes = [
   'notification_subscriptions',
   'profile/set_active_account',
   'profile/work_preferences',
+  'profile/push_test',
 ];
 
 // True when a request was made for an account other than the one now active (e.g. it was

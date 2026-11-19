@@ -17,6 +17,7 @@ import DashboardScreen from '@/screens/dashboard/DashboardScreen';
 import SearchScreen from '@/screens/search/SearchScreen';
 import NewConversationScreen from '@/screens/new-conversation/NewConversationScreen';
 import SalesReportScreen from '@/screens/sales/SalesReportScreen';
+import CommentsScreen from '@/screens/comments/CommentsScreen';
 
 import { SideColumnDivider } from './SideColumnDivider';
 import { LayoutChangeCover } from './LayoutChangeCover';
@@ -55,6 +56,7 @@ export type TabBarExcludedScreenParamList = {
   SearchScreen: undefined;
   NewConversation: undefined;
   SalesReport: undefined;
+  Comments: undefined;
   ImageScreen: undefined;
   ConversationDetails: undefined;
   ConversationAction: undefined;
@@ -120,6 +122,11 @@ export const AppTabs = () => {
             options={{ animation: 'slide_from_right' }}
             name="SalesReport"
             component={SalesReportScreen}
+          />
+          <Stack.Screen
+            options={{ animation: 'slide_from_right' }}
+            name="Comments"
+            component={CommentsScreen}
           />
         </Stack.Navigator>
         <SideColumnDivider />

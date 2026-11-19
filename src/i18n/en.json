@@ -835,5 +835,50 @@
     "CANCEL_BODY": "An unpaid payment request for this order is cancelled too. A cancelled order can't be reopened.",
     "CANCEL_CONFIRM": "Cancel order",
     "KEEP": "Keep order"
+  },
+  "PUSH_TEST": {
+    "SEND": "Send test notification",
+    "RESULT": "Sent to %{delivered} of %{devices} devices",
+    "NO_DEVICES": "No device is registered for notifications yet. Allow notifications for SmartBiz and sign in again.",
+    "ERROR": "Could not send the test notification."
+  },
+  "COMMENTS": {
+    "TITLE": "Comments",
+    "FILTER": {
+      "UNANSWERED": "Not answered",
+      "ALL": "All"
+    },
+    "COUNT": "%{count} comments",
+    "PLATFORM": {
+      "FACEBOOK": "Facebook",
+      "INSTAGRAM": "Instagram"
+    },
+    "LIVE": "Live",
+    "STATUS": {
+      "NONE": "Not sent",
+      "SENT": "Sent",
+      "SKIPPED": "Skipped",
+      "FAILED": "Failed"
+    },
+    "SKIP_REASONS": {
+      "OWN_COMMENT": "Comment by the page itself",
+      "TOO_OLD": "Older than 7 days",
+      "ALREADY_REPLIED_ON_POST": "Already messaged this person on this post",
+      "NO_RULE": "No rule matched"
+    },
+    "REPLY": "Reply in chat",
+    "REPLY_HINT": "Send one private message to %{name}. Meta allows one message per comment, within 7 days of the comment.",
+    "MESSAGE": "Message",
+    "SEND": "Send",
+    "SENDING": "Sending…",
+    "SENT": "Private message sent",
+    "REPLY_ERROR": "Could not send the private message",
+    "CLOSE": "Close",
+    "OPEN_CHAT": "Open chat",
+    "OPEN_POST": "Open post",
+    "LOAD_MORE": "Load more",
+    "LOADING": "Loading…",
+    "EMPTY": "No comments",
+    "ERROR": "Could not load comments. Tap to try again."
   }
 }
