@@ -71,6 +71,8 @@ import { DebugActions } from './components/DebugActions';
 import { WorkPausedNote } from './components/WorkPausedNote';
 import { useWorkPreferences } from './hooks/useWorkPreferences';
 import { useSalesAvailable } from './hooks/useSalesAvailable';
+import { useCommentsAvailable } from './hooks/useCommentsAvailable';
+import { PushTestService } from '@/store/push-test/pushTestService';
 import {
   selectCurrentUserAvailability,
   selectSupportsWorkPreferences,
@@ -273,6 +275,18 @@ const SettingsScreen = () => {
     openURL({ URL: HELP_CENTER_URL });
   };
 
+  // SmartBiz: one test at a time; the server also allows one per 30 seconds.
+  const pushTestSending = useRef(false);
+  const sendPushTest = async () => {
+    if (pushTestSending.current) return;
+    pushTestSending.current = true;
+    try {
+      showToast({ message: await PushTestService.send() });
+    } finally {
+      pushTestSending.current = false;
+    }
+  };
+
   // const openSystemSettings = () => {
   //   if (Platform.OS === 'ios') {
   //     Linking.openURL('app-settings:');
@@ -345,6 +359,15 @@ const SettingsScreen = () => {
       ),
       // onPressListItem: openSystemSettings,
     },
+    // SmartBiz: push self-test (web custom/docs/specs/push-test.md §4).
+    {
+      hasChevron: false,
+      title: i18n.t('PUSH_TEST.SEND'),
+      icon: <NotificationIcon />,
+      subtitle: '',
+      subtitleType: 'light',
+      onPressListItem: sendPushTest,
+    },
     {
       hasChevron: true,
       title: i18n.t('SETTINGS.CHANGE_LANGUAGE'),
@@ -369,10 +392,12 @@ const SettingsScreen = () => {
     },
   ];
 
-  // SmartBiz: sales from chat (web custom/docs/specs/sales-report.md §7).
+  // SmartBiz: sales from chat (web custom/docs/specs/sales-report.md §7) and
+  // comments (web custom/docs/specs/mobile-comments.md §3).
   const isSalesAvailable = useSalesAvailable();
-  const shopList: GenericListType[] = [
-    {
+  const isCommentsAvailable = useCommentsAvailable();
+  const shopItems: (GenericListType | false)[] = [
+    isSalesAvailable && {
       hasChevron: true,
       title: i18n.t('SALES.TITLE'),
       icon: <ShoppingBagIcon />,
@@ -380,7 +405,16 @@ const SettingsScreen = () => {
       subtitleType: 'light',
       onPressListItem: () => navigation.navigate('SalesReport' as never),
     },
+    isCommentsAvailable && {
+      hasChevron: true,
+      title: i18n.t('COMMENTS.TITLE'),
+      icon: <ChatIcon />,
+      subtitle: '',
+      subtitleType: 'light',
+      onPressListItem: () => navigation.navigate('Comments' as never),
+    },
   ];
+  const shopList = shopItems.filter((item): item is GenericListType => !!item);
 
   // SmartBiz: only the support links that are set for this build.
   const supportItems: (GenericListType | false)[] = [
@@ -454,7 +488,7 @@ const SettingsScreen = () => {
         <Animated.View style={tailwind.style('pt-6')}>
           <SettingsList sectionTitle={i18n.t('SETTINGS.PREFERENCES')} list={preferencesList} />
         </Animated.View>
-        {isSalesAvailable && (
+        {shopList.length > 0 && (
           <Animated.View style={tailwind.style('pt-6')}>
             <SettingsList sectionTitle={i18n.t('SALES.SECTION')} list={shopList} />
           </Animated.View>
