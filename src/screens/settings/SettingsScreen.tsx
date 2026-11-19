@@ -52,6 +52,7 @@ import {
   ChatwootIcon,
   NotificationIcon,
   PhoneOutlineIcon,
+  ShoppingBagIcon,
   SwitchIcon,
   TranslateIcon,
 } from '@/svg-icons';
@@ -69,6 +70,7 @@ import { SettingsHeader } from './SettingsHeader';
 import { DebugActions } from './components/DebugActions';
 import { WorkPausedNote } from './components/WorkPausedNote';
 import { useWorkPreferences } from './hooks/useWorkPreferences';
+import { useSalesAvailable } from './hooks/useSalesAvailable';
 import {
   selectCurrentUserAvailability,
   selectSupportsWorkPreferences,
@@ -367,6 +369,19 @@ const SettingsScreen = () => {
     },
   ];
 
+  // SmartBiz: sales from chat (web custom/docs/specs/sales-report.md §7).
+  const isSalesAvailable = useSalesAvailable();
+  const shopList: GenericListType[] = [
+    {
+      hasChevron: true,
+      title: i18n.t('SALES.TITLE'),
+      icon: <ShoppingBagIcon />,
+      subtitle: '',
+      subtitleType: 'light',
+      onPressListItem: () => navigation.navigate('SalesReport' as never),
+    },
+  ];
+
   // SmartBiz: only the support links that are set for this build.
   const supportItems: (GenericListType | false)[] = [
     !!HELP_CENTER_URL && {
@@ -439,6 +454,11 @@ const SettingsScreen = () => {
         <Animated.View style={tailwind.style('pt-6')}>
           <SettingsList sectionTitle={i18n.t('SETTINGS.PREFERENCES')} list={preferencesList} />
         </Animated.View>
+        {isSalesAvailable && (
+          <Animated.View style={tailwind.style('pt-6')}>
+            <SettingsList sectionTitle={i18n.t('SALES.SECTION')} list={shopList} />
+          </Animated.View>
+        )}
         <Animated.View style={tailwind.style('pt-6')}>
           {supportList.length > 0 && (
             <SettingsList sectionTitle={i18n.t('SETTINGS.SUPPORT')} list={supportList} />
