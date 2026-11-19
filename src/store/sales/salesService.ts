@@ -1,11 +1,14 @@
 // Sales report (SmartBiz web custom/docs/specs/sales-report.md §4, §7).
 import axios from 'axios';
 import { apiService, type AccountScopedRequestConfig } from '@/services/APIService';
+import type { OrderStatus } from '@/store/orders/orderService';
 
 export type SalesSummary = {
   orders_count: number;
   orders_total: string;
   average_order: string;
+  /** Orders in the period still waiting to ship (web 1.7.0+). */
+  to_ship_count?: number;
   paid_count: number;
   paid_total: string;
   outstanding_count: number;
@@ -30,6 +33,8 @@ export type SalesOrder = {
   created_at: number;
   total: string;
   payment_status: PaymentStatus;
+  /** Delivery status (web 1.7.0+). */
+  status?: OrderStatus;
   conversation_id: number;
   contact_name: string | null;
   agent_name: string | null;

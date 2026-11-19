@@ -799,6 +799,41 @@
     },
     "EMPTY": "No sales in this period. Orders appear when an agent sends an order summary in a chat.",
     "LOADING": "Loading…",
-    "ERROR": "Could not load sales. Tap to try again."
+    "ERROR": "Could not load sales. Tap to try again.",
+    "TO_SHIP": "%{count} to ship"
+  },
+  "ORDERS": {
+    "MENU": "Orders",
+    "TITLE": "Orders in this chat",
+    "LOADING": "Loading…",
+    "ERROR": "Could not load the orders. Tap to try again.",
+    "EMPTY": "No orders in this chat yet. Send an order summary to start one.",
+    "UPDATE_ERROR": "Could not update the order.",
+    "UPDATED": "Order updated",
+    "STATUS": {
+      "OPEN": "To ship",
+      "SHIPPED": "Shipped",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled"
+    },
+    "ACTIONS": {
+      "SHIP": "Mark shipped",
+      "EDIT_TRACKING": "Edit tracking",
+      "COMPLETE": "Completed",
+      "CANCEL": "Cancel"
+    },
+    "SHIP_TITLE": "Ship order #%{code}",
+    "CARRIER": "Carrier",
+    "CARRIER_PLACEHOLDER": "e.g. Flash Express",
+    "TRACKING": "Tracking number",
+    "TRACKING_PLACEHOLDER": "e.g. TH0123456789",
+    "TOO_LONG": "Carrier up to 50 and tracking number up to 64 characters",
+    "NOTIFY": "Send the tracking number to the customer in this chat",
+    "SAVE": "Save",
+    "BACK": "Back",
+    "CANCEL_TITLE": "Cancel order #%{code}?",
+    "CANCEL_BODY": "An unpaid payment request for this order is cancelled too. A cancelled order can't be reopened.",
+    "CANCEL_CONFIRM": "Cancel order",
+    "KEEP": "Keep order"
   }
 }

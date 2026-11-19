@@ -21,6 +21,7 @@ import {
   AttachFileIcon,
   CameraIcon,
   MacrosIcon,
+  PackageIcon,
   PhotosIcon,
   QrCodeIcon,
   ShoppingBagIcon,
@@ -205,6 +206,13 @@ const CATALOG_MENU_OPTION = {
   handlePress: () => {},
 };
 
+const ORDERS_MENU_OPTION = {
+  id: 'orders',
+  icon: <PackageIcon />,
+  titleKey: 'ORDERS.MENU',
+  handlePress: () => {},
+};
+
 const TEMPLATES_MENU_OPTION = {
   id: 'whatsapp_templates',
   icon: <WhatsAppMonochromeIcon />,
@@ -237,6 +245,7 @@ const MenuOption = (props: MenuOptionProps) => {
     whatsAppTemplatesSheetRef,
     paymentRequestSheetRef,
     productPickerSheetRef,
+    ordersSheetRef,
   } = useRefsContext();
   const splitView = useSplitView();
 
@@ -258,6 +267,9 @@ const MenuOption = (props: MenuOptionProps) => {
     }
     if (menuOption.id === 'product_picker') {
       productPickerSheetRef.current?.present();
+    }
+    if (menuOption.id === 'orders') {
+      ordersSheetRef.current?.present();
     }
   };
 
@@ -295,7 +307,7 @@ export const CommandOptionsMenu = () => {
   const menuOptions = useMemo(() => {
     const options = [...ADD_MENU_OPTIONS];
     if (inbox && isAWhatsAppChannel(inbox)) options.push(TEMPLATES_MENU_OPTION);
-    if (isCatalogAvailable) options.push(CATALOG_MENU_OPTION);
+    if (isCatalogAvailable) options.push(CATALOG_MENU_OPTION, ORDERS_MENU_OPTION);
     if (isPaymentAvailable) options.push(PAYMENT_MENU_OPTION);
     return options;
   }, [inbox, isPaymentAvailable, isCatalogAvailable]);
