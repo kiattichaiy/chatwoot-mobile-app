@@ -12,6 +12,7 @@ import { CheckedIcon, UncheckedIcon } from '@/svg-icons';
 import i18n from '@/i18n';
 import { showToast } from '@/utils/toastUtils';
 import { formatBaht } from '@/store/sales/salesService';
+import { formatDate } from '@/utils/dateTimeUtils';
 import {
   CARRIERS,
   CARRIER_LENGTH,
@@ -26,7 +27,10 @@ import {
   recipientError,
   recipientText,
   trackingText,
+  hasOtherOrders,
   type ChatOrder,
+  type CustomerSummary,
+  type HistoryOrder,
   type OrderAction,
   type OrderUpdate,
   type Recipient,
@@ -44,6 +48,12 @@ export const OrdersSheet = ({ conversationId }: OrdersSheetProps) => {
 
   const [orders, setOrders] = useState<ChatOrder[] | null>(null);
   const [savedRecipient, setSavedRecipient] = useState<Recipient | null>(null);
+  const [customer, setCustomer] = useState<CustomerSummary | null>(null);
+  const [history, setHistory] = useState<HistoryOrder[] | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyCount, setHistoryCount] = useState(0);
+  const [historyPage, setHistoryPage] = useState(0);
+  const [historyLoading, setHistoryLoading] = useState(false);
   const [addressing, setAddressing] = useState<ChatOrder | null>(null);
   const [recipient, setRecipient] = useState<Recipient>({});
   const [pasted, setPasted] = useState('');
@@ -62,6 +72,7 @@ export const OrdersSheet = ({ conversationId }: OrdersSheetProps) => {
       const result = await OrderService.list(conversationId);
       setOrders(result.orders);
       setSavedRecipient(result.savedRecipient);
+      setCustomer(result.customer);
     } catch {
       setFailed(true);
     }
@@ -73,6 +84,28 @@ export const OrdersSheet = ({ conversationId }: OrdersSheetProps) => {
     setBusyId(null);
     setShipping(null);
     setAddressing(null);
+    setHistoryOpen(false);
+    setHistory(null);
+  };
+
+  const loadHistory = async (page: number) => {
+    setHistoryLoading(true);
+    try {
+      const result = await OrderService.history(conversationId, page);
+      setHistory(current => (page === 1 ? result.orders : [...(current ?? []), ...result.orders]));
+      setHistoryCount(result.count);
+      setHistoryPage(page);
+    } catch {
+      showToast({ message: i18n.t('ORDERS.HISTORY.ERROR') });
+    } finally {
+      setHistoryLoading(false);
+    }
+  };
+
+  const openHistory = () => {
+    setHistoryOpen(true);
+    setHistory(null);
+    loadHistory(1);
   };
 
   const update = async (order: ChatOrder, payload: OrderUpdate) => {
@@ -327,6 +360,89 @@ export const OrdersSheet = ({ conversationId }: OrdersSheetProps) => {
     </>
   );
 
+  const renderSummary = () => {
+    if (!customer) return null;
+    const total = customer.orders_count + customer.cancelled_count;
+    return (
+      <View testID="customer-summary" style={tailwind.style('py-2 border-b border-gray-100')}>
+        <Text style={tailwind.style('text-sm text-gray-950')}>
+          {customer.orders_count > 0
+            ? `${i18n.t('ORDERS.HISTORY.SUMMARY', {
+                count: customer.orders_count,
+                amount: formatBaht(customer.total),
+              })}${
+                customer.last_order_at
+                  ? ` · ${i18n.t('ORDERS.HISTORY.LAST', { date: formatDate(customer.last_order_at) })}`
+                  : ''
+              }`
+            : i18n.t('ORDERS.HISTORY.NONE')}
+        </Text>
+        {hasOtherOrders(customer, orders?.length ?? 0) && (
+          <Pressable
+            testID="customer-history-open"
+            onPress={openHistory}
+            style={tailwind.style('self-start mt-2 px-3 py-1.5 rounded-full bg-gray-100')}>
+            <Text style={tailwind.style('text-sm font-inter-medium-24 text-gray-900')}>
+              {i18n.t('ORDERS.HISTORY.ALL', { count: total })}
+            </Text>
+          </Pressable>
+        )}
+      </View>
+    );
+  };
+
+  const renderHistoryOrder = (order: HistoryOrder) => (
+    <View
+      key={order.id}
+      testID={`history-${order.code}`}
+      style={tailwind.style('py-3 border-b border-gray-100')}>
+      <View style={tailwind.style('flex-row items-center justify-between')}>
+        <Text style={tailwind.style('text-base font-inter-medium-24 text-gray-950')}>
+          {`#${order.code} · ${formatBaht(order.total)} ${i18n.t('SALES.BAHT')}`}
+        </Text>
+        <Text
+          style={tailwind.style(
+            'px-2 py-0.5 text-xs rounded-full overflow-hidden',
+            ORDER_STATUS_STYLE[order.status],
+          )}>
+          {i18n.t(`ORDERS.STATUS.${order.status.toUpperCase()}`)}
+        </Text>
+      </View>
+      <Text style={tailwind.style('pt-1 text-sm text-gray-700')}>{itemsText(order.items)}</Text>
+      <Text style={tailwind.style('pt-0.5 text-xs text-gray-700')}>
+        {[order.inbox_name, formatDate(order.created_at)].filter(Boolean).join(' · ')}
+        {order.current ? ` · ${i18n.t('ORDERS.HISTORY.THIS_CHAT')}` : ''}
+      </Text>
+    </View>
+  );
+
+  const renderHistory = () => (
+    <>
+      {history === null ? (
+        <Text style={tailwind.style('py-6 text-center text-gray-700')}>
+          {i18n.t('ORDERS.LOADING')}
+        </Text>
+      ) : (
+        history.map(renderHistoryOrder)
+      )}
+      <View style={tailwind.style('mt-4 gap-2')}>
+        {history !== null && history.length < historyCount && (
+          <Button
+            variant="secondary"
+            text={i18n.t('ORDERS.HISTORY.MORE')}
+            disabled={historyLoading}
+            handlePress={() => loadHistory(historyPage + 1)}
+          />
+        )}
+        <Button
+          variant="secondary"
+          text={i18n.t('ORDERS.BACK')}
+          handlePress={() => setHistoryOpen(false)}
+        />
+      </View>
+    </>
+  );
+
   const renderList = () => {
     if (failed)
       return (
@@ -340,13 +456,18 @@ export const OrdersSheet = ({ conversationId }: OrdersSheetProps) => {
           {i18n.t('ORDERS.LOADING')}
         </Text>
       );
-    if (!orders.length)
-      return (
-        <Text style={tailwind.style('py-6 text-center text-sm text-gray-700')}>
-          {i18n.t('ORDERS.EMPTY')}
-        </Text>
-      );
-    return orders.map(renderOrder);
+    return (
+      <>
+        {renderSummary()}
+        {orders.length ? (
+          orders.map(renderOrder)
+        ) : (
+          <Text style={tailwind.style('py-6 text-center text-sm text-gray-700')}>
+            {i18n.t('ORDERS.EMPTY')}
+          </Text>
+        )}
+      </>
+    );
   };
 
   const renderShipping = (order: ChatOrder) => (
@@ -435,7 +556,9 @@ export const OrdersSheet = ({ conversationId }: OrdersSheetProps) => {
             ? i18n.t('ORDERS.SHIP_TITLE', { code: shipping.code })
             : addressing
               ? i18n.t('ORDERS.RECIPIENT.TITLE', { code: addressing.code })
-              : i18n.t('ORDERS.TITLE')}
+              : historyOpen
+                ? i18n.t('ORDERS.HISTORY.TITLE')
+                : i18n.t('ORDERS.TITLE')}
         </Text>
         <ScrollView
           keyboardShouldPersistTaps="handled"
@@ -444,7 +567,9 @@ export const OrdersSheet = ({ conversationId }: OrdersSheetProps) => {
             ? renderShipping(shipping)
             : addressing
               ? renderRecipient(addressing)
-              : renderList()}
+              : historyOpen
+                ? renderHistory()
+                : renderList()}
         </ScrollView>
       </View>
     </Sheet>

@@ -8,6 +8,7 @@ import {
   recipientError,
   recipientText,
   trackingText,
+  hasOtherOrders,
 } from '../orderService';
 
 jest.mock('@/services/APIService', () => ({
@@ -69,13 +70,56 @@ describe('OrderService', () => {
 
   it('lists the conversation orders and the remembered recipient', async () => {
     (apiService.get as jest.Mock).mockResolvedValueOnce({ data: { payload: [{ id: 1 }] } });
-    expect(await OrderService.list(7)).toEqual({ orders: [{ id: 1 }], savedRecipient: null });
+    expect(await OrderService.list(7)).toEqual({
+      orders: [{ id: 1 }],
+      savedRecipient: null,
+      customer: null,
+    });
     expect((apiService.get as jest.Mock).mock.calls[0][0]).toBe('conversations/7/orders');
 
     (apiService.get as jest.Mock).mockResolvedValueOnce({
       data: { payload: [], meta: { saved_recipient: { name: 'A' } } },
     });
     expect((await OrderService.list(7)).savedRecipient).toEqual({ name: 'A' });
+  });
+
+  it('reads the customer summary and pages the history (purchase-history.md §4)', async () => {
+    const customer = {
+      orders_count: 2,
+      total: '750.50',
+      cancelled_count: 1,
+      first_order_at: 1,
+      last_order_at: 2,
+    };
+    (apiService.get as jest.Mock).mockResolvedValueOnce({
+      data: { payload: [], meta: { customer } },
+    });
+    expect((await OrderService.list(7)).customer).toEqual(customer);
+
+    (apiService.get as jest.Mock).mockResolvedValueOnce({
+      data: { payload: [{ id: 4, current: false }], meta: { count: 21, page: 2 } },
+    });
+    expect(await OrderService.history(7, 2)).toEqual({
+      orders: [{ id: 4, current: false }],
+      count: 21,
+    });
+    expect((apiService.get as jest.Mock).mock.calls[1]).toEqual([
+      'conversations/7/orders',
+      expect.objectContaining({ params: { scope: 'contact', page: 2 } }),
+    ]);
+  });
+
+  it('knows when the contact bought in other chats', () => {
+    const customer = {
+      orders_count: 2,
+      total: '0',
+      cancelled_count: 1,
+      first_order_at: null,
+      last_order_at: null,
+    };
+    expect(hasOtherOrders(null, 0)).toBe(false);
+    expect(hasOtherOrders(customer, 3)).toBe(false);
+    expect(hasOtherOrders(customer, 1)).toBe(true);
   });
 
   it('saves a trimmed recipient and parses pasted text', async () => {
