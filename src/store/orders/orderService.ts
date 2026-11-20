@@ -1,5 +1,6 @@
 // Order status and tracking (SmartBiz web custom/docs/specs/order-fulfillment.md §4, §5)
-// and recipient (shipping-labels.md §4, §6).
+// and recipient (shipping-labels.md §4, §6), and the customer's purchase history
+// (purchase-history.md §4, §6).
 import axios from 'axios';
 import { apiService, type AccountScopedRequestConfig } from '@/services/APIService';
 
@@ -21,6 +22,28 @@ export type ChatOrder = {
   /** Who the order ships to (web 1.9.0+). */
   recipient?: Recipient;
 };
+
+/** The contact's orders over all its chats (web 1.11.0+). */
+export type CustomerSummary = {
+  orders_count: number;
+  total: string;
+  cancelled_count: number;
+  first_order_at: number | null;
+  last_order_at: number | null;
+};
+
+export type HistoryOrder = ChatOrder & {
+  conversation_id: number;
+  inbox_name: string | null;
+  current: boolean;
+  can_open: boolean;
+};
+
+/** Whether the contact has orders outside this chat. */
+export const hasOtherOrders = (customer: CustomerSummary | null, chatOrders: number): boolean =>
+  Boolean(customer) &&
+  (customer as CustomerSummary).orders_count + (customer as CustomerSummary).cancelled_count >
+    chatOrders;
 
 export type Recipient = {
   name?: string;
@@ -118,18 +141,33 @@ const serverError = (error: unknown): string | undefined =>
     : undefined;
 
 export class OrderService {
-  /** The orders and the contact's remembered recipient (web 1.9.0+, else null). */
-  static async list(
-    conversationId: number,
-  ): Promise<{ orders: ChatOrder[]; savedRecipient: Recipient | null }> {
+  /** The orders, the contact's remembered recipient (web 1.9.0+) and purchase summary (1.11.0+). */
+  static async list(conversationId: number): Promise<{
+    orders: ChatOrder[];
+    savedRecipient: Recipient | null;
+    customer: CustomerSummary | null;
+  }> {
     const response = await apiService.get<{
       payload: ChatOrder[];
-      meta?: { saved_recipient?: Recipient | null };
+      meta?: { saved_recipient?: Recipient | null; customer?: CustomerSummary | null };
     }>(`conversations/${conversationId}/orders`, QUIET);
     return {
       orders: response.data.payload,
       savedRecipient: response.data.meta?.saved_recipient ?? null,
+      customer: response.data.meta?.customer ?? null,
     };
+  }
+
+  /** One page (20) of the contact's orders over all its chats, newest first. */
+  static async history(
+    conversationId: number,
+    page = 1,
+  ): Promise<{ orders: HistoryOrder[]; count: number }> {
+    const response = await apiService.get<{ payload: HistoryOrder[]; meta: { count: number } }>(
+      `conversations/${conversationId}/orders`,
+      { ...QUIET, params: { scope: 'contact', page } },
+    );
+    return { orders: response.data.payload, count: response.data.meta.count };
   }
 
   static async updateRecipient(

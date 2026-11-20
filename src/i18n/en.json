@@ -858,6 +858,16 @@
       "TOO_LONG": "A field is too long",
       "POSTAL_CODE_INVALID": "The postal code must be 5 digits",
       "SAVED": "Address saved"
+    },
+    "HISTORY": {
+      "SUMMARY": "This customer bought %{count} times, %{amount} baht in total",
+      "LAST": "last %{date}",
+      "NONE": "This customer has not bought anything yet",
+      "ALL": "Full history (%{count})",
+      "TITLE": "Customer's purchase history",
+      "THIS_CHAT": "this chat",
+      "MORE": "Load more",
+      "ERROR": "Could not load the purchase history"
     }
   },
   "PUSH_TEST": {
