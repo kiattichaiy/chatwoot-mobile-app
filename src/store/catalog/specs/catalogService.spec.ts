@@ -5,7 +5,10 @@ import {
   clampQuantity,
   formatMoney,
   isValidFee,
+  maxQuantity,
   orderTotal,
+  overStock,
+  stockLabel,
   toCents,
   type OrderLine,
 } from '../catalogService';
@@ -47,6 +50,34 @@ describe('catalog money helpers', () => {
     expect(clampQuantity(0)).toBe(1);
     expect(clampQuantity(5)).toBe(5);
     expect(clampQuantity(2000)).toBe(999);
+  });
+});
+
+describe('catalog stock helpers (product-stock.md §7)', () => {
+  const counted = (stock: number | null, status?: 'in_stock' | 'low' | 'out') => ({
+    ...shirt,
+    stock,
+    stock_status: status,
+  });
+
+  it('labels counted products and skips the others', () => {
+    expect(stockLabel(shirt)).toBeNull();
+    expect(stockLabel(counted(null, undefined))).toBeNull();
+    expect(stockLabel(counted(8, 'in_stock'))).toEqual({ key: 'LEFT', count: 8 });
+    expect(stockLabel(counted(2, 'low'))).toEqual({ key: 'LOW', count: 2 });
+    expect(stockLabel(counted(0, 'out'))).toEqual({ key: 'OUT', count: 0 });
+  });
+
+  it('limits quantities to the stock and finds lines over it', () => {
+    expect(maxQuantity(shirt)).toBe(999);
+    expect(maxQuantity(counted(4))).toBe(4);
+    expect(maxQuantity(counted(0))).toBe(1);
+    const lines: OrderLine[] = [
+      { product: counted(2), quantity: 2 },
+      { product: { ...cap, stock: 0 }, quantity: 1 },
+      { product: shirt, quantity: 50 },
+    ];
+    expect(overStock(lines).map(line => line.product.id)).toEqual([2]);
   });
 });
 
@@ -137,5 +168,21 @@ describe('CatalogService', () => {
       ok: false,
       error: 'กรุณาตั้งค่าพร้อมเพย์ก่อน',
     });
+  });
+
+  it('returns the code when the order is out of stock', async () => {
+    (apiService.post as jest.Mock).mockRejectedValue(
+      httpError(422, { error: 'สินค้าไม่พอ: เสื้อยืด (เหลือ 1)', code: 'out_of_stock' }),
+    );
+
+    expect(
+      await CatalogService.sendOrder(42, {
+        lines: [{ product: shirt, quantity: 2 }],
+        shipping: '',
+        discount: '',
+        note: '',
+        requestPayment: false,
+      }),
+    ).toEqual({ ok: false, error: 'สินค้าไม่พอ: เสื้อยืด (เหลือ 1)', code: 'out_of_stock' });
   });
 });

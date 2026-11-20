@@ -1,13 +1,18 @@
 // Product catalog, product cards and order summaries
-// (SmartBiz web custom/docs/specs/product-cards.md §4, §7).
+// (SmartBiz web custom/docs/specs/product-cards.md §4, §7) within the stock (product-stock.md §7).
 import axios from 'axios';
 import { apiService, type AccountScopedRequestConfig } from '@/services/APIService';
+
+export type StockStatus = 'untracked' | 'in_stock' | 'low' | 'out';
 
 export type CatalogProduct = {
   id: number;
   name: string;
   price: string;
   thumb_url: string | null;
+  // Missing on servers older than SmartBiz Web 1.10.0 (= not counted).
+  stock?: number | null;
+  stock_status?: StockStatus;
 };
 
 export type OrderLine = { product: CatalogProduct; quantity: number };
@@ -43,6 +48,32 @@ export const orderTotal = (lines: OrderLine[], shipping: string, discount: strin
 export const clampQuantity = (value: number): number =>
   Math.min(Math.max(Math.floor(value) || 1, 1), MAX_QUANTITY);
 
+const isCounted = (product: CatalogProduct): product is CatalogProduct & { stock: number } =>
+  typeof product.stock === 'number';
+
+/** The most an order can ask for: the stock of a counted product (at least 1). */
+export const maxQuantity = (product: CatalogProduct): number =>
+  isCounted(product) ? Math.max(Math.min(product.stock, MAX_QUANTITY), 1) : MAX_QUANTITY;
+
+/** The lines asking for more than is left. */
+export const overStock = (lines: OrderLine[]): OrderLine[] =>
+  lines.filter(line => isCounted(line.product) && line.quantity > line.product.stock);
+
+/** i18n key and count of the stock label, or null when the stock is not counted. */
+export const stockLabel = (
+  product: CatalogProduct,
+): { key: 'LEFT' | 'LOW' | 'OUT'; count: number } | null => {
+  if (!isCounted(product)) return null;
+  if (product.stock_status === 'out' || product.stock <= 0) return { key: 'OUT', count: 0 };
+  return { key: product.stock_status === 'low' ? 'LOW' : 'LEFT', count: product.stock };
+};
+
+export const STOCK_LABEL_STYLE: Record<'LEFT' | 'LOW' | 'OUT', string> = {
+  LEFT: 'text-gray-700',
+  LOW: 'text-amber-900 bg-amber-100',
+  OUT: 'text-ruby-900 bg-ruby-100',
+};
+
 // 403 = the account's product_catalog flag is off; 404 = an older server; 422 = refused input.
 const QUIET: AccountScopedRequestConfig = { quietStatuses: [403, 404, 422] };
 
@@ -52,6 +83,11 @@ const availability = new Map<number, { checkedAt: number; result: Promise<boolea
 const serverError = (error: unknown): string | undefined =>
   axios.isAxiosError(error)
     ? (error.response?.data as { error?: string } | undefined)?.error
+    : undefined;
+
+const serverCode = (error: unknown): string | undefined =>
+  axios.isAxiosError(error)
+    ? (error.response?.data as { code?: string } | undefined)?.code
     : undefined;
 
 export class CatalogService {
@@ -110,7 +146,7 @@ export class CatalogService {
       note: string;
       requestPayment: boolean;
     },
-  ): Promise<{ ok: true } | { ok: false; error?: string }> {
+  ): Promise<{ ok: true } | { ok: false; error?: string; code?: string }> {
     try {
       await apiService.post(
         `conversations/${conversationId}/order_summaries`,
@@ -128,7 +164,7 @@ export class CatalogService {
       );
       return { ok: true };
     } catch (error) {
-      return { ok: false, error: serverError(error) };
+      return { ok: false, error: serverError(error), code: serverCode(error) };
     }
   }
 }

@@ -775,7 +775,14 @@
     "CARDS_SENT": "Product cards sent",
     "ORDER_SENT": "Order summary sent",
     "SEND_ERROR": "Could not send. Please try again.",
-    "VIEW_PRODUCT": "View product"
+    "VIEW_PRODUCT": "View product",
+    "STOCK": {
+      "LEFT": "%{count} left",
+      "LOW": "Low (%{count})",
+      "OUT": "Out of stock",
+      "OVER": "%{name}: only %{count} left",
+      "ORDER_BLOCKED": "Lower the quantity or remove out-of-stock products to make an order"
+    }
   },
   "SALES": {
     "SECTION": "Shop",
