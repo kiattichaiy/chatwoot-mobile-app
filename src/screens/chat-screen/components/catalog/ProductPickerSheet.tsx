@@ -1,5 +1,6 @@
 // "Products / order summary" sheet: pick products with quantities, then send them as
-// cards or as an order summary (SmartBiz web custom/docs/specs/product-cards.md §7).
+// cards or as an order summary (SmartBiz web custom/docs/specs/product-cards.md §7), within the
+// stock (product-stock.md §7).
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { Image } from 'expo-image';
@@ -16,10 +17,14 @@ import {
   CatalogService,
   MAX_CARDS,
   MAX_ORDER_ITEMS,
+  STOCK_LABEL_STYLE,
   clampQuantity,
   formatMoney,
   isValidFee,
+  maxQuantity,
   orderTotal,
+  overStock,
+  stockLabel,
   toCents,
   type CatalogProduct,
   type OrderLine,
@@ -47,19 +52,29 @@ export const ProductPickerSheet = ({ conversationId }: ProductPickerSheetProps) 
   const [requestPayment, setRequestPayment] = useState(false);
   const [isSending, setIsSending] = useState(false);
 
+  const [searchRound, setSearchRound] = useState(0);
+
   useEffect(() => {
     if (!isOpen) return undefined;
     let active = true;
     const timer = setTimeout(() => {
       CatalogService.search(query)
-        .then(products => active && setResults(products))
+        .then(products => {
+          if (!active) return;
+          setResults(products);
+          // Selected products pick up their fresh stock.
+          const fresh = new Map(products.map(product => [product.id, product]));
+          setLines(current =>
+            current.map(line => ({ ...line, product: fresh.get(line.product.id) ?? line.product })),
+          );
+        })
         .catch(() => active && setResults([]));
     }, SEARCH_DELAY_MS);
     return () => {
       active = false;
       clearTimeout(timer);
     };
-  }, [query, isOpen]);
+  }, [query, isOpen, searchRound]);
 
   const reset = useCallback(() => {
     setIsOpen(false);
@@ -87,10 +102,18 @@ export const ProductPickerSheet = ({ conversationId }: ProductPickerSheetProps) 
     setLines(current =>
       current.map(line =>
         line.product.id === product.id
-          ? { ...line, quantity: clampQuantity(line.quantity + delta) }
+          ? {
+              ...line,
+              quantity: Math.min(clampQuantity(line.quantity + delta), maxQuantity(product)),
+            }
           : line,
       ),
     );
+
+  const stockIssues = overStock(lines).map(line =>
+    i18n.t('CATALOG.STOCK.OVER', { name: line.product.name, count: line.product.stock ?? 0 }),
+  );
+  const canOrder = lines.length >= 1 && lines.length <= MAX_ORDER_ITEMS && stockIssues.length === 0;
 
   const total = useMemo(() => orderTotal(lines, shipping, discount), [lines, shipping, discount]);
   const feesValid = isValidFee(shipping) && isValidFee(discount);
@@ -123,7 +146,7 @@ export const ProductPickerSheet = ({ conversationId }: ProductPickerSheetProps) 
   };
 
   const sendOrder = async () => {
-    if (isSending || orderError || lines.length < 1 || lines.length > MAX_ORDER_ITEMS) return;
+    if (isSending || orderError || !canOrder) return;
     setIsSending(true);
     const result = await CatalogService.sendOrder(conversationId, {
       lines,
@@ -133,6 +156,11 @@ export const ProductPickerSheet = ({ conversationId }: ProductPickerSheetProps) 
       requestPayment: canRequestPayment && requestPayment,
     });
     finish(result, 'CATALOG.ORDER_SENT');
+    // Someone else sold the last pieces: show the stock as it is now.
+    if (!result.ok && result.code === 'out_of_stock') {
+      setStep('pick');
+      setSearchRound(round => round + 1);
+    }
   };
 
   const fieldStyle = tailwind.style(
@@ -161,6 +189,7 @@ export const ProductPickerSheet = ({ conversationId }: ProductPickerSheetProps) 
         )}
         {results.map(product => {
           const line = lineOf(product);
+          const label = stockLabel(product);
           return (
             <View
               key={product.id}
@@ -186,9 +215,21 @@ export const ProductPickerSheet = ({ conversationId }: ProductPickerSheetProps) 
                     style={tailwind.style('text-base font-inter-medium-24 text-gray-950')}>
                     {product.name}
                   </Text>
-                  <Text style={tailwind.style('text-sm font-inter-normal-20 text-gray-700')}>
-                    {formatMoney(toCents(product.price))}
-                  </Text>
+                  <View style={tailwind.style('flex-row items-center gap-2')}>
+                    <Text style={tailwind.style('text-sm font-inter-normal-20 text-gray-700')}>
+                      {formatMoney(toCents(product.price))}
+                    </Text>
+                    {label && (
+                      <Text
+                        testID={`catalog-stock-${product.id}`}
+                        style={tailwind.style(
+                          'px-1.5 rounded text-xs font-inter-medium-24',
+                          STOCK_LABEL_STYLE[label.key],
+                        )}>
+                        {i18n.t(`CATALOG.STOCK.${label.key}`, { count: label.count })}
+                      </Text>
+                    )}
+                  </View>
                 </View>
               </Pressable>
               {line && (
@@ -219,6 +260,13 @@ export const ProductPickerSheet = ({ conversationId }: ProductPickerSheetProps) 
         })}
       </ScrollView>
       <View style={tailwind.style('px-4 pt-3 gap-2', `pb-[${bottom + 12}px]`)}>
+        {stockIssues.length > 0 && (
+          <Text
+            testID="catalog-stock-issues"
+            style={tailwind.style('text-sm font-inter-normal-20 text-ruby-800')}>
+            {`${i18n.t('CATALOG.STOCK.ORDER_BLOCKED')}: ${stockIssues.join(', ')}`}
+          </Text>
+        )}
         <Text style={tailwind.style('text-sm font-inter-normal-20 text-gray-700')}>
           {i18n.t('CATALOG.SELECTED', { count: lines.length })}
         </Text>
@@ -230,7 +278,7 @@ export const ProductPickerSheet = ({ conversationId }: ProductPickerSheetProps) 
         <Button
           variant="secondary"
           text={i18n.t('CATALOG.ORDER')}
-          disabled={lines.length < 1 || lines.length > MAX_ORDER_ITEMS}
+          disabled={!canOrder}
           handlePress={() => setStep('order')}
         />
       </View>
@@ -322,7 +370,7 @@ export const ProductPickerSheet = ({ conversationId }: ProductPickerSheetProps) 
       <View style={tailwind.style('mt-5 gap-2')}>
         <Button
           text={i18n.t('CATALOG.SEND_ORDER')}
-          disabled={orderError !== '' || isSending}
+          disabled={orderError !== '' || !canOrder || isSending}
           handlePress={sendOrder}
         />
         <Button
