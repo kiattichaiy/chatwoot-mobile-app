@@ -21,6 +21,7 @@ import {
 import { renderItem, type MenuItemSpec } from './replyMenuItem';
 import { usePromptPayAvailable } from '../payments/usePromptPayAvailable';
 import { useCatalogAvailable } from '../catalog/useCatalogAvailable';
+import { useUploadLimit } from './useUploadLimit';
 import { selectIsPrivateMessage } from '@/store/conversation/sendMessageSlice';
 import { lineStickersAvailable } from '@/utils/line/lineStickers';
 
@@ -42,25 +43,26 @@ export const AddAttachmentMenu = ({ children }: PropsWithChildren) => {
   const isPaymentAvailable = usePromptPayAvailable(conversationId);
   const isCatalogAvailable = useCatalogAvailable();
   const isPrivate = useAppSelector(selectIsPrivateMessage);
+  const maxSizeFor = useUploadLimit();
 
   const items: MenuItemSpec[] = [
     {
       key: 'photos',
       title: i18n.t('CONVERSATION_ATTACHMENT.OPTIONS.PHOTOS'),
       icon: 'photo.on.rectangle',
-      onSelect: () => handleOpenPhotosLibrary(dispatch),
+      onSelect: () => handleOpenPhotosLibrary(dispatch, maxSizeFor),
     },
     {
       key: 'camera',
       title: i18n.t('CONVERSATION_ATTACHMENT.OPTIONS.CAMERA'),
       icon: 'camera',
-      onSelect: () => handleLaunchCamera(dispatch),
+      onSelect: () => handleLaunchCamera(dispatch, maxSizeFor),
     },
     {
       key: 'attach_file',
       title: i18n.t('CONVERSATION_ATTACHMENT.OPTIONS.ATTACH_FILE'),
       icon: 'paperclip',
-      onSelect: () => handleAttachFile(dispatch),
+      onSelect: () => handleAttachFile(dispatch, maxSizeFor),
     },
   ];
   const tools: MenuItemSpec[] = [

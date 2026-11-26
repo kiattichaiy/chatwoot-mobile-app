@@ -42,7 +42,8 @@ export const AUDIO_FORMATS = {
   M4A: 'audio/m4a',
 };
 
-export const MAXIMUM_FILE_UPLOAD_SIZE = 20;
+// SmartBiz: the installation limit (large-attachments.md B1); channel caps in utils/fileUploadLimits.ts.
+export const MAXIMUM_FILE_UPLOAD_SIZE = 95;
 
 export const CONVERSATION_STATUSES = [
   {

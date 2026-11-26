@@ -34,13 +34,20 @@ import { Icon } from '@/components-next/common';
 import { MAXIMUM_FILE_UPLOAD_SIZE } from '@/constants';
 import i18n from '@/i18n';
 import { showToast } from '@/utils/toastUtils';
-import { findFileSize } from '@/utils/fileUtils';
+import { checkUploadSize } from '@/utils/fileUploadLimits';
+import { useUploadLimit } from '../reply-box/useUploadLimit';
 import { selectConversationById } from '@/store/conversation/conversationSelectors';
 import { selectInboxById } from '@/store/inbox/inboxSelectors';
 import { usePromptPayAvailable } from '../payments/usePromptPayAvailable';
 import { useCatalogAvailable } from '../catalog/useCatalogAvailable';
 
-export const handleOpenPhotosLibrary = async (dispatch: AppDispatch) => {
+type MaxSizeFor = (mime?: string) => number;
+const installationLimit: MaxSizeFor = () => MAXIMUM_FILE_UPLOAD_SIZE;
+
+export const handleOpenPhotosLibrary = async (
+  dispatch: AppDispatch,
+  maxSizeFor: MaxSizeFor = installationLimit,
+) => {
   const pickedAssets = await launchImageLibrary({
     quality: 1,
     selectionLimit: 4,
@@ -70,12 +77,15 @@ export const handleOpenPhotosLibrary = async (dispatch: AppDispatch) => {
     );
   } else {
     if (pickedAssets.assets && pickedAssets.assets?.length > 0) {
-      validateFileAndSetAttachments(dispatch, pickedAssets.assets[0]);
+      validateFileAndSetAttachments(dispatch, pickedAssets.assets[0], maxSizeFor);
     }
   }
 };
 
-export const handleLaunchCamera = async (dispatch: AppDispatch) => {
+export const handleLaunchCamera = async (
+  dispatch: AppDispatch,
+  maxSizeFor: MaxSizeFor = installationLimit,
+) => {
   request(Platform.OS === 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA).then(
     async result => {
       if (RESULTS.BLOCKED === result) {
@@ -107,7 +117,7 @@ export const handleLaunchCamera = async (dispatch: AppDispatch) => {
         } else if (imageResult.errorCode) {
         } else {
           if (imageResult.assets && imageResult.assets?.length > 0) {
-            validateFileAndSetAttachments(dispatch, imageResult.assets[0]);
+            validateFileAndSetAttachments(dispatch, imageResult.assets[0], maxSizeFor);
           }
         }
       }
@@ -134,7 +144,10 @@ const mapObject = (originalObject: DocumentPickerResponse): Asset[] => {
   ];
 };
 
-export const handleAttachFile = async (dispatch: AppDispatch) => {
+export const handleAttachFile = async (
+  dispatch: AppDispatch,
+  maxSizeFor: MaxSizeFor = installationLimit,
+) => {
   try {
     const result = await pick({
       type: [
@@ -156,7 +169,7 @@ export const handleAttachFile = async (dispatch: AppDispatch) => {
     });
     // TODO: Support multiple files
     const file = mapObject(result[0])[0];
-    validateFileAndSetAttachments(dispatch, file);
+    validateFileAndSetAttachments(dispatch, file, maxSizeFor);
   } catch (err) {
     if (isErrorWithCode(err) && err.code === documentPickerErrorCodes.OPERATION_CANCELED) {
       // User cancelled the picker
@@ -230,14 +243,17 @@ const TEMPLATES_MENU_OPTION = {
   handlePress: () => {},
 };
 
-export const validateFileAndSetAttachments = async (dispatch: AppDispatch, attachment: Asset) => {
-  const { fileSize } = attachment;
-  if (fileSize !== undefined && findFileSize(fileSize) <= MAXIMUM_FILE_UPLOAD_SIZE) {
+// SmartBiz: up to 95 MB, channel caps as on the web; the message names the limit that applied.
+export const validateFileAndSetAttachments = async (
+  dispatch: AppDispatch,
+  attachment: Asset,
+  maxSizeFor: MaxSizeFor = installationLimit,
+) => {
+  const limit = checkUploadSize(attachment, maxSizeFor);
+  if (limit === null) {
     dispatch(updateAttachments([attachment]));
   } else {
-    showToast({
-      message: i18n.t('CONVERSATION.FILE_SIZE_LIMIT', { size: MAXIMUM_FILE_UPLOAD_SIZE }),
-    });
+    showToast({ message: i18n.t('CONVERSATION.FILE_SIZE_LIMIT', { size: limit }) });
   }
 };
 
@@ -262,10 +278,11 @@ const MenuOption = (props: MenuOptionProps) => {
 
   const { animatedStyle, handlers } = useScaleAnimation();
   const hapticSelection = useHaptic();
+  const maxSizeFor = useUploadLimit();
 
   const handlePress = () => {
     hapticSelection?.();
-    menuOption?.handlePress(dispatch);
+    menuOption?.handlePress(dispatch, maxSizeFor);
     if (menuOption.id === 'macros') {
       if (splitView) splitView.openMacros();
       else macrosListSheetRef.current?.present();
