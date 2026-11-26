@@ -1,5 +1,6 @@
 // SmartBiz: LINE sticker display and group banner (custom/docs/specs/mobile-chat-parity.md §3.4.3-4).
 import { MESSAGE_TYPES } from '@/constants';
+import i18n from '@/i18n';
 import type { Message } from '@/types';
 
 const MARKDOWN_IMAGE = /!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/;
@@ -24,3 +25,7 @@ export const lineChatOf = (message: Message): 'group' | 'room' | null => {
   const chat = (message.contentAttributes as Attributes)?.lineChat;
   return chat === 'group' || chat === 'room' ? chat : null;
 };
+
+// What a quote of the message shows: a sticker reads "สติกเกอร์" rather than its markdown image.
+export const quoteTextOf = (message: Message): string | null =>
+  stickerUrlOf(message) ? i18n.t('CONVERSATION.LINE.STICKER') : message.content || null;

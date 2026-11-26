@@ -1,6 +1,8 @@
 import type { Message } from '@/types';
 import { MESSAGE_TYPES } from '@/constants';
-import { lineChatOf, stickerUrlOf } from '../lineMessages';
+
+jest.mock('@/i18n', () => ({ t: (key: string) => key }));
+import { lineChatOf, quoteTextOf, stickerUrlOf } from '../lineMessages';
 import { stickerImageUrl } from '../lineStickers';
 
 // SmartBiz: LINE sticker display and group banner (custom/docs/specs/mobile-chat-parity.md §3.4.3-4).
@@ -53,5 +55,15 @@ describe('lineChatOf', () => {
     expect(
       lineChatOf(message({ private: true, contentAttributes: { lineChat: 'group' } })),
     ).toBeNull();
+  });
+});
+
+describe('quoteTextOf', () => {
+  it('quotes a sticker as "sticker" and other messages by their text', () => {
+    expect(
+      quoteTextOf(message({ contentType: 'sticker', content: `![sticker-1988](${url})` })),
+    ).toBe('CONVERSATION.LINE.STICKER');
+    expect(quoteTextOf(message({ content: 'สวัสดี' }))).toBe('สวัสดี');
+    expect(quoteTextOf(message({ content: null }))).toBeNull();
   });
 });

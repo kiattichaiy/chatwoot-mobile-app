@@ -10,6 +10,7 @@ import { isMarkdown } from '@/utils';
 import { expandTabs } from '@/utils/expandTabs';
 import { Icon } from '@/components-next';
 import { MarkdownBubble } from './MarkdownBubble';
+import { quoteTextOf } from '@/utils/line/lineMessages';
 import { MESSAGE_VARIANTS, TEXT_MAX_WIDTH } from '@/constants';
 
 type ReplyMessageBubbleProps = {
@@ -25,6 +26,8 @@ const variantBaseMap = {
 export const ReplyMessageBubble = (props: ReplyMessageBubbleProps) => {
   const tailwind = useTailwind();
   const replyMessageItem = props.replyMessage as Message;
+  // SmartBiz: a quoted LINE sticker reads "สติกเกอร์".
+  const replyContent = quoteTextOf(replyMessageItem);
 
   const { setScrollToMessageId } = useChatWindowContext();
 
@@ -86,10 +89,10 @@ export const ReplyMessageBubble = (props: ReplyMessageBubbleProps) => {
             </Animated.View>
           ) : null}
 
-          {replyMessageItem?.content ? (
-            isMarkdown(replyMessageItem?.content) ? (
+          {replyContent ? (
+            isMarkdown(replyContent) ? (
               <MarkdownBubble
-                messageContent={replyMessageItem?.content?.split('\n')?.[0]}
+                messageContent={replyContent.split('\n')?.[0]}
                 variant={props.variant}
               />
             ) : (
@@ -98,7 +101,7 @@ export const ReplyMessageBubble = (props: ReplyMessageBubbleProps) => {
                 style={tailwind.style(
                   'text-[14px] font-inter-normal-20 leading-[19.6px] tracking-[0.16px] text-gray-950',
                 )}>
-                {expandTabs(replyMessageItem.content)}
+                {expandTabs(replyContent)}
               </Animated.Text>
             )
           ) : null}
