@@ -21,12 +21,19 @@ import {
 import { renderItem, type MenuItemSpec } from './replyMenuItem';
 import { usePromptPayAvailable } from '../payments/usePromptPayAvailable';
 import { useCatalogAvailable } from '../catalog/useCatalogAvailable';
+import { useUploadLimit } from './useUploadLimit';
+import { selectIsPrivateMessage } from '@/store/conversation/sendMessageSlice';
+import { lineStickersAvailable } from '@/utils/line/lineStickers';
 
 export const AddAttachmentMenu = ({ children }: PropsWithChildren) => {
   const dispatch = useAppDispatch();
   const haptic = useHaptic();
-  const { whatsAppTemplatesSheetRef, paymentRequestSheetRef, productPickerSheetRef } =
-    useRefsContext();
+  const {
+    whatsAppTemplatesSheetRef,
+    paymentRequestSheetRef,
+    productPickerSheetRef,
+    lineStickerSheetRef,
+  } = useRefsContext();
   const splitView = useSplitView();
   const navigation = useNavigation<NativeStackNavigationProp<TabBarExcludedScreenParamList>>();
   const { conversationId } = useChatWindowContext();
@@ -35,25 +42,27 @@ export const AddAttachmentMenu = ({ children }: PropsWithChildren) => {
   const inbox = useAppSelector(state => (inboxId ? selectInboxById(state, inboxId) : undefined));
   const isPaymentAvailable = usePromptPayAvailable(conversationId);
   const isCatalogAvailable = useCatalogAvailable();
+  const isPrivate = useAppSelector(selectIsPrivateMessage);
+  const maxSizeFor = useUploadLimit();
 
   const items: MenuItemSpec[] = [
     {
       key: 'photos',
       title: i18n.t('CONVERSATION_ATTACHMENT.OPTIONS.PHOTOS'),
       icon: 'photo.on.rectangle',
-      onSelect: () => handleOpenPhotosLibrary(dispatch),
+      onSelect: () => handleOpenPhotosLibrary(dispatch, maxSizeFor),
     },
     {
       key: 'camera',
       title: i18n.t('CONVERSATION_ATTACHMENT.OPTIONS.CAMERA'),
       icon: 'camera',
-      onSelect: () => handleLaunchCamera(dispatch),
+      onSelect: () => handleLaunchCamera(dispatch, maxSizeFor),
     },
     {
       key: 'attach_file',
       title: i18n.t('CONVERSATION_ATTACHMENT.OPTIONS.ATTACH_FILE'),
       icon: 'paperclip',
-      onSelect: () => handleAttachFile(dispatch),
+      onSelect: () => handleAttachFile(dispatch, maxSizeFor),
     },
   ];
   const tools: MenuItemSpec[] = [
@@ -73,6 +82,15 @@ export const AddAttachmentMenu = ({ children }: PropsWithChildren) => {
       title: i18n.t('CONVERSATION_ATTACHMENT.OPTIONS.WHATSAPP_TEMPLATES'),
       icon: 'doc.text',
       onSelect: () => whatsAppTemplatesSheetRef.current?.present(),
+    });
+  }
+  // SmartBiz: LINE stickers (mobile-chat-parity.md §3.4.2).
+  if (lineStickersAvailable(inbox, isPrivate)) {
+    tools.push({
+      key: 'line_stickers',
+      title: i18n.t('CONVERSATION.LINE.STICKERS'),
+      icon: 'face.smiling',
+      onSelect: () => lineStickerSheetRef.current?.present(),
     });
   }
   // SmartBiz: product cards / order summary (shown when the account has the catalog on).

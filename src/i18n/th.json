@@ -87,6 +87,37 @@
   },
   "CONVERSATION": {
     "SELECT_ACTION": "เลือกการทำงาน",
+    "AI_MODE": {
+      "AI_ACTIVE": "AI กำลังตอบแชทนี้",
+      "STAFF_ACTIVE": "พนักงานตอบ",
+      "TIMEOUT_HINT": "AI จะตอบแทนถ้าลูกค้ารอเกิน %{minutes} นาที",
+      "UNAVAILABLE": "AI ยังตอบแชทนี้ไม่ได้ตอนนี้ (นอกเวลาทำงานของ AI ลูกค้าถูกบล็อก หรือยังไม่ได้ตั้งค่า AI)",
+      "TAKE_OVER": "ดึงมาตอบเอง",
+      "LET_AI": "ให้ AI ตอบ",
+      "ERROR": "เปลี่ยนผู้ตอบแชทนี้ไม่สำเร็จ"
+    },
+    "LINE": {
+      "STICKERS": "สติกเกอร์ LINE",
+      "SEND_STICKER": "ส่งสติกเกอร์",
+      "STICKER": "สติกเกอร์",
+      "GROUP_BANNER": "ข้อความนี้ลูกค้าพิมพ์ในกลุ่ม LINE · คำตอบจะส่งถึงแชทส่วนตัวของลูกค้า",
+      "ROOM_BANNER": "ข้อความนี้ลูกค้าพิมพ์ในแชทหลายคนของ LINE · คำตอบจะส่งถึงแชทส่วนตัวของลูกค้า"
+    },
+    "IMAGE_READING": {
+      "CAPTION": "AI: %{text}",
+      "SHOW_TEXT": "ดูข้อความในรูป",
+      "HIDE_TEXT": "ซ่อนข้อความในรูป"
+    },
+    "AUTO_TRANSLATE": {
+      "WAITING": "กำลังแปล…",
+      "ERROR": "แปลข้อความอัตโนมัติไม่สำเร็จ"
+    },
+    "PINS": {
+      "TITLE": "ปักหมุด",
+      "ME": "ปักหมุดสำหรับฉัน",
+      "TEAM": "ปักหมุดให้ทั้งทีม",
+      "ERROR": "ปักหมุดไม่สำเร็จ"
+    },
     "HEADER": {
       "TITLE": "การสนทนา",
       "CLEAR_FILTER": "ล้าง",
@@ -413,7 +444,22 @@
     "BOT": "บอท",
     "SUBMIT": "ยืนยัน",
     "PENDING": "รอดำเนินการ",
-    "SNOOZED": "เลื่อนเวลา"
+    "SNOOZED": "เลื่อนเวลา",
+    "CHANNELS": {
+      "ALL": "ทั้งหมด",
+      "LINE": "LINE",
+      "FACEBOOK": "Facebook",
+      "INSTAGRAM": "Instagram",
+      "WHATSAPP": "WhatsApp",
+      "TIKTOK": "TikTok",
+      "TELEGRAM": "Telegram",
+      "WEB": "เว็บไซต์",
+      "EMAIL": "อีเมล",
+      "SMS": "SMS",
+      "API": "API",
+      "OTHER": "อื่น ๆ"
+    },
+    "ALL_IN_CHANNEL": "ทุกกล่องของ %{channel}"
   },
   "SETTINGS": {
     "HEADER_TITLE": "ตั้งค่า",

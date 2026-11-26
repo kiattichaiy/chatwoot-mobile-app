@@ -18,6 +18,7 @@ import { selectQuoteMessage, setQuoteMessage } from '@/store/conversation/sendMe
 import { VideoBubblePlayer } from '../message-components';
 import { Message } from '@/types';
 import { appFont } from '@/theme/appFont';
+import { quoteTextOf } from '@/utils/line/lineMessages';
 
 const AudioIcon = () => {
   const tailwind = useTailwind();
@@ -42,6 +43,8 @@ const File = () => {
 export const QuoteReply = () => {
   const tailwind = useTailwind();
   const quoteMessage = useAppSelector(selectQuoteMessage);
+  // SmartBiz: a quoted LINE sticker reads "สติกเกอร์".
+  const quoteContent = quoteMessage ? quoteTextOf(quoteMessage) : null;
   const dispatch = useAppDispatch();
 
   const { messageListRef } = useRefsContext();
@@ -145,8 +148,8 @@ export const QuoteReply = () => {
           </Animated.Text>
         </Animated.View>
         <Animated.View style={tailwind.style('pt-0.5')}>
-          {quoteMessage?.content ? (
-            isMarkdown(quoteMessage.content) ? (
+          {quoteContent ? (
+            isMarkdown(quoteContent) ? (
               <Markdown
                 mergeStyle
                 markdownit={MarkdownIt({
@@ -156,15 +159,13 @@ export const QuoteReply = () => {
                 })}
                 //   onLinkPress={handleURL}
                 style={styles}>
-                {quoteMessage?.content.split('\n').length > 0
-                  ? expandTabs(quoteMessage.content.split('\n')[0])
-                  : ''}
+                {quoteContent.split('\n').length > 0 ? expandTabs(quoteContent.split('\n')[0]) : ''}
               </Markdown>
             ) : (
               <Text
                 numberOfLines={1}
                 style={tailwind.style('text-md font-inter-normal-20 tracking-[0.32px]')}>
-                {expandTabs(quoteMessage.content)}
+                {expandTabs(quoteContent)}
               </Text>
             )
           ) : (

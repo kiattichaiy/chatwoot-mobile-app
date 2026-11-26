@@ -1,6 +1,6 @@
 {
   "name": "smartbiz-mobile",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "packageManager": "pnpm@10.11.0",
   "scripts": {
     "start": "expo start --dev-client",

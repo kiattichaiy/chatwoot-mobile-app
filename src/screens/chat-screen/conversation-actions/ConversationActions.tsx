@@ -9,6 +9,7 @@ import { Sheet } from '@/components-next/common/sheet/Sheet';
 import {
   ConversationBasicActions,
   ConversationLabelActions,
+  ConversationPinActions,
   ConversationSettingsPanel,
   AddParticipantList,
   UpdateParticipant,
@@ -146,6 +147,15 @@ export const ConversationActions = () => {
             onChangePriority={onChangePriority}
           />
         </Animated.View>
+        {conversation?.teamPin !== undefined && (
+          <Animated.View style={tailwind.style(sectionGap)}>
+            <ConversationPinActions
+              conversationId={conversationId}
+              teamPin={conversation.teamPin}
+              myPin={conversation.myPin}
+            />
+          </Animated.View>
+        )}
         <Animated.View style={tailwind.style(sectionGap)}>
           <ConversationLabelActions labels={currentLabels} />
         </Animated.View>

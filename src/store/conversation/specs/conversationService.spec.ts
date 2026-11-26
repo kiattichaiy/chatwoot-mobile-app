@@ -43,12 +43,74 @@ describe('ConversationService', () => {
         status: 'open',
         page: 1,
         sort_by: 'latest',
+        pinned_first: true,
       },
     });
     expect(result).toEqual({
       conversations: conversationListResponse.data.payload.map(transformConversation),
       meta: transformConversationListMeta(conversationListResponse.data.meta),
     });
+  });
+
+  // SmartBiz: a channel chip asks for all of its inboxes (custom/docs/specs/mobile-chat-parity.md §3.1).
+  it('asks for several inboxes at once', async () => {
+    (apiService.get as jest.Mock).mockResolvedValueOnce({ data: conversationListResponse });
+
+    await ConversationService.getConversations({
+      status: 'open',
+      assigneeType: 'all',
+      page: 1,
+      sortBy: 'latest',
+      inboxIds: [1, 3],
+    });
+
+    expect((apiService.get as jest.Mock).mock.calls.at(-1)[1].params.inbox_id).toEqual([1, 3]);
+  });
+
+  // SmartBiz: pins (custom/docs/specs/conversation-pins.md "API").
+  it('pins and unpins a conversation for me or the team', async () => {
+    (apiService.post as jest.Mock).mockResolvedValueOnce({
+      data: { team_pin: null, my_pin: { pinned_at: 5 } },
+    });
+    (apiService.delete as jest.Mock).mockResolvedValueOnce({
+      data: { team_pin: null, my_pin: null },
+    });
+
+    expect(await ConversationService.pinConversation(7, 'me')).toEqual({
+      teamPin: null,
+      myPin: { pinnedAt: 5 },
+    });
+    expect(await ConversationService.unpinConversation(7, 'team')).toEqual({
+      teamPin: null,
+      myPin: null,
+    });
+
+    expect(apiService.post).toHaveBeenCalledWith('conversations/7/pin', { scope: 'me' });
+    expect(apiService.delete).toHaveBeenCalledWith('conversations/7/pin', {
+      params: { scope: 'team' },
+    });
+  });
+
+  // SmartBiz: AI / staff mode (custom/docs/specs/mobile-chat-parity.md §3.3).
+  it('hands a conversation to the AI or takes it back', async () => {
+    const reply = { ai_mode: 'ai', ai_staff_timeout: 5, ai_available: true, status: 'pending' };
+    (apiService.post as jest.Mock).mockResolvedValueOnce({ data: reply });
+    (apiService.delete as jest.Mock).mockResolvedValueOnce({
+      data: { ...reply, ai_mode: 'staff', status: 'open' },
+    });
+
+    expect(await ConversationService.setAiMode(7, 'ai')).toEqual({
+      aiMode: 'ai',
+      aiStaffTimeout: 5,
+      aiAvailable: true,
+      status: 'pending',
+    });
+    expect(await ConversationService.setAiMode(7, 'staff')).toMatchObject({
+      aiMode: 'staff',
+      status: 'open',
+    });
+    expect(apiService.post).toHaveBeenCalledWith('conversations/7/ai_mode');
+    expect(apiService.delete).toHaveBeenCalledWith('conversations/7/ai_mode');
   });
 
   it('should fetch conversation', async () => {

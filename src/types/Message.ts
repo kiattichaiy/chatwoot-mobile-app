@@ -42,6 +42,9 @@ export type ImageMetadata = {
   fallbackTitle: string;
   coordinatesLat: number;
   coordinatesLong: number;
+  // SmartBiz: what the AI read in the image (ai-image-understanding.md §5); absent until read.
+  imageDescription?: string;
+  imageText?: string;
 };
 
 export type VoiceCallProvider = 'twilio' | 'whatsapp';

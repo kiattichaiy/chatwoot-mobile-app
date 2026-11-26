@@ -15,7 +15,8 @@ import Animated, { SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import type { AppDispatch } from '@/store';
-import { updateAttachments } from '@/store/conversation/sendMessageSlice';
+import { selectIsPrivateMessage, updateAttachments } from '@/store/conversation/sendMessageSlice';
+import { lineStickersAvailable } from '@/utils/line/lineStickers';
 import { useChatWindowContext, useRefsContext } from '@/context';
 import {
   AttachFileIcon,
@@ -25,6 +26,7 @@ import {
   PhotosIcon,
   QrCodeIcon,
   ShoppingBagIcon,
+  StickerIcon,
   WhatsAppMonochromeIcon,
 } from '@/svg-icons';
 import { isAWhatsAppChannel, useHaptic, useScaleAnimation } from '@/utils';
@@ -32,13 +34,20 @@ import { Icon } from '@/components-next/common';
 import { MAXIMUM_FILE_UPLOAD_SIZE } from '@/constants';
 import i18n from '@/i18n';
 import { showToast } from '@/utils/toastUtils';
-import { findFileSize } from '@/utils/fileUtils';
+import { checkUploadSize } from '@/utils/fileUploadLimits';
+import { useUploadLimit } from '../reply-box/useUploadLimit';
 import { selectConversationById } from '@/store/conversation/conversationSelectors';
 import { selectInboxById } from '@/store/inbox/inboxSelectors';
 import { usePromptPayAvailable } from '../payments/usePromptPayAvailable';
 import { useCatalogAvailable } from '../catalog/useCatalogAvailable';
 
-export const handleOpenPhotosLibrary = async (dispatch: AppDispatch) => {
+type MaxSizeFor = (mime?: string) => number;
+const installationLimit: MaxSizeFor = () => MAXIMUM_FILE_UPLOAD_SIZE;
+
+export const handleOpenPhotosLibrary = async (
+  dispatch: AppDispatch,
+  maxSizeFor: MaxSizeFor = installationLimit,
+) => {
   const pickedAssets = await launchImageLibrary({
     quality: 1,
     selectionLimit: 4,
@@ -68,12 +77,15 @@ export const handleOpenPhotosLibrary = async (dispatch: AppDispatch) => {
     );
   } else {
     if (pickedAssets.assets && pickedAssets.assets?.length > 0) {
-      validateFileAndSetAttachments(dispatch, pickedAssets.assets[0]);
+      validateFileAndSetAttachments(dispatch, pickedAssets.assets[0], maxSizeFor);
     }
   }
 };
 
-export const handleLaunchCamera = async (dispatch: AppDispatch) => {
+export const handleLaunchCamera = async (
+  dispatch: AppDispatch,
+  maxSizeFor: MaxSizeFor = installationLimit,
+) => {
   request(Platform.OS === 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA).then(
     async result => {
       if (RESULTS.BLOCKED === result) {
@@ -105,7 +117,7 @@ export const handleLaunchCamera = async (dispatch: AppDispatch) => {
         } else if (imageResult.errorCode) {
         } else {
           if (imageResult.assets && imageResult.assets?.length > 0) {
-            validateFileAndSetAttachments(dispatch, imageResult.assets[0]);
+            validateFileAndSetAttachments(dispatch, imageResult.assets[0], maxSizeFor);
           }
         }
       }
@@ -132,7 +144,10 @@ const mapObject = (originalObject: DocumentPickerResponse): Asset[] => {
   ];
 };
 
-export const handleAttachFile = async (dispatch: AppDispatch) => {
+export const handleAttachFile = async (
+  dispatch: AppDispatch,
+  maxSizeFor: MaxSizeFor = installationLimit,
+) => {
   try {
     const result = await pick({
       type: [
@@ -154,7 +169,7 @@ export const handleAttachFile = async (dispatch: AppDispatch) => {
     });
     // TODO: Support multiple files
     const file = mapObject(result[0])[0];
-    validateFileAndSetAttachments(dispatch, file);
+    validateFileAndSetAttachments(dispatch, file, maxSizeFor);
   } catch (err) {
     if (isErrorWithCode(err) && err.code === documentPickerErrorCodes.OPERATION_CANCELED) {
       // User cancelled the picker
@@ -213,6 +228,14 @@ const ORDERS_MENU_OPTION = {
   handlePress: () => {},
 };
 
+// SmartBiz: LINE stickers (mobile-chat-parity.md §3.4.2).
+const LINE_STICKERS_MENU_OPTION = {
+  id: 'line_stickers',
+  icon: <StickerIcon />,
+  titleKey: 'CONVERSATION.LINE.STICKERS',
+  handlePress: () => {},
+};
+
 const TEMPLATES_MENU_OPTION = {
   id: 'whatsapp_templates',
   icon: <WhatsAppMonochromeIcon />,
@@ -220,14 +243,17 @@ const TEMPLATES_MENU_OPTION = {
   handlePress: () => {},
 };
 
-export const validateFileAndSetAttachments = async (dispatch: AppDispatch, attachment: Asset) => {
-  const { fileSize } = attachment;
-  if (fileSize !== undefined && findFileSize(fileSize) <= MAXIMUM_FILE_UPLOAD_SIZE) {
+// SmartBiz: up to 95 MB, channel caps as on the web; the message names the limit that applied.
+export const validateFileAndSetAttachments = async (
+  dispatch: AppDispatch,
+  attachment: Asset,
+  maxSizeFor: MaxSizeFor = installationLimit,
+) => {
+  const limit = checkUploadSize(attachment, maxSizeFor);
+  if (limit === null) {
     dispatch(updateAttachments([attachment]));
   } else {
-    showToast({
-      message: i18n.t('CONVERSATION.FILE_SIZE_LIMIT', { size: MAXIMUM_FILE_UPLOAD_SIZE }),
-    });
+    showToast({ message: i18n.t('CONVERSATION.FILE_SIZE_LIMIT', { size: limit }) });
   }
 };
 
@@ -246,15 +272,17 @@ const MenuOption = (props: MenuOptionProps) => {
     paymentRequestSheetRef,
     productPickerSheetRef,
     ordersSheetRef,
+    lineStickerSheetRef,
   } = useRefsContext();
   const splitView = useSplitView();
 
   const { animatedStyle, handlers } = useScaleAnimation();
   const hapticSelection = useHaptic();
+  const maxSizeFor = useUploadLimit();
 
   const handlePress = () => {
     hapticSelection?.();
-    menuOption?.handlePress(dispatch);
+    menuOption?.handlePress(dispatch, maxSizeFor);
     if (menuOption.id === 'macros') {
       if (splitView) splitView.openMacros();
       else macrosListSheetRef.current?.present();
@@ -270,6 +298,9 @@ const MenuOption = (props: MenuOptionProps) => {
     }
     if (menuOption.id === 'orders') {
       ordersSheetRef.current?.present();
+    }
+    if (menuOption.id === 'line_stickers') {
+      lineStickerSheetRef.current?.present();
     }
   };
 
@@ -303,14 +334,16 @@ export const CommandOptionsMenu = () => {
 
   const isPaymentAvailable = usePromptPayAvailable(conversationId);
   const isCatalogAvailable = useCatalogAvailable();
+  const isPrivate = useAppSelector(selectIsPrivateMessage);
 
   const menuOptions = useMemo(() => {
     const options = [...ADD_MENU_OPTIONS];
     if (inbox && isAWhatsAppChannel(inbox)) options.push(TEMPLATES_MENU_OPTION);
+    if (lineStickersAvailable(inbox, isPrivate)) options.push(LINE_STICKERS_MENU_OPTION);
     if (isCatalogAvailable) options.push(CATALOG_MENU_OPTION, ORDERS_MENU_OPTION);
     if (isPaymentAvailable) options.push(PAYMENT_MENU_OPTION);
     return options;
-  }, [inbox, isPaymentAvailable, isCatalogAvailable]);
+  }, [inbox, isPaymentAvailable, isCatalogAvailable, isPrivate]);
 
   const perItemHeight = isAndroid ? 53 : 44;
   const containerHeight = perItemHeight * menuOptions.length + (bottom === 0 ? 16 : bottom);

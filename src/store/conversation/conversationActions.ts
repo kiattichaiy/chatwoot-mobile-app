@@ -28,6 +28,7 @@ import type {
   TranslateMessagePayload,
   TranslateMessageAPIResponse,
   PendingMessage,
+  AiModeReply,
 } from './conversationTypes';
 import { AxiosError } from 'axios';
 import { MESSAGE_STATUS } from '@/constants';
@@ -38,6 +39,8 @@ import {
   hasMessageFailedWithExternalError,
 } from '@/utils/messageUtils';
 import { transformMessage } from '@/utils/camelCaseKeys';
+import type { PinScope, PinUpdate } from '@/utils/pins';
+import type { ConversationAiMode } from '@/types/Conversation';
 import { Platform } from 'react-native';
 
 const getSendMessageContentType = (file?: SendMessagePayload['file']) => {
@@ -342,6 +345,35 @@ export const conversationActions = {
       if (!response) {
         throw error;
       }
+      return rejectWithValue(response.data);
+    }
+  }),
+  // SmartBiz: pins (custom/docs/specs/mobile-chat-parity.md §3.2); the list shows the server's reply.
+  togglePin: createAsyncThunk<
+    PinUpdate,
+    { conversationId: number; scope: PinScope; pinned: boolean }
+  >('conversations/togglePin', async ({ conversationId, scope, pinned }, { rejectWithValue }) => {
+    try {
+      const pins = pinned
+        ? await ConversationService.pinConversation(conversationId, scope)
+        : await ConversationService.unpinConversation(conversationId, scope);
+      return { conversationId, ...pins };
+    } catch (error) {
+      const { response } = error as AxiosError<ApiErrorResponse>;
+      if (!response) throw error;
+      return rejectWithValue(response.data);
+    }
+  }),
+  // SmartBiz: AI / staff mode bar (custom/docs/specs/mobile-chat-parity.md §3.3).
+  setAiMode: createAsyncThunk<
+    AiModeReply & { conversationId: number },
+    { conversationId: number; mode: ConversationAiMode }
+  >('conversations/setAiMode', async ({ conversationId, mode }, { rejectWithValue }) => {
+    try {
+      return { conversationId, ...(await ConversationService.setAiMode(conversationId, mode)) };
+    } catch (error) {
+      const { response } = error as AxiosError<ApiErrorResponse>;
+      if (!response) throw error;
       return rejectWithValue(response.data);
     }
   }),

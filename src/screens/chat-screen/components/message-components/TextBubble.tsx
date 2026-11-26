@@ -7,6 +7,8 @@ import { MarkdownBubble } from './MarkdownBubble';
 import { EmailMeta } from './EmailMeta';
 import i18n from '@/i18n';
 import { MESSAGE_VARIANTS } from '@/constants';
+import { useAppSelector } from '@/hooks';
+import { selectTranslationPending } from '@/store/auto-translate/autoTranslateSlice';
 
 export type TextBubbleProps = {
   item: Message;
@@ -26,6 +28,12 @@ export const TextBubble = (props: TextBubbleProps) => {
     ? translations[activeLocale] || Object.values(translations)[0] || null
     : null;
   const hasTranslations = !!translatedText;
+  // SmartBiz: auto-translate asked for this message; the original shows until the translation arrives.
+  const isPending = useAppSelector(state => selectTranslationPending(state, messageItem.id));
+  const isWaiting =
+    isPending &&
+    !hasTranslations &&
+    !(contentAttributes as { translationFailed?: boolean } | undefined)?.translationFailed;
 
   const [showOriginal, setShowOriginal] = useState(false);
 
@@ -40,6 +48,15 @@ export const TextBubble = (props: TextBubbleProps) => {
   const renderContent = () => (
     <React.Fragment>
       <MarkdownBubble messageContent={displayContent} variant={variant} />
+      {isWaiting && (
+        <Animated.Text
+          style={tailwind.style(
+            'text-xs font-inter-420-20 tracking-[0.32px] pt-1',
+            toggleTextColor,
+          )}>
+          {i18n.t('CONVERSATION.AUTO_TRANSLATE.WAITING')}
+        </Animated.Text>
+      )}
       {hasTranslations && (
         <Pressable onPress={toggleTranslation} hitSlop={4}>
           <Animated.Text

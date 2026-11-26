@@ -31,6 +31,7 @@ import type {
   TogglePriorityPayload,
   TranslateMessagePayload,
   TranslateMessageAPIResponse,
+  AiModeReply,
   RetryMessagePayload,
 } from './conversationTypes';
 
@@ -41,17 +42,23 @@ import {
   transformConversationMeta,
 } from '@/utils/camelCaseKeys';
 import type { AxiosRequestConfig } from 'axios';
+import { pinsFromReply, type PinScope, type PinsBody, type PinsReply } from '@/utils/pins';
+import camelcaseKeys from 'camelcase-keys';
+import type { ConversationAiMode } from '@/types/Conversation';
 
 export class ConversationService {
   static async getConversations(payload: ConversationPayload): Promise<ConversationListResponse> {
-    const { status, assigneeType, page, sortBy, inboxId = 0 } = payload;
+    const { status, assigneeType, page, sortBy, inboxId = 0, inboxIds } = payload;
 
     const params = {
-      inbox_id: inboxId || null,
+      // SmartBiz: several inboxes go as inbox_id[] (ConversationFinder uses where(id: …)).
+      inbox_id: inboxIds?.length ? inboxIds : inboxId || null,
       assignee_type: assigneeType,
       status: status,
       page: page,
       sort_by: sortBy,
+      // SmartBiz: pinned chats first (custom/docs/specs/conversation-pins.md); older servers ignore it.
+      pinned_first: true,
     };
     const response = await apiService.get<ConversationListAPIResponse>('conversations', {
       params,
@@ -123,6 +130,28 @@ export class ConversationService {
       `conversations/${conversationId}/messages/${messageId}/retry`,
     );
     return response.data;
+  }
+
+  // SmartBiz: pins (custom/docs/specs/conversation-pins.md "API").
+  static async pinConversation(conversationId: number, scope: PinScope): Promise<PinsReply> {
+    const response = await apiService.post<PinsBody>(`conversations/${conversationId}/pin`, {
+      scope,
+    });
+    return pinsFromReply(response.data);
+  }
+
+  static async unpinConversation(conversationId: number, scope: PinScope): Promise<PinsReply> {
+    const response = await apiService.delete<PinsBody>(`conversations/${conversationId}/pin`, {
+      params: { scope },
+    });
+    return pinsFromReply(response.data);
+  }
+  // SmartBiz: "ให้ AI ตอบ" (POST) / "ดึงมาตอบเอง" (DELETE), ai-staff-takeover.md §4.
+  static async setAiMode(conversationId: number, mode: ConversationAiMode): Promise<AiModeReply> {
+    const path = `conversations/${conversationId}/ai_mode`;
+    const response =
+      mode === 'ai' ? await apiService.post<object>(path) : await apiService.delete<object>(path);
+    return camelcaseKeys(response.data as Record<string, unknown>) as unknown as AiModeReply;
   }
 
   static async toggleConversationStatus({

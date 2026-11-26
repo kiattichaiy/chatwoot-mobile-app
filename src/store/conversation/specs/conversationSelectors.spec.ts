@@ -52,6 +52,26 @@ describe('getFilteredConversations', () => {
 
     expect(source.map(({ id }) => id)).toEqual([1, 2]);
   });
+
+  // SmartBiz: channel chips (custom/docs/specs/mobile-chat-parity.md §3.1). Chats that arrive live are
+  // kept only when their inbox belongs to the chosen channel.
+  it('keeps only the chats of the chosen channel', () => {
+    const onLine = { ...conversation, id: 1, inboxId: 10 };
+    const onFacebook = { ...conversation, id: 2, inboxId: 20 };
+    const state = {
+      ...buildState({ 1: onLine, 2: onFacebook }),
+      inboxes: {
+        ids: [10, 20],
+        entities: {
+          10: { id: 10, channelType: 'Channel::Line', medium: '' },
+          20: { id: 20, channelType: 'Channel::FacebookPage', medium: '' },
+        },
+      },
+    } as unknown as RootState;
+    const filters = { ...defaultFilterState, assignee_type: 'all', channel: 'line' };
+
+    expect(getFilteredConversations(state, filters, userId).map(({ id }) => id)).toEqual([1]);
+  });
 });
 
 const buildMessage = (overrides: Partial<Message>): Message =>

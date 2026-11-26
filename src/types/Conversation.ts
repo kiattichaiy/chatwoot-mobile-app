@@ -5,7 +5,19 @@ import { Contact } from './Contact';
 import { Message } from './Message';
 import { Team } from './Team';
 
+// SmartBiz: pins from the server (custom/docs/specs/conversation-pins.md "Conversation JSON").
+export type ConversationTeamPin = { pinnedBy: { id: number; name: string }; pinnedAt: number };
+export type ConversationMyPin = { pinnedAt: number };
+// SmartBiz: who answers the chat (ai-staff-takeover.md); absent without an AI on the inbox.
+export type ConversationAiMode = 'ai' | 'staff';
+
 export interface Conversation {
+  // SmartBiz: absent on servers older than SmartBiz Web 1.23.0.
+  teamPin?: ConversationTeamPin | null;
+  myPin?: ConversationMyPin | null;
+  aiMode?: ConversationAiMode | null;
+  aiStaffTimeout?: number;
+  aiAvailable?: boolean;
   accountId: number;
   additionalAttributes: ConversationAdditionalAttributes;
   agentLastSeenAt: UnixTimestamp;

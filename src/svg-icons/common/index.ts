@@ -29,6 +29,7 @@ export * from './Macros';
 export * from './Package';
 export * from './QrCode';
 export * from './ShoppingBag';
+export * from './Sticker';
 export * from './Mail';
 export * from './Overflow';
 export * from './Phone';

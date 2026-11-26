@@ -15,6 +15,7 @@ import { FileBubblePreview } from './FileBubble';
 import { AudioBubble } from './AudioBubble';
 import { VideoBubble, VideoThumbnail } from './VideoBubble';
 import { LocationBubble } from './LocationBubble';
+import { ImageReadings } from './ImageReadings';
 
 type MessageAttachmentsProps = {
   item: Message;
@@ -111,6 +112,8 @@ export const MessageAttachments = (props: MessageAttachmentsProps) => {
           {media.map(renderMedia)}
         </Animated.View>
       ) : null}
+      {/* SmartBiz: what the AI read in the images (mobile-chat-parity.md §3.5). */}
+      <ImageReadings attachments={media} variant={variant} />
 
       {recordings.map((attachment, index) => (
         <Animated.View

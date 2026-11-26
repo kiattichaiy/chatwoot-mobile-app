@@ -48,6 +48,9 @@ import { useTargetMessageAnimation } from './useTargetMessageAnimation';
 import { useMessageEntrance } from './useMessageEntrance';
 import { BubbleTail } from './BubbleTail';
 import { CaptainAvatar } from './CaptainAvatar';
+import { StickerBubble } from '../line/StickerBubble';
+import { LineChatBanner } from '../line/LineChatBanner';
+import { lineChatOf, stickerUrlOf } from '@/utils/line/lineMessages';
 import { usePaneRightInset } from '@/navigation/split/usePaneRightInset';
 import { useIsInDetailPane } from '@/navigation/split/SplitViewContext';
 
@@ -103,6 +106,9 @@ type MessageWrapperProps = {
   onRetry: () => void;
   canSendPublicReply: boolean;
   isOwnMessage?: boolean;
+  // SmartBiz: LINE sticker without a bubble colour, and the LINE group banner above the bubble.
+  bare?: boolean;
+  header?: React.ReactNode;
 };
 
 const variantTextMap = {
@@ -163,6 +169,8 @@ const MessageWrapper = ({
   onRetry,
   canSendPublicReply,
   isOwnMessage = false,
+  bare = false,
+  header = null,
 }: MessageWrapperProps) => {
   const tailwind = useTailwind();
   const paneRightInset = usePaneRightInset();
@@ -200,14 +208,17 @@ const MessageWrapper = ({
     : shouldGroupWithPrevious && orientation === ORIENTATION.LEFT;
   const isRight = orientation === ORIENTATION.RIGHT;
   // Ticks on the solid primary bubble (agent replies) must stay readable.
-  const onPrimaryBubble = variant === MESSAGE_VARIANTS.AGENT;
-  const bubbleClass = tailwind.isDark
-    ? variant === MESSAGE_VARIANTS.EMAIL
-      ? isRight
-        ? 'bg-blue-100'
-        : 'bg-gray-100'
-      : darkVariantBaseMap[variant]
-    : variantBaseMap[variant];
+  const onPrimaryBubble = !bare && variant === MESSAGE_VARIANTS.AGENT;
+  const textVariant = bare ? MESSAGE_VARIANTS.USER : variant;
+  const bubbleClass = bare
+    ? ''
+    : tailwind.isDark
+      ? variant === MESSAGE_VARIANTS.EMAIL
+        ? isRight
+          ? 'bg-blue-100'
+          : 'bg-gray-100'
+        : darkVariantBaseMap[variant]
+      : variantBaseMap[variant];
   const showNameAbove =
     IOS_DESIGN &&
     !item.sameSenderAsAbove &&
@@ -215,7 +226,7 @@ const MessageWrapper = ({
     ((orientation === ORIENTATION.LEFT && shouldShowAvatar) ||
       (orientation === ORIENTATION.RIGHT && !isOwnMessage));
   const shouldShowSenderName = !IOS_DESIGN && hasAvatar && !!avatarInfo.name;
-  const shouldShowTail = hasAvatar && !isRight && variant !== MESSAGE_VARIANTS.UNSUPPORTED;
+  const shouldShowTail = !bare && hasAvatar && !isRight && variant !== MESSAGE_VARIANTS.UNSUPPORTED;
 
   return (
     <Animated.View
@@ -243,6 +254,7 @@ const MessageWrapper = ({
           {capitalizeWords(firstName(avatarInfo.name))}
         </Text>
       ) : null}
+      {header}
       <View style={tailwind.style('flex flex-row')}>
         {hasAvatar && !isRight ? (
           <View style={tailwind.style('flex items-end justify-end mr-2')}>
@@ -297,7 +309,7 @@ const MessageWrapper = ({
                       numberOfLines={1}
                       style={tailwind.style(
                         'flex-shrink text-xs font-inter-420-20 tracking-[0.32px] pr-10 opacity-85',
-                        variantTextMap[variant],
+                        variantTextMap[textVariant],
                       )}>
                       {capitalizeWords(firstName(avatarInfo.name))}
                     </Text>
@@ -306,7 +318,7 @@ const MessageWrapper = ({
                     <Text
                       style={tailwind.style(
                         'text-xs font-inter-420-20 tracking-[0.32px] pr-1',
-                        variantTextMap[variant],
+                        variantTextMap[textVariant],
                         orientation === ORIENTATION.LEFT ? 'opacity-85' : '',
                       )}>
                       {unixTimestampToReadableTime(item.createdAt)}
@@ -600,10 +612,15 @@ export const MessageComponent = (props: MessageComponentProps) => {
     const attachments = item.attachments;
     const isReplyMessage = item.contentAttributes?.inReplyTo;
     const isUnsupported = item.contentAttributes?.isUnsupported;
+    // SmartBiz: LINE stickers and group banner (mobile-chat-parity.md §3.4.3-4).
+    const stickerUrl = stickerUrlOf(item);
+    const lineChat = lineChatOf(item);
     let messageContent;
 
     if (isUnsupported) {
       messageContent = <UnsupportedBubble />;
+    } else if (stickerUrl) {
+      messageContent = <StickerBubble item={item} url={stickerUrl} variant={variant()} />;
     } else if (contentType === CONTENT_TYPES.VOICE_CALL) {
       messageContent = <CallBubble item={item} variant={variant()} />;
     } else if (contentType === CONTENT_TYPES.CARDS && !isReplyMessage) {
@@ -641,7 +658,9 @@ export const MessageComponent = (props: MessageComponentProps) => {
         channel={channel}
         isTargetMessage={isTargetMessage}
         onRetry={handleRetryMessage}
-        canSendPublicReply={canSendPublicReply}>
+        canSendPublicReply={canSendPublicReply}
+        bare={!!stickerUrl}
+        header={lineChat ? <LineChatBanner chat={lineChat} /> : null}>
         {messageContent}
       </MessageWrapper>
     );

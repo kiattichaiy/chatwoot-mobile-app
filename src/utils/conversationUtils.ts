@@ -9,12 +9,19 @@ import { formatDate } from '@/utils/dateTimeUtils';
 const filterByStatus = (chatStatus: string, filterStatus: string) =>
   filterStatus === 'all' ? true : chatStatus === filterStatus;
 
-export const shouldApplyFilters = (conversation: Conversation, filters: FilterState) => {
+// SmartBiz: allowedInboxIds = the inboxes of the chosen channel chip (src/utils/channelFilter.ts).
+export const shouldApplyFilters = (
+  conversation: Conversation,
+  filters: FilterState,
+  allowedInboxIds: number[] | null = null,
+) => {
   const { inbox_id: inboxId, status } = filters;
   const { status: chatStatus, inboxId: chatInboxId } = conversation;
   let shouldFilter = filterByStatus(chatStatus, status);
   const hasInboxFilter = inboxId && inboxId !== '0';
-  if (hasInboxFilter) {
+  if (allowedInboxIds) {
+    shouldFilter = shouldFilter && allowedInboxIds.includes(chatInboxId);
+  } else if (hasInboxFilter) {
     const filterByInbox = Number(inboxId) === chatInboxId;
     shouldFilter = shouldFilter && filterByInbox;
   }

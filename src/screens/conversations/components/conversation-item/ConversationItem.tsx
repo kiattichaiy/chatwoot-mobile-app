@@ -7,6 +7,7 @@ import { NativeView } from '@/components-next/native-components';
 import {
   Agent,
   AvailabilityStatus,
+  Conversation,
   ConversationAdditionalAttributes,
   ConversationPriority,
   Label,
@@ -60,6 +61,10 @@ export type ConversationItemProps = {
   allLabels: Label[];
 
   typingText?: string;
+
+  // SmartBiz: pinned chats.
+  teamPin?: Conversation['teamPin'];
+  myPin?: Conversation['myPin'];
 };
 
 export const ConversationItem = memo(
@@ -86,6 +91,8 @@ export const ConversationItem = memo(
     additionalAttributes,
     allLabels,
     typingText,
+    teamPin,
+    myPin,
   }: ConversationItemProps) => {
     const tailwind = useTailwind();
     const iosList = useIOSListText();
@@ -121,6 +128,8 @@ export const ConversationItem = memo(
             currentState,
             allLabels,
             typingText,
+            teamPin,
+            myPin,
           }}
         />
       </NativeView>

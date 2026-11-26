@@ -40,6 +40,8 @@ export interface ConversationPayload {
   assigneeType: AssigneeTypes;
   sortBy: SortTypes;
   inboxId?: number;
+  // SmartBiz: the inboxes of a channel chip (src/utils/channelFilter.ts); wins over inboxId.
+  inboxIds?: number[] | null;
 }
 
 export interface ToggleConversationStatusPayload {
@@ -101,10 +103,13 @@ export interface SendMessagePayload {
   sender: {
     id: number;
     thumbnail?: string;
+    name?: string;
   };
   file?: AttachmentFile;
   contentAttributes?: {
-    inReplyTo: number;
+    inReplyTo?: number;
+    // SmartBiz: LINE sticker (line-stickers.md); sent as is.
+    line_sticker?: { package_id: string; sticker_id: string };
   };
   templateParams?: TemplateSendParams;
   ccEmails?: string;
@@ -269,3 +274,9 @@ export interface TranslateMessagePayload {
 export interface TranslateMessageAPIResponse {
   content: string;
 }
+
+// SmartBiz: reply of POST/DELETE conversations/:id/ai_mode (ai-staff-takeover.md §4).
+export type AiModeReply = Pick<
+  Conversation,
+  'aiMode' | 'aiStaffTimeout' | 'aiAvailable' | 'status'
+>;

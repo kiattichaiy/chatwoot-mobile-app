@@ -1,5 +1,5 @@
 import { useTailwind } from '@/theme/useTailwind';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, RefreshControl, StatusBar } from 'react-native';
 import Animated, { SharedValue } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -46,7 +46,13 @@ import {
   selectIsAllConversationsFetched,
   getFilteredConversations,
 } from '@/store/conversation/conversationSelectors';
-import { selectFilters, FilterState } from '@/store/conversation/conversationFilterSlice';
+import {
+  selectFilters,
+  FilterState,
+  replaceFilters,
+} from '@/store/conversation/conversationFilterSlice';
+import { selectAllInboxes } from '@/store/inbox/inboxSelectors';
+import { inboxIdsForFilter, normalizeChannelFilters } from '@/utils/channelFilter';
 import { ConversationPayload } from '@/store/conversation/conversationTypes';
 import { clearAllConversations } from '@/store/conversation/conversationSlice';
 import { selectUserId, selectCurrentUserAccountId } from '@/store/auth/authSelectors';
@@ -130,12 +136,26 @@ const ConversationList = ({
     AsyncStorage.removeItem(LAST_ACTIVE_TIMESTAMP_KEY);
   }, []);
 
+  // SmartBiz: channel chips (custom/docs/specs/mobile-chat-parity.md §3.1). The channel's inbox ids
+  // come from the inboxes, which may load after the filters; the list waits for them.
+  const inboxes = useAppSelector(selectAllInboxes);
+  const inboxesRef = useRef(inboxes);
+  inboxesRef.current = inboxes;
+  const channelInboxKey = useMemo(
+    () => inboxIdsForFilter(filters, inboxes)?.join(',') ?? '',
+    [filters, inboxes],
+  );
+  useEffect(() => {
+    const normalized = normalizeChannelFilters(filters, inboxes);
+    if (normalized !== filters) dispatch(replaceFilters(normalized));
+  }, [dispatch, filters, inboxes]);
+
   // Fetch on mount and whenever the account or filters change (single effect so a
   // switch that also resets filters doesn't fire two fetches).
   useEffect(() => {
     clearAndFetchConversations(filters);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [accountId, filters]);
+  }, [accountId, filters, channelInboxKey]);
 
   const clearAndFetchConversations = useCallback(async (filters: FilterState) => {
     setPageNumber(1);
@@ -200,12 +220,16 @@ const ConversationList = ({
 
   const fetchConversations = useCallback(
     async (filters: FilterState, page: number = 1) => {
+      // SmartBiz: a channel chip asks for all of its inboxes; none loaded yet = wait for them.
+      const inboxIds = inboxIdsForFilter(filters, inboxesRef.current);
+      if (inboxIds && !inboxIds.length) return;
       const conversationFilters = {
         status: filters.status,
         assigneeType: filters.assignee_type,
         page: page,
         sortBy: filters.sort_by,
         inboxId: parseInt(filters.inbox_id),
+        inboxIds,
       } as ConversationPayload;
 
       dispatch(conversationActions.fetchConversations(conversationFilters));

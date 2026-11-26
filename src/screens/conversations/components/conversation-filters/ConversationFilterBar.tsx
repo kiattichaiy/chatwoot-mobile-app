@@ -6,6 +6,8 @@ import { selectFilters } from '@/store/conversation/conversationFilterSlice';
 import { BaseFilterOption, FilterBar } from '@/components-next';
 import { AssigneeOptions, StatusOptions, SortOptions } from '@/types/common/ConversationStatus';
 import i18n from '@/i18n';
+import { inboxesOfChannel } from '@/utils/channelFilter';
+import { channelLabel } from './ChannelChips';
 
 export const ConversationFilterOptions: BaseFilterOption[] = [
   {
@@ -30,11 +32,17 @@ export const ConversationFilterBar = () => {
   const inboxes = useAppSelector(selectAllInboxes);
   const selectedFilters = useAppSelector(selectFilters);
 
+  // SmartBiz: the inbox filter offers only the chosen channel's inboxes (src/utils/channelFilter.ts).
+  const channel = selectedFilters.channel || 'all';
+  const allInboxesLabel =
+    channel === 'all'
+      ? i18n.t('FILTER.ALL_INBOXES')
+      : i18n.t('FILTER.ALL_IN_CHANNEL', { channel: channelLabel(channel) });
   const getInboxOptions = (inboxes: { id: number; name: string }[]) => {
     const options: Record<string, string> = {
-      '0': i18n.t('FILTER.ALL_INBOXES'),
+      '0': allInboxesLabel,
     };
-    inboxes.forEach(inbox => {
+    inboxesOfChannel(inboxes as Parameters<typeof inboxesOfChannel>[0], channel).forEach(inbox => {
       options[inbox.id] = inbox.name;
     });
     return options;
@@ -45,7 +53,7 @@ export const ConversationFilterBar = () => {
     {
       type: 'inbox_id' as const,
       options: getInboxOptions(inboxes),
-      defaultFilter: i18n.t('FILTER.ALL_INBOXES'),
+      defaultFilter: allInboxesLabel,
     },
   ];
 

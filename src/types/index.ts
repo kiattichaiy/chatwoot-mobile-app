@@ -51,7 +51,13 @@ export interface AttributeListType {
  * The types of Filter for Conversation List
  */
 
-export type ConversationFilterOptions = 'assignee_type' | 'status' | 'sort_by' | 'inbox_id';
+// SmartBiz: 'channel' groups inboxes by channel (src/utils/channelFilter.ts).
+export type ConversationFilterOptions =
+  | 'assignee_type'
+  | 'status'
+  | 'sort_by'
+  | 'inbox_id'
+  | 'channel';
 
 // Defining the specific options for each filter type
 export type AssigneeFilterOptions = Record<AssigneeTypes, string>;

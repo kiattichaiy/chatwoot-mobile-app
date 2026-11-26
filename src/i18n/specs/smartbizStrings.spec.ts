@@ -16,6 +16,7 @@ describe('SmartBiz strings', () => {
   it('shows the real attachment size limit instead of a fixed number', () => {
     expect(en.CONVERSATION.FILE_SIZE_LIMIT).toContain('%{size}');
     expect(th.CONVERSATION.FILE_SIZE_LIMIT).toContain('%{size}');
-    expect(MAXIMUM_FILE_UPLOAD_SIZE).toBe(20);
+    // SmartBiz: the installation limit (mobile-chat-parity.md §3.6).
+    expect(MAXIMUM_FILE_UPLOAD_SIZE).toBe(95);
   });
 });

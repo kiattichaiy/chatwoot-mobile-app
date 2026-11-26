@@ -3,3 +3,4 @@ export * from './ConversationSettingsPanel';
 export * from './ConversationLabelActions';
 export * from './AddParticipantList';
 export * from './UpdateParticipant';
+export * from './ConversationPinActions';

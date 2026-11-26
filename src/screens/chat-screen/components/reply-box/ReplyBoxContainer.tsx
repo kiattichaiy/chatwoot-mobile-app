@@ -62,6 +62,7 @@ import { SendMessageButton } from './buttons/SendMessageButton';
 import { MessageTextInput } from './MessageTextInput';
 import { QuoteReply } from './QuoteReply';
 import { ReplyWarning } from './ReplyWarning';
+import { AiModeBar } from './AiModeBar';
 import { CannedResponses } from './CannedResponses';
 import { AttachedMedia } from '../message-components/AttachedMedia';
 import { CommandOptionsMenu } from '../message-components/CommandOptionsMenu';
@@ -689,6 +690,7 @@ const BottomSheetContent = () => {
           <ReplyWarning inbox={inbox} conversation={conversation} />
         </Animated.View>
       )}
+      {conversation && <AiModeBar conversation={conversation} />}
       {shouldShowCannedResponses && (
         <CannedResponses searchKey={messageContent} onSelect={onSelectCannedResponse} />
       )}
