@@ -15,7 +15,8 @@ import Animated, { SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import type { AppDispatch } from '@/store';
-import { updateAttachments } from '@/store/conversation/sendMessageSlice';
+import { selectIsPrivateMessage, updateAttachments } from '@/store/conversation/sendMessageSlice';
+import { lineStickersAvailable } from '@/utils/line/lineStickers';
 import { useChatWindowContext, useRefsContext } from '@/context';
 import {
   AttachFileIcon,
@@ -25,6 +26,7 @@ import {
   PhotosIcon,
   QrCodeIcon,
   ShoppingBagIcon,
+  StickerIcon,
   WhatsAppMonochromeIcon,
 } from '@/svg-icons';
 import { isAWhatsAppChannel, useHaptic, useScaleAnimation } from '@/utils';
@@ -213,6 +215,14 @@ const ORDERS_MENU_OPTION = {
   handlePress: () => {},
 };
 
+// SmartBiz: LINE stickers (mobile-chat-parity.md §3.4.2).
+const LINE_STICKERS_MENU_OPTION = {
+  id: 'line_stickers',
+  icon: <StickerIcon />,
+  titleKey: 'CONVERSATION.LINE.STICKERS',
+  handlePress: () => {},
+};
+
 const TEMPLATES_MENU_OPTION = {
   id: 'whatsapp_templates',
   icon: <WhatsAppMonochromeIcon />,
@@ -246,6 +256,7 @@ const MenuOption = (props: MenuOptionProps) => {
     paymentRequestSheetRef,
     productPickerSheetRef,
     ordersSheetRef,
+    lineStickerSheetRef,
   } = useRefsContext();
   const splitView = useSplitView();
 
@@ -270,6 +281,9 @@ const MenuOption = (props: MenuOptionProps) => {
     }
     if (menuOption.id === 'orders') {
       ordersSheetRef.current?.present();
+    }
+    if (menuOption.id === 'line_stickers') {
+      lineStickerSheetRef.current?.present();
     }
   };
 
@@ -303,14 +317,16 @@ export const CommandOptionsMenu = () => {
 
   const isPaymentAvailable = usePromptPayAvailable(conversationId);
   const isCatalogAvailable = useCatalogAvailable();
+  const isPrivate = useAppSelector(selectIsPrivateMessage);
 
   const menuOptions = useMemo(() => {
     const options = [...ADD_MENU_OPTIONS];
     if (inbox && isAWhatsAppChannel(inbox)) options.push(TEMPLATES_MENU_OPTION);
+    if (lineStickersAvailable(inbox, isPrivate)) options.push(LINE_STICKERS_MENU_OPTION);
     if (isCatalogAvailable) options.push(CATALOG_MENU_OPTION, ORDERS_MENU_OPTION);
     if (isPaymentAvailable) options.push(PAYMENT_MENU_OPTION);
     return options;
-  }, [inbox, isPaymentAvailable, isCatalogAvailable]);
+  }, [inbox, isPaymentAvailable, isCatalogAvailable, isPrivate]);
 
   const perItemHeight = isAndroid ? 53 : 44;
   const containerHeight = perItemHeight * menuOptions.length + (bottom === 0 ? 16 : bottom);

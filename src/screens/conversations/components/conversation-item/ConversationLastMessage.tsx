@@ -121,7 +121,8 @@ const MessageContent = ({
             iosText && IOS_LIST_TEXT.body,
           )}>
           <MessageType message={message} style={tailwind.style('ml-1', iosText && 'pr-1')} />
-          {i18n.t(`CONVERSATION.ATTACHMENTS.image.CONTENT`)}
+          {/* SmartBiz: LINE stickers read as stickers (mobile-chat-parity.md §3.4.3). */}
+          {i18n.t('CONVERSATION.LINE.STICKER')}
         </Text>
       </NativeView>
     );

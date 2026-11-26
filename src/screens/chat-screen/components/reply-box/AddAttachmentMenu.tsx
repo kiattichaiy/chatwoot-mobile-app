@@ -21,12 +21,18 @@ import {
 import { renderItem, type MenuItemSpec } from './replyMenuItem';
 import { usePromptPayAvailable } from '../payments/usePromptPayAvailable';
 import { useCatalogAvailable } from '../catalog/useCatalogAvailable';
+import { selectIsPrivateMessage } from '@/store/conversation/sendMessageSlice';
+import { lineStickersAvailable } from '@/utils/line/lineStickers';
 
 export const AddAttachmentMenu = ({ children }: PropsWithChildren) => {
   const dispatch = useAppDispatch();
   const haptic = useHaptic();
-  const { whatsAppTemplatesSheetRef, paymentRequestSheetRef, productPickerSheetRef } =
-    useRefsContext();
+  const {
+    whatsAppTemplatesSheetRef,
+    paymentRequestSheetRef,
+    productPickerSheetRef,
+    lineStickerSheetRef,
+  } = useRefsContext();
   const splitView = useSplitView();
   const navigation = useNavigation<NativeStackNavigationProp<TabBarExcludedScreenParamList>>();
   const { conversationId } = useChatWindowContext();
@@ -35,6 +41,7 @@ export const AddAttachmentMenu = ({ children }: PropsWithChildren) => {
   const inbox = useAppSelector(state => (inboxId ? selectInboxById(state, inboxId) : undefined));
   const isPaymentAvailable = usePromptPayAvailable(conversationId);
   const isCatalogAvailable = useCatalogAvailable();
+  const isPrivate = useAppSelector(selectIsPrivateMessage);
 
   const items: MenuItemSpec[] = [
     {
@@ -73,6 +80,15 @@ export const AddAttachmentMenu = ({ children }: PropsWithChildren) => {
       title: i18n.t('CONVERSATION_ATTACHMENT.OPTIONS.WHATSAPP_TEMPLATES'),
       icon: 'doc.text',
       onSelect: () => whatsAppTemplatesSheetRef.current?.present(),
+    });
+  }
+  // SmartBiz: LINE stickers (mobile-chat-parity.md §3.4.2).
+  if (lineStickersAvailable(inbox, isPrivate)) {
+    tools.push({
+      key: 'line_stickers',
+      title: i18n.t('CONVERSATION.LINE.STICKERS'),
+      icon: 'face.smiling',
+      onSelect: () => lineStickerSheetRef.current?.present(),
     });
   }
   // SmartBiz: product cards / order summary (shown when the account has the catalog on).

@@ -39,6 +39,7 @@ import { WhatsAppTemplatesList } from './components/whatsapp-templates';
 import { PaymentRequestSheet } from './components/payments/PaymentRequestSheet';
 import { ProductPickerSheet } from './components/catalog/ProductPickerSheet';
 import { OrdersSheet } from './components/orders/OrdersSheet';
+import { LineStickerSheet } from './components/line/LineStickerSheet';
 import { macroActions } from '@/store/macro/macroActions';
 import { useIsInDetailPane, useSplitView } from '@/navigation/split/SplitViewContext';
 import { IOS_DESIGN, useIsSplitLayout, useSideTabBarLayout } from '@/utils';
@@ -58,6 +59,7 @@ export const ChatWindow = (props: ChatScreenProps) => {
       <PaymentRequestSheet conversationId={props.route.params.conversationId} />
       <ProductPickerSheet conversationId={props.route.params.conversationId} />
       <OrdersSheet conversationId={props.route.params.conversationId} />
+      <LineStickerSheet conversationId={props.route.params.conversationId} />
     </Animated.View>
   );
 };

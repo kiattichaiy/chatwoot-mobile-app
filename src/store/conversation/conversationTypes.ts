@@ -103,10 +103,13 @@ export interface SendMessagePayload {
   sender: {
     id: number;
     thumbnail?: string;
+    name?: string;
   };
   file?: AttachmentFile;
   contentAttributes?: {
-    inReplyTo: number;
+    inReplyTo?: number;
+    // SmartBiz: LINE sticker (line-stickers.md); sent as is.
+    line_sticker?: { package_id: string; sticker_id: string };
   };
   templateParams?: TemplateSendParams;
   ccEmails?: string;

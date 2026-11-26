@@ -96,6 +96,13 @@
       "LET_AI": "Let AI answer",
       "ERROR": "Could not change who answers this chat"
     },
+    "LINE": {
+      "STICKERS": "LINE stickers",
+      "SEND_STICKER": "Send sticker",
+      "STICKER": "Sticker",
+      "GROUP_BANNER": "Written in a LINE group · your answer goes to the customer's private chat",
+      "ROOM_BANNER": "Written in a LINE multi-person chat · your answer goes to the customer's private chat"
+    },
     "PINS": {
       "TITLE": "Pin",
       "ME": "Pin for me",
