@@ -40,6 +40,8 @@ export interface ConversationPayload {
   assigneeType: AssigneeTypes;
   sortBy: SortTypes;
   inboxId?: number;
+  // SmartBiz: the inboxes of a channel chip (src/utils/channelFilter.ts); wins over inboxId.
+  inboxIds?: number[] | null;
 }
 
 export interface ToggleConversationStatusPayload {

@@ -413,7 +413,22 @@
     "BOT": "Bot",
     "SUBMIT": "Submit",
     "PENDING": "Pending",
-    "SNOOZED": "Snoozed"
+    "SNOOZED": "Snoozed",
+    "CHANNELS": {
+      "ALL": "All",
+      "LINE": "LINE",
+      "FACEBOOK": "Facebook",
+      "INSTAGRAM": "Instagram",
+      "WHATSAPP": "WhatsApp",
+      "TIKTOK": "TikTok",
+      "TELEGRAM": "Telegram",
+      "WEB": "Website",
+      "EMAIL": "Email",
+      "SMS": "SMS",
+      "API": "API",
+      "OTHER": "Other"
+    },
+    "ALL_IN_CHANNEL": "All %{channel} inboxes"
   },
   "SETTINGS": {
     "HEADER_TITLE": "Settings",

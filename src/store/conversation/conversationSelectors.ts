@@ -6,6 +6,13 @@ import { CONVERSATION_PRIORITY_ORDER } from '@/constants';
 import { shouldApplyFilters } from '@/utils/conversationUtils';
 import type { Conversation } from '@/types';
 import { MESSAGE_TYPES } from '@/constants';
+import { inboxAdapter } from '@/store/inbox/inboxSlice';
+import { inboxIdsForFilter } from '@/utils/channelFilter';
+
+// SmartBiz: inboxes for the channel filter; a state without inboxes (tests, first launch) has none.
+const inboxSelectors = inboxAdapter.getSelectors();
+const selectInboxList = (state: RootState) =>
+  state.inboxes ? inboxSelectors.selectAll(state.inboxes) : [];
 
 export const selectConversationsState = (state: RootState) => state.conversations;
 
@@ -55,9 +62,11 @@ export const getFilteredConversations = createDraftSafeSelector(
     selectAllConversations,
     (_, filters: FilterState) => filters,
     (_, __, userId: number | undefined) => userId,
+    selectInboxList,
   ],
-  (conversations, filters, userId) => {
+  (conversations, filters, userId, inboxes) => {
     const { assignee_type: assigneeType, sort_by: sortBy } = filters;
+    const allowedInboxIds = inboxIdsForFilter(filters, inboxes);
     let sortType = filters.sort_by; // Create mutable variable
 
     type SortComparator = {
@@ -96,7 +105,7 @@ export const getFilteredConversations = createDraftSafeSelector(
       return sortedConversations.filter(conversation => {
         const assignee = conversation.meta?.assignee;
 
-        const shouldFilter = shouldApplyFilters(conversation, filters);
+        const shouldFilter = shouldApplyFilters(conversation, filters, allowedInboxIds);
         const isAssignedToMe = assignee && assignee.id === userId;
         const isChatMine = isAssignedToMe && shouldFilter;
         return isChatMine;
@@ -105,13 +114,13 @@ export const getFilteredConversations = createDraftSafeSelector(
     if (assigneeType === 'unassigned') {
       return sortedConversations.filter(conversation => {
         const isUnAssigned = !conversation.meta?.assignee;
-        const shouldFilter = shouldApplyFilters(conversation, filters);
+        const shouldFilter = shouldApplyFilters(conversation, filters, allowedInboxIds);
         return isUnAssigned && shouldFilter;
       });
     }
 
     return sortedConversations.filter(conversation => {
-      const shouldFilter = shouldApplyFilters(conversation, filters);
+      const shouldFilter = shouldApplyFilters(conversation, filters, allowedInboxIds);
       return shouldFilter;
     });
   },

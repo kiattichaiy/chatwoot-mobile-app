@@ -44,10 +44,11 @@ import type { AxiosRequestConfig } from 'axios';
 
 export class ConversationService {
   static async getConversations(payload: ConversationPayload): Promise<ConversationListResponse> {
-    const { status, assigneeType, page, sortBy, inboxId = 0 } = payload;
+    const { status, assigneeType, page, sortBy, inboxId = 0, inboxIds } = payload;
 
     const params = {
-      inbox_id: inboxId || null,
+      // SmartBiz: several inboxes go as inbox_id[] (ConversationFinder uses where(id: …)).
+      inbox_id: inboxIds?.length ? inboxIds : inboxId || null,
       assignee_type: assigneeType,
       status: status,
       page: page,

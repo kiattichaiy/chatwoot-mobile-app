@@ -51,6 +51,21 @@ describe('ConversationService', () => {
     });
   });
 
+  // SmartBiz: a channel chip asks for all of its inboxes (custom/docs/specs/mobile-chat-parity.md §3.1).
+  it('asks for several inboxes at once', async () => {
+    (apiService.get as jest.Mock).mockResolvedValueOnce({ data: conversationListResponse });
+
+    await ConversationService.getConversations({
+      status: 'open',
+      assigneeType: 'all',
+      page: 1,
+      sortBy: 'latest',
+      inboxIds: [1, 3],
+    });
+
+    expect((apiService.get as jest.Mock).mock.calls.at(-1)[1].params.inbox_id).toEqual([1, 3]);
+  });
+
   it('should fetch conversation', async () => {
     (apiService.get as jest.Mock).mockResolvedValueOnce({
       data: conversation,

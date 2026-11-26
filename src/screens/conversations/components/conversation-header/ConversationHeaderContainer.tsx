@@ -6,35 +6,20 @@ import { useConversationListStateContext } from '@/context';
 import { IOS_DESIGN, useHaptic, useIsSplitLayout, useSideTabBarLayout } from '@/utils';
 import { getFilteredConversations } from '@/store/conversation/conversationSelectors';
 import { selectUserId } from '@/store/auth/authSelectors';
-import {
-  resetFilters,
-  selectFilters,
-  defaultFilterState,
-  FilterState,
-} from '@/store/conversation/conversationFilterSlice';
+import { resetFilters, selectFilters } from '@/store/conversation/conversationFilterSlice';
+import { filtersAppliedCount } from '@/utils/channelFilter';
 import {
   clearSelection,
   selectAll,
   selectSelectedConversations,
 } from '@/store/conversation/conversationSelectedSlice';
 import { selectCurrentState, setCurrentState } from '@/store/conversation/conversationHeaderSlice';
-import { ConversationFilterBar } from '../conversation-filters';
+import { ChannelChips, ConversationFilterBar } from '../conversation-filters';
 import { ConversationHeaderPresenter } from './ConversationHeaderPresenter';
 
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
 import { StackActions } from '@react-navigation/native';
-
-const getFiltersAppliedCount = (defaultState: FilterState, updatedState: FilterState): number => {
-  let count = 0;
-  for (const objKey in defaultState) {
-    const key = objKey as keyof FilterState;
-    if (defaultState[key] !== updatedState[key]) {
-      count++;
-    }
-  }
-  return count;
-};
 
 export const ConversationHeader = () => {
   const tailwind = useTailwind();
@@ -93,10 +78,7 @@ export const ConversationHeader = () => {
     }
   };
 
-  const filtersAppliedCount = useMemo(
-    () => getFiltersAppliedCount(defaultFilterState, filters),
-    [filters],
-  );
+  const appliedCount = useMemo(() => filtersAppliedCount(filters), [filters]);
 
   const handleClearFilter = () => {
     hapticSuccess?.();
@@ -115,12 +97,14 @@ export const ConversationHeader = () => {
         currentState={currentState}
         isSelectedAll={isSelectedAll}
         selectedCount={selectedConversations.length}
-        filtersAppliedCount={filtersAppliedCount}
+        filtersAppliedCount={appliedCount}
         onLeftIconPress={handleLeftIconPress}
         onRightIconPress={handleRightIconPress}
         onClearFilter={handleClearFilter}
       />
       {currentState === 'Filter' ? <ConversationFilterBar /> : null}
+      {/* SmartBiz: channel chips (custom/docs/specs/mobile-chat-parity.md §3.1). */}
+      {currentState !== 'Select' ? <ChannelChips /> : null}
     </Animated.View>
   );
 };

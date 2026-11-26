@@ -11,6 +11,8 @@ export const defaultFilterState: FilterState = {
   status: 'open',
   sort_by: 'latest',
   inbox_id: '0',
+  // SmartBiz: channel chips (src/utils/channelFilter.ts); filters saved by 1.10.0 have none.
+  channel: 'all',
 };
 
 interface ConversationFilterState {
@@ -32,13 +34,17 @@ const conversationFilterSlice = createSlice({
       const { key, value } = action.payload;
       state.filters[key] = value;
     },
+    // SmartBiz: a channel chip sets the channel and drops a stray inbox in one step.
+    replaceFilters: (state, action: PayloadAction<FilterState>) => {
+      state.filters = action.payload;
+    },
     resetFilters: state => {
       state.filters = defaultFilterState;
     },
   },
 });
 
-export const { setFilters, resetFilters } = conversationFilterSlice.actions;
+export const { setFilters, resetFilters, replaceFilters } = conversationFilterSlice.actions;
 
 export const selectFilters = (state: RootState) => state.conversationFilter.filters;
 

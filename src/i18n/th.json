@@ -413,7 +413,22 @@
     "BOT": "บอท",
     "SUBMIT": "ยืนยัน",
     "PENDING": "รอดำเนินการ",
-    "SNOOZED": "เลื่อนเวลา"
+    "SNOOZED": "เลื่อนเวลา",
+    "CHANNELS": {
+      "ALL": "ทั้งหมด",
+      "LINE": "LINE",
+      "FACEBOOK": "Facebook",
+      "INSTAGRAM": "Instagram",
+      "WHATSAPP": "WhatsApp",
+      "TIKTOK": "TikTok",
+      "TELEGRAM": "Telegram",
+      "WEB": "เว็บไซต์",
+      "EMAIL": "อีเมล",
+      "SMS": "SMS",
+      "API": "API",
+      "OTHER": "อื่น ๆ"
+    },
+    "ALL_IN_CHANNEL": "ทุกกล่องของ %{channel}"
   },
   "SETTINGS": {
     "HEADER_TITLE": "ตั้งค่า",

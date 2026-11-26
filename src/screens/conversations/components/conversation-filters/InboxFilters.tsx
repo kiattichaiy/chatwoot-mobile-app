@@ -13,6 +13,8 @@ import { selectAllInboxes } from '@/store/inbox/inboxSelectors';
 import { getChannelIcon } from '@/utils';
 import { Channel } from '@/types';
 import i18n from '@/i18n';
+import { inboxesOfChannel } from '@/utils/channelFilter';
+import { channelLabel } from './ChannelChips';
 
 type InboxCellProps = {
   value: { id: number; name: string; channelType: Channel; medium: string };
@@ -65,11 +67,18 @@ const InboxCell = (props: InboxCellProps) => {
 
 export const InboxFilters = () => {
   const tailwind = useTailwind();
-  const inboxes = useAppSelector(selectAllInboxes);
+  const allInboxes = useAppSelector(selectAllInboxes);
+  const filters = useAppSelector(selectFilters);
+  // SmartBiz: with a channel chip chosen, only that channel's inboxes (src/utils/channelFilter.ts).
+  const channel = filters.channel || 'all';
+  const inboxes = inboxesOfChannel(allInboxes, channel);
   const inboxList = [
     {
       id: 0,
-      name: i18n.t('FILTER.ALL_INBOXES'),
+      name:
+        channel === 'all'
+          ? i18n.t('FILTER.ALL_INBOXES')
+          : i18n.t('FILTER.ALL_IN_CHANNEL', { channel: channelLabel(channel) }),
       channelType: 'Channel::All' as Channel,
       avatarUrl: '',
       channelId: 0,

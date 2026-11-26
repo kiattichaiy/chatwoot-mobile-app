@@ -1,6 +1,7 @@
 import conversationFilterReducer, {
   setFilters,
   resetFilters,
+  replaceFilters,
   selectFilters,
   defaultFilterState,
 } from '../conversationFilterSlice';
@@ -28,6 +29,16 @@ describe('conversationFilter reducer', () => {
       expect(nextState.filters.assignee_type).toBe(defaultFilterState.assignee_type);
       expect(nextState.filters.sort_by).toBe(defaultFilterState.sort_by);
       expect(nextState.filters.inbox_id).toBe(defaultFilterState.inbox_id);
+    });
+  });
+
+  // SmartBiz: a channel chip changes the channel and drops a stray inbox in one step (one fetch).
+  describe('replaceFilters', () => {
+    it('replaces all filters at once', () => {
+      const next = { ...defaultFilterState, channel: 'line', inbox_id: '0' };
+      expect(
+        conversationFilterReducer({ filters: defaultFilterState }, replaceFilters(next)).filters,
+      ).toEqual(next);
     });
   });
 
