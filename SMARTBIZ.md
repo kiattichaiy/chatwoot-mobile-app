@@ -42,6 +42,22 @@ Kept on purpose (the server relies on them): the `X-Chatwoot-*` request headers 
 the client name `Chatwoot Mobile` in `src/services/APIService.ts`, the `@chatwoot/*`
 npm packages, and internal identifiers such as `getChatwootVersion`.
 
+### Chat like the web (1.11.0)
+
+Spec: `custom/docs/specs/mobile-chat-parity.md` in the smartbiz repo. Each item hides itself on servers
+without the matching fields.
+
+| Area | Change | Files |
+| --- | --- | --- |
+| Channel filter | Chips under the conversation list header (ทั้งหมด, LINE, Facebook, …); the list asks for all inboxes of the channel (`inbox_id[]`); the inbox filter offers only that channel's inboxes; kept between launches | `utils/channelFilter.ts`, `conversations/.../ChannelChips.tsx`, `InboxFilters.tsx`, `ConversationFilterBar.tsx`, `ConversationHeaderContainer.tsx`, `ConversationScreen.tsx`, `conversationFilterSlice.ts`, `conversationSelectors.ts`, `conversationService.ts`, `conversationUtils.ts` |
+| Pinned chats | `pinned_first`, team then my pins on top after live re-sorts, 📌/📍 on rows, "ปักหมุด" switches on the actions screen, `conversation.pin_updated` live | `utils/pins.ts`, `conversationActions.ts`, `conversationSlice.ts`, `conversationSelectors.ts`, `actionCable.ts`, `conversation-item/PinMark.tsx`, `ConversationItem*.tsx`, `conversation-actions/components/ConversationPinActions.tsx`, `ConversationActions.tsx` |
+| AI / staff bar | Who answers the chat above the reply box, with "ดึงมาตอบเอง" / "ให้ AI ตอบ" | `reply-box/AiModeBar.tsx`, `ReplyBoxContainer.tsx`, `conversationActions.ts`, `conversationService.ts` |
+| LINE | Reply-to; "สติกเกอร์ LINE" sheet (copy of the web's sticker list); stickers shown as images and "สติกเกอร์" in the list and quotes; group / room banner | `utils/inboxUtils.ts`, `utils/line/*`, `chat-screen/components/line/*`, `AddAttachmentMenu.tsx`, `CommandOptionsMenu.tsx`, `message-item/Message.tsx` (bare bubble, banner), `ConversationLastMessage.tsx`, `QuoteReply.tsx`, `ReplyMessageBubble.tsx`, `RefsContext.tsx` |
+| Image readings | "✨ AI: …" under images, "ดูข้อความในรูป" toggle | `message-components/ImageReadings.tsx`, `MessageAttachments.tsx` |
+| Large files | 95 MB installation limit, web channel caps (`@chatwoot/utils`), Messenger files over 25 MB allowed | `constants/index.ts`, `utils/fileUploadLimits.ts`, `reply-box/useUploadLimit.ts`, `CommandOptionsMenu.tsx` |
+| Auto-translate | Customer messages sent to `auto_translate` when the account has it on; "กำลังแปล…" while waiting | `store/auto-translate/*`, `utils/autoTranslate.ts`, `TextBubble.tsx`, `ChatScreen.tsx`, `store/reducers.ts`, `store/index.ts` (not persisted) |
+| API client | `''` reads the account itself (`GET api/v1/accounts/:id`) | `services/accountUrl.ts`, `services/APIService.ts` |
+
 ## Configuration (`.env`)
 
 Copy `.env.example` to `.env`. SmartBiz-specific variables:
