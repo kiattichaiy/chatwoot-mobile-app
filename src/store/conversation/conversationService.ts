@@ -31,6 +31,7 @@ import type {
   TogglePriorityPayload,
   TranslateMessagePayload,
   TranslateMessageAPIResponse,
+  AiModeReply,
   RetryMessagePayload,
 } from './conversationTypes';
 
@@ -42,6 +43,8 @@ import {
 } from '@/utils/camelCaseKeys';
 import type { AxiosRequestConfig } from 'axios';
 import { pinsFromReply, type PinScope, type PinsBody, type PinsReply } from '@/utils/pins';
+import camelcaseKeys from 'camelcase-keys';
+import type { ConversationAiMode } from '@/types/Conversation';
 
 export class ConversationService {
   static async getConversations(payload: ConversationPayload): Promise<ConversationListResponse> {
@@ -142,6 +145,13 @@ export class ConversationService {
       params: { scope },
     });
     return pinsFromReply(response.data);
+  }
+  // SmartBiz: "ให้ AI ตอบ" (POST) / "ดึงมาตอบเอง" (DELETE), ai-staff-takeover.md §4.
+  static async setAiMode(conversationId: number, mode: ConversationAiMode): Promise<AiModeReply> {
+    const path = `conversations/${conversationId}/ai_mode`;
+    const response =
+      mode === 'ai' ? await apiService.post<object>(path) : await apiService.delete<object>(path);
+    return camelcaseKeys(response.data as Record<string, unknown>) as unknown as AiModeReply;
   }
 
   static async toggleConversationStatus({

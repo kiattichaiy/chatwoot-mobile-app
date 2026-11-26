@@ -91,6 +91,28 @@ describe('ConversationService', () => {
     });
   });
 
+  // SmartBiz: AI / staff mode (custom/docs/specs/mobile-chat-parity.md §3.3).
+  it('hands a conversation to the AI or takes it back', async () => {
+    const reply = { ai_mode: 'ai', ai_staff_timeout: 5, ai_available: true, status: 'pending' };
+    (apiService.post as jest.Mock).mockResolvedValueOnce({ data: reply });
+    (apiService.delete as jest.Mock).mockResolvedValueOnce({
+      data: { ...reply, ai_mode: 'staff', status: 'open' },
+    });
+
+    expect(await ConversationService.setAiMode(7, 'ai')).toEqual({
+      aiMode: 'ai',
+      aiStaffTimeout: 5,
+      aiAvailable: true,
+      status: 'pending',
+    });
+    expect(await ConversationService.setAiMode(7, 'staff')).toMatchObject({
+      aiMode: 'staff',
+      status: 'open',
+    });
+    expect(apiService.post).toHaveBeenCalledWith('conversations/7/ai_mode');
+    expect(apiService.delete).toHaveBeenCalledWith('conversations/7/ai_mode');
+  });
+
   it('should fetch conversation', async () => {
     (apiService.get as jest.Mock).mockResolvedValueOnce({
       data: conversation,

@@ -87,6 +87,15 @@
   },
   "CONVERSATION": {
     "SELECT_ACTION": "Select action",
+    "AI_MODE": {
+      "AI_ACTIVE": "AI is answering this chat",
+      "STAFF_ACTIVE": "Staff answering",
+      "TIMEOUT_HINT": "The AI answers if the customer waits more than %{minutes} min",
+      "UNAVAILABLE": "The AI cannot answer this chat right now (outside AI hours, customer blocked, or AI not set up)",
+      "TAKE_OVER": "Take over",
+      "LET_AI": "Let AI answer",
+      "ERROR": "Could not change who answers this chat"
+    },
     "PINS": {
       "TITLE": "Pin",
       "ME": "Pin for me",

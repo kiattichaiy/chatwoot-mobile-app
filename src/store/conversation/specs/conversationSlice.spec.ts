@@ -341,3 +341,27 @@ describe('setConversationPins', () => {
     expect(state.entities[9]?.myPin).toEqual({ pinnedAt: 4 });
   });
 });
+
+// SmartBiz: AI / staff mode (custom/docs/specs/mobile-chat-parity.md §3.3).
+describe('setAiMode', () => {
+  it('applies the mode and status the server answered with', () => {
+    let state = conversationReducer(
+      undefined,
+      addConversation({ ...conversation, id: 9, aiMode: 'ai', status: 'pending' }),
+    );
+    const update = {
+      conversationId: 9,
+      aiMode: 'staff' as const,
+      aiStaffTimeout: 5,
+      aiAvailable: true,
+      status: 'open' as const,
+    };
+
+    state = conversationReducer(
+      state,
+      conversationActions.setAiMode.fulfilled(update, 'req', { conversationId: 9, mode: 'staff' }),
+    );
+
+    expect(state.entities[9]).toMatchObject({ aiMode: 'staff', aiStaffTimeout: 5, status: 'open' });
+  });
+});

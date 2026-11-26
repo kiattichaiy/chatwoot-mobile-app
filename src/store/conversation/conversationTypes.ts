@@ -271,3 +271,9 @@ export interface TranslateMessagePayload {
 export interface TranslateMessageAPIResponse {
   content: string;
 }
+
+// SmartBiz: reply of POST/DELETE conversations/:id/ai_mode (ai-staff-takeover.md §4).
+export type AiModeReply = Pick<
+  Conversation,
+  'aiMode' | 'aiStaffTimeout' | 'aiAvailable' | 'status'
+>;

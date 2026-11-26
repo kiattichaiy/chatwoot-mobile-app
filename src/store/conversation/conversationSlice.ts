@@ -352,6 +352,11 @@ const conversationSlice = createSlice({
       .addCase(conversationActions.togglePin.fulfilled, (state, { payload }) => {
         applyPins(state, payload);
       })
+      .addCase(conversationActions.setAiMode.fulfilled, (state, { payload }) => {
+        const { conversationId, ...changes } = payload;
+        if (!state.entities[conversationId]) return;
+        conversationAdapter.updateOne(state, { id: conversationId, changes });
+      })
       .addCase(conversationActions.translateMessage.fulfilled, (state, action) => {
         const { conversationId, messageId, targetLanguage, content } = action.payload;
         if (!content) {

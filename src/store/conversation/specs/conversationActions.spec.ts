@@ -17,6 +17,7 @@ jest.mock('../conversationService', () => ({
     sendMessage: jest.fn(),
     pinConversation: jest.fn(),
     unpinConversation: jest.fn(),
+    setAiMode: jest.fn(),
   },
 }));
 
@@ -177,5 +178,32 @@ describe('togglePin', () => {
 
     expect(pinsSet(dispatch)).toEqual([]);
     expect(result.payload).toEqual({ error: 'ปักหมุดได้สูงสุด 100 รายการ' });
+  });
+});
+
+// SmartBiz: AI / staff mode (custom/docs/specs/mobile-chat-parity.md §3.3).
+describe('setAiMode', () => {
+  const run = (payload: { conversationId: number; mode: 'ai' | 'staff' }) =>
+    conversationActions.setAiMode(payload)(jest.fn(), () => ({}), undefined);
+
+  it('returns the mode the server answered with', async () => {
+    (ConversationService.setAiMode as jest.Mock).mockResolvedValueOnce({
+      aiMode: 'staff',
+      status: 'open',
+    });
+    const result = await run({ conversationId: 4, mode: 'staff' });
+
+    expect(ConversationService.setAiMode).toHaveBeenCalledWith(4, 'staff');
+    expect(result.payload).toEqual({ conversationId: 4, aiMode: 'staff', status: 'open' });
+  });
+
+  it('returns the server message when the AI cannot take the chat', async () => {
+    (ConversationService.setAiMode as jest.Mock).mockRejectedValueOnce({
+      response: { data: { error: 'AI ยังตอบแชทนี้ไม่ได้' } },
+    });
+    const result = await run({ conversationId: 4, mode: 'ai' });
+
+    expect(result.type).toBe('conversations/setAiMode/rejected');
+    expect(result.payload).toEqual({ error: 'AI ยังตอบแชทนี้ไม่ได้' });
   });
 });
