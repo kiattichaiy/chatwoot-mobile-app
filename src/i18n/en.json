@@ -108,6 +108,10 @@
       "SHOW_TEXT": "Show text in image",
       "HIDE_TEXT": "Hide text in image"
     },
+    "AUTO_TRANSLATE": {
+      "WAITING": "Translating…",
+      "ERROR": "Could not auto-translate messages"
+    },
     "PINS": {
       "TITLE": "Pin",
       "ME": "Pin for me",

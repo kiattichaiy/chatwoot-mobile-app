@@ -29,6 +29,7 @@ import macroSlice from '@/store/macro/macroSlice';
 import searchSlice from '@/store/search/searchSlice';
 import copilotSlice from '@/store/copilot/copilotSlice';
 import callSlice from '@/store/call/callSlice';
+import autoTranslateSlice from '@/store/auto-translate/autoTranslateSlice';
 
 export const appReducer = combineReducers({
   auth: authSlice,
@@ -59,4 +60,6 @@ export const appReducer = combineReducers({
   search: searchSlice,
   copilot: copilotSlice,
   calls: callSlice,
+  // SmartBiz: session only (not persisted, see store/index.ts).
+  autoTranslate: autoTranslateSlice,
 });

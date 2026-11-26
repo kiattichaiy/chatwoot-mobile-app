@@ -40,6 +40,7 @@ import { PaymentRequestSheet } from './components/payments/PaymentRequestSheet';
 import { ProductPickerSheet } from './components/catalog/ProductPickerSheet';
 import { OrdersSheet } from './components/orders/OrdersSheet';
 import { LineStickerSheet } from './components/line/LineStickerSheet';
+import { useAutoTranslate } from '@/store/auto-translate/useAutoTranslate';
 import { macroActions } from '@/store/macro/macroActions';
 import { useIsInDetailPane, useSplitView } from '@/navigation/split/SplitViewContext';
 import { IOS_DESIGN, useIsSplitLayout, useSideTabBarLayout } from '@/utils';
@@ -50,6 +51,8 @@ import { PaneErrorState } from './PaneErrorState';
 
 export const ChatWindow = (props: ChatScreenProps) => {
   const tailwind = useTailwind();
+  // SmartBiz: auto-translate customer messages (mobile-chat-parity.md §3.7).
+  useAutoTranslate(props.route.params.conversationId);
   return (
     <Animated.View style={tailwind.style('flex-1')}>
       <MessagesListContainer />

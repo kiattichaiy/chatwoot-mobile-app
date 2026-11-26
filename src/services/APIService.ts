@@ -11,15 +11,7 @@ import { Platform } from 'react-native';
 import { getStore } from '@/store/storeAccessor';
 import I18n from '@/i18n';
 import { showToast } from '@/utils/toastUtils';
-
-const nonAccountRoutes = [
-  'profile',
-  'profile/availability',
-  'notification_subscriptions',
-  'profile/set_active_account',
-  'profile/work_preferences',
-  'profile/push_test',
-];
+import { scopedUrl } from './accountUrl';
 
 // True when a request was made for an account other than the one now active (e.g. it was
 // in flight when the user switched accounts), so its response/error should be ignored.
@@ -94,11 +86,7 @@ class APIService {
         config.baseURL = state.settings?.installationUrl;
         const accountId =
           (config as AccountScopedRequestConfig).accountId ?? state.auth.user?.account_id;
-        if (accountId && config.url && !nonAccountRoutes.includes(config.url)) {
-          config.url = `api/v1/accounts/${accountId}/${config.url}`;
-        } else if (nonAccountRoutes.includes(config.url || '')) {
-          config.url = `api/v1/${config.url}`;
-        }
+        config.url = scopedUrl(config.url, accountId);
         return {
           ...config,
           headers: {
