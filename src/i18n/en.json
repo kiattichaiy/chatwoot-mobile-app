@@ -103,6 +103,11 @@
       "GROUP_BANNER": "Written in a LINE group · your answer goes to the customer's private chat",
       "ROOM_BANNER": "Written in a LINE multi-person chat · your answer goes to the customer's private chat"
     },
+    "IMAGE_READING": {
+      "CAPTION": "AI: %{text}",
+      "SHOW_TEXT": "Show text in image",
+      "HIDE_TEXT": "Hide text in image"
+    },
     "PINS": {
       "TITLE": "Pin",
       "ME": "Pin for me",
