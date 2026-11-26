@@ -15,6 +15,8 @@ jest.mock('../conversationService', () => ({
   ConversationService: {
     retryMessage: jest.fn(),
     sendMessage: jest.fn(),
+    pinConversation: jest.fn(),
+    unpinConversation: jest.fn(),
   },
 }));
 
@@ -121,5 +123,59 @@ describe('conversationActions.retryMessage', () => {
         meta: { error: 'Network unreachable' },
       }),
     );
+  });
+});
+
+// SmartBiz: pins (custom/docs/specs/mobile-chat-parity.md §3.2).
+describe('togglePin', () => {
+  const run = async (payload: {
+    conversationId: number;
+    scope: 'me' | 'team';
+    pinned: boolean;
+  }) => {
+    const dispatch = jest.fn();
+    const result = await conversationActions.togglePin(payload)(dispatch, () => ({}), undefined);
+    return { dispatch, result };
+  };
+  const pinsSet = (dispatch: jest.Mock) =>
+    dispatch.mock.calls
+      .map(([action]) => action)
+      .filter(action => action?.type === 'conversations/togglePin/fulfilled')
+      .map(action => action.payload);
+
+  it('pins for me and shows it at once', async () => {
+    (ConversationService.pinConversation as jest.Mock).mockResolvedValueOnce({
+      teamPin: null,
+      myPin: { pinnedAt: 5 },
+    });
+    const { dispatch } = await run({ conversationId: 4, scope: 'me', pinned: true });
+
+    expect(ConversationService.pinConversation).toHaveBeenCalledWith(4, 'me');
+    expect(pinsSet(dispatch)).toEqual([
+      { conversationId: 4, teamPin: null, myPin: { pinnedAt: 5 } },
+    ]);
+  });
+
+  it('removes a team pin', async () => {
+    (ConversationService.unpinConversation as jest.Mock).mockResolvedValueOnce({
+      teamPin: null,
+      myPin: { pinnedAt: 5 },
+    });
+    const { dispatch } = await run({ conversationId: 4, scope: 'team', pinned: false });
+
+    expect(ConversationService.unpinConversation).toHaveBeenCalledWith(4, 'team');
+    expect(pinsSet(dispatch)).toEqual([
+      { conversationId: 4, teamPin: null, myPin: { pinnedAt: 5 } },
+    ]);
+  });
+
+  it('returns the server message when the pin is refused', async () => {
+    (ConversationService.pinConversation as jest.Mock).mockRejectedValueOnce({
+      response: { data: { error: 'ปักหมุดได้สูงสุด 100 รายการ' } },
+    });
+    const { dispatch, result } = await run({ conversationId: 4, scope: 'team', pinned: true });
+
+    expect(pinsSet(dispatch)).toEqual([]);
+    expect(result.payload).toEqual({ error: 'ปักหมุดได้สูงสุด 100 รายการ' });
   });
 });

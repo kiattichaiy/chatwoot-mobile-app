@@ -25,6 +25,7 @@ import { LastActivityTime } from './LastActivityTime';
 import { SLA } from '@/types/common/SLA';
 import { Inbox } from '@/types/Inbox';
 import { TypingMessage } from './TypingMessage';
+import { PinMark } from './PinMark';
 import { IOS_LIST_TEXT, useIOSListText } from '@/utils';
 
 type ConversationDetailSubCellProps = Pick<
@@ -48,6 +49,8 @@ type ConversationDetailSubCellProps = Pick<
   additionalAttributes?: ConversationAdditionalAttributes;
   allLabels: Label[];
   typingText?: string;
+  teamPin?: Conversation['teamPin'];
+  myPin?: Conversation['myPin'];
 };
 
 const checkIfPropsAreSame = (
@@ -78,6 +81,8 @@ export const ConversationItemDetail = memo((props: ConversationDetailSubCellProp
     additionalAttributes,
     allLabels,
     typingText,
+    teamPin,
+    myPin,
   } = props;
 
   const [shouldShowSLA, setShouldShowSLA] = useState(true);
@@ -124,6 +129,7 @@ export const ConversationItemDetail = memo((props: ConversationDetailSubCellProp
           <NativeView style={tailwind.style('flex-shrink-0')}>
             <ConversationId id={conversationId} />
           </NativeView>
+          <PinMark teamPin={teamPin} myPin={myPin} />
         </AnimatedNativeView>
         <AnimatedNativeView
           style={tailwind.style('flex flex-row flex-shrink-0 items-center gap-2')}>

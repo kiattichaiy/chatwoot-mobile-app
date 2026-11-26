@@ -8,6 +8,7 @@ import type { Conversation } from '@/types';
 import { MESSAGE_TYPES } from '@/constants';
 import { inboxAdapter } from '@/store/inbox/inboxSlice';
 import { inboxIdsForFilter } from '@/utils/channelFilter';
+import { pinRank } from '@/utils/pins';
 
 // SmartBiz: inboxes for the channel filter; a state without inboxes (tests, first launch) has none.
 const inboxSelectors = inboxAdapter.getSelectors();
@@ -97,9 +98,11 @@ export const getFilteredConversations = createDraftSafeSelector(
 
     // Ids can outlive their record, so entries without one are dropped before
     // sorting. The copy keeps the sort off the memoized input array.
+    // SmartBiz: pinned chats stay on top (src/utils/pins.ts), each group in the chosen sort.
+    const compareChosen = comparator[sortType as keyof SortComparator];
     const sortedConversations = [...conversations]
       .filter(Boolean)
-      .sort(comparator[sortType as keyof SortComparator]);
+      .sort((a, b) => pinRank(a) - pinRank(b) || compareChosen(a, b));
 
     if (assigneeType === 'me') {
       return sortedConversations.filter(conversation => {

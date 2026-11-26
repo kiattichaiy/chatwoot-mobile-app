@@ -41,6 +41,7 @@ import {
   transformConversationMeta,
 } from '@/utils/camelCaseKeys';
 import type { AxiosRequestConfig } from 'axios';
+import { pinsFromReply, type PinScope, type PinsBody, type PinsReply } from '@/utils/pins';
 
 export class ConversationService {
   static async getConversations(payload: ConversationPayload): Promise<ConversationListResponse> {
@@ -53,6 +54,8 @@ export class ConversationService {
       status: status,
       page: page,
       sort_by: sortBy,
+      // SmartBiz: pinned chats first (custom/docs/specs/conversation-pins.md); older servers ignore it.
+      pinned_first: true,
     };
     const response = await apiService.get<ConversationListAPIResponse>('conversations', {
       params,
@@ -124,6 +127,21 @@ export class ConversationService {
       `conversations/${conversationId}/messages/${messageId}/retry`,
     );
     return response.data;
+  }
+
+  // SmartBiz: pins (custom/docs/specs/conversation-pins.md "API").
+  static async pinConversation(conversationId: number, scope: PinScope): Promise<PinsReply> {
+    const response = await apiService.post<PinsBody>(`conversations/${conversationId}/pin`, {
+      scope,
+    });
+    return pinsFromReply(response.data);
+  }
+
+  static async unpinConversation(conversationId: number, scope: PinScope): Promise<PinsReply> {
+    const response = await apiService.delete<PinsBody>(`conversations/${conversationId}/pin`, {
+      params: { scope },
+    });
+    return pinsFromReply(response.data);
   }
 
   static async toggleConversationStatus({

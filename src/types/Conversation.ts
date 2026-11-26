@@ -5,7 +5,14 @@ import { Contact } from './Contact';
 import { Message } from './Message';
 import { Team } from './Team';
 
+// SmartBiz: pins from the server (custom/docs/specs/conversation-pins.md "Conversation JSON").
+export type ConversationTeamPin = { pinnedBy: { id: number; name: string }; pinnedAt: number };
+export type ConversationMyPin = { pinnedAt: number };
+
 export interface Conversation {
+  // SmartBiz: absent on servers older than SmartBiz Web 1.23.0.
+  teamPin?: ConversationTeamPin | null;
+  myPin?: ConversationMyPin | null;
   accountId: number;
   additionalAttributes: ConversationAdditionalAttributes;
   agentLastSeenAt: UnixTimestamp;

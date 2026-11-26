@@ -89,6 +89,8 @@ export const ConversationItemContainer = memo((props: ConversationItemContainerP
     waitingSince,
     status,
     additionalAttributes,
+    teamPin,
+    myPin,
   } = conversationItem;
 
   // Hooks
@@ -173,6 +175,8 @@ export const ConversationItemContainer = memo((props: ConversationItemContainerP
     additionalAttributes,
     allLabels,
     typingText: typingText as string | undefined,
+    teamPin,
+    myPin,
   };
 
   return (

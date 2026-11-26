@@ -87,6 +87,12 @@
   },
   "CONVERSATION": {
     "SELECT_ACTION": "Select action",
+    "PINS": {
+      "TITLE": "Pin",
+      "ME": "Pin for me",
+      "TEAM": "Pin for the team",
+      "ERROR": "Could not change the pin"
+    },
     "HEADER": {
       "TITLE": "Conversations",
       "CLEAR_FILTER": "Clear",

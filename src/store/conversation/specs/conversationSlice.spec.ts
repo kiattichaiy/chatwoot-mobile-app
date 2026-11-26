@@ -1,4 +1,8 @@
-import conversationReducer, { addConversation, updateConversation } from '../conversationSlice';
+import conversationReducer, {
+  addConversation,
+  setConversationPins,
+  updateConversation,
+} from '../conversationSlice';
 import type { Message } from '@/types/Message';
 import { conversation } from './conversationMockData';
 import { conversationActions } from '../conversationActions';
@@ -292,5 +296,48 @@ describe('fetchPreviousMessages first load', () => {
     );
 
     expect(messages.map(m => m.content)).toEqual(['ended']);
+  });
+});
+
+// SmartBiz: pins (custom/docs/specs/mobile-chat-parity.md §3.2).
+describe('setConversationPins', () => {
+  it('sets the given pins and leaves the others', () => {
+    let state = conversationReducer(
+      undefined,
+      addConversation({ ...conversation, id: 9, myPin: { pinnedAt: 1 }, teamPin: null }),
+    );
+    const teamPin = { pinnedBy: { id: 2, name: 'cs' }, pinnedAt: 3 };
+
+    state = conversationReducer(state, setConversationPins({ conversationId: 9, teamPin }));
+
+    expect(state.entities[9]?.teamPin).toEqual(teamPin);
+    expect(state.entities[9]?.myPin).toEqual({ pinnedAt: 1 });
+  });
+
+  it('ignores a conversation that is not loaded', () => {
+    const state = conversationReducer(
+      undefined,
+      setConversationPins({ conversationId: 1, myPin: null }),
+    );
+    expect(state.entities[1]).toBeUndefined();
+  });
+
+  it('applies the result of a pin switch', () => {
+    let state = conversationReducer(
+      undefined,
+      addConversation({ ...conversation, id: 9, myPin: null }),
+    );
+    const update = { conversationId: 9, myPin: { pinnedAt: 4 } };
+
+    state = conversationReducer(
+      state,
+      conversationActions.togglePin.fulfilled(update, 'req', {
+        conversationId: 9,
+        scope: 'me',
+        pinned: true,
+      }),
+    );
+
+    expect(state.entities[9]?.myPin).toEqual({ pinnedAt: 4 });
   });
 });

@@ -38,6 +38,7 @@ import {
   hasMessageFailedWithExternalError,
 } from '@/utils/messageUtils';
 import { transformMessage } from '@/utils/camelCaseKeys';
+import type { PinScope, PinUpdate } from '@/utils/pins';
 import { Platform } from 'react-native';
 
 const getSendMessageContentType = (file?: SendMessagePayload['file']) => {
@@ -342,6 +343,22 @@ export const conversationActions = {
       if (!response) {
         throw error;
       }
+      return rejectWithValue(response.data);
+    }
+  }),
+  // SmartBiz: pins (custom/docs/specs/mobile-chat-parity.md §3.2); the list shows the server's reply.
+  togglePin: createAsyncThunk<
+    PinUpdate,
+    { conversationId: number; scope: PinScope; pinned: boolean }
+  >('conversations/togglePin', async ({ conversationId, scope, pinned }, { rejectWithValue }) => {
+    try {
+      const pins = pinned
+        ? await ConversationService.pinConversation(conversationId, scope)
+        : await ConversationService.unpinConversation(conversationId, scope);
+      return { conversationId, ...pins };
+    } catch (error) {
+      const { response } = error as AxiosError<ApiErrorResponse>;
+      if (!response) throw error;
       return rejectWithValue(response.data);
     }
   }),

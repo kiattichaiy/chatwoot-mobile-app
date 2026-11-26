@@ -1,4 +1,4 @@
-import { createSlice, createEntityAdapter } from '@reduxjs/toolkit';
+import { createSlice, createEntityAdapter, type PayloadAction } from '@reduxjs/toolkit';
 import { Conversation } from '@/types/Conversation';
 import { conversationActions } from './conversationActions';
 import { findPendingMessageIndex } from '@/utils/conversationUtils';
@@ -6,6 +6,7 @@ import { findPendingMessageIndex } from '@/utils/conversationUtils';
 import { CONTENT_TYPES, MESSAGE_TYPES } from '@/constants';
 import { Message } from '@/types/Message';
 import { PendingMessage } from './conversationTypes';
+import type { PinUpdate } from '@/utils/pins';
 
 export interface ConversationState {
   meta: {
@@ -114,6 +115,12 @@ const preserveLocalStatus = (
   };
 };
 
+// SmartBiz: pins changed here or by someone else (conversation.pin_updated).
+const applyPins = (state: typeof initialState, { conversationId, ...pins }: PinUpdate) => {
+  if (!state.entities[conversationId]) return;
+  conversationAdapter.updateOne(state, { id: conversationId, changes: pins });
+};
+
 const conversationSlice = createSlice({
   name: 'conversation',
   initialState,
@@ -144,6 +151,8 @@ const conversationSlice = createSlice({
         conversationAdapter.addOne(state, conversation);
       }
     },
+    setConversationPins: (state, action: PayloadAction<PinUpdate>) =>
+      applyPins(state, action.payload),
     addOrUpdateMessage: (state, action) => {
       const message = action.payload as PendingMessage | Message;
 
@@ -340,6 +349,9 @@ const conversationSlice = createSlice({
         conversation.unreadCount = unreadCount;
         conversation.agentLastSeenAt = agentLastSeenAt;
       })
+      .addCase(conversationActions.togglePin.fulfilled, (state, { payload }) => {
+        applyPins(state, payload);
+      })
       .addCase(conversationActions.translateMessage.fulfilled, (state, action) => {
         const { conversationId, messageId, targetLanguage, content } = action.payload;
         if (!content) {
@@ -375,6 +387,7 @@ export const {
   updateConversationLastActivity,
   addOrUpdateMessage,
   addConversation,
+  setConversationPins,
 } = conversationSlice.actions;
 
 export default conversationSlice.reducer;

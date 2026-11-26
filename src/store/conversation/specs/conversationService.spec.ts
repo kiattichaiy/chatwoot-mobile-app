@@ -43,6 +43,7 @@ describe('ConversationService', () => {
         status: 'open',
         page: 1,
         sort_by: 'latest',
+        pinned_first: true,
       },
     });
     expect(result).toEqual({
@@ -64,6 +65,30 @@ describe('ConversationService', () => {
     });
 
     expect((apiService.get as jest.Mock).mock.calls.at(-1)[1].params.inbox_id).toEqual([1, 3]);
+  });
+
+  // SmartBiz: pins (custom/docs/specs/conversation-pins.md "API").
+  it('pins and unpins a conversation for me or the team', async () => {
+    (apiService.post as jest.Mock).mockResolvedValueOnce({
+      data: { team_pin: null, my_pin: { pinned_at: 5 } },
+    });
+    (apiService.delete as jest.Mock).mockResolvedValueOnce({
+      data: { team_pin: null, my_pin: null },
+    });
+
+    expect(await ConversationService.pinConversation(7, 'me')).toEqual({
+      teamPin: null,
+      myPin: { pinnedAt: 5 },
+    });
+    expect(await ConversationService.unpinConversation(7, 'team')).toEqual({
+      teamPin: null,
+      myPin: null,
+    });
+
+    expect(apiService.post).toHaveBeenCalledWith('conversations/7/pin', { scope: 'me' });
+    expect(apiService.delete).toHaveBeenCalledWith('conversations/7/pin', {
+      params: { scope: 'team' },
+    });
   });
 
   it('should fetch conversation', async () => {

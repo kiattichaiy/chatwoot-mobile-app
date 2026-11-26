@@ -3,7 +3,9 @@ import {
   updateConversationLastActivity,
   addConversation,
   addOrUpdateMessage,
+  setConversationPins,
 } from '@/store/conversation/conversationSlice';
+import { pinUpdateFromEvent } from '@/utils/pins';
 import { addContact, updateContact, updateContactsPresence } from '@/store/contact/contactSlice';
 import { setTypingUsers, removeTypingUser } from '@/store/conversation/conversationTypingSlice';
 import BaseActionCableConnector from './baseActionCableConnector';
@@ -85,6 +87,8 @@ class ActionCableConnector extends BaseActionCableConnector {
       'conversation.read': this.onConversationRead,
       'assignee.changed': this.onAssigneeChanged,
       'conversation.updated': this.onConversationUpdated,
+      // SmartBiz: team pins set on the web or another phone (mobile-chat-parity.md §3.2).
+      'conversation.pin_updated': this.onPinUpdated,
       'conversation.typing_on': this.onTypingOn,
       'conversation.typing_off': this.onTypingOff,
       'contact.updated': this.onContactUpdate,
@@ -149,6 +153,10 @@ class ActionCableConnector extends BaseActionCableConnector {
     store.dispatch(updateConversation(conversation));
     store.dispatch(addContact(conversation));
     this.syncCallVisibility(conversation);
+  };
+
+  onPinUpdated = (data: { id: number; team_pin?: object | null }) => {
+    store.dispatch(setConversationPins(pinUpdateFromEvent(data)));
   };
 
   onAssigneeChanged = (data: Conversation) => {
