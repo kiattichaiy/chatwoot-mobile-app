@@ -33,7 +33,8 @@ export const ChannelChips = () => {
 
   const choose = (channel: ChannelFilter) => {
     haptic?.();
-    dispatch(replaceFilters(chooseChannel(filters, channel, inboxes)));
+    const next = chooseChannel(filters, channel, inboxes);
+    if (next !== filters) dispatch(replaceFilters(next));
   };
 
   return (

@@ -76,8 +76,9 @@ export const normalizeChannelFilters = (filters: FilterState, inboxes: Inbox[]):
   return { ...filters, channel: nextChannel, inbox_id: inboxKept ? filters.inbox_id : '0' };
 };
 
+// Choosing the channel already selected keeps the same filters, so the list is not cleared and reloaded.
 export const chooseChannel = (filters: FilterState, channel: ChannelFilter, inboxes: Inbox[]) =>
-  normalizeChannelFilters({ ...filters, channel }, inboxes);
+  normalizeChannelFilters(filters.channel === channel ? filters : { ...filters, channel }, inboxes);
 
 /** How many filters differ from the defaults; filters saved by 1.10.0 have no channel (= all). */
 export const filtersAppliedCount = (filters: FilterState) =>

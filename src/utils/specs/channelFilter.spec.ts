@@ -88,6 +88,13 @@ describe('channelFilter', () => {
     expect(chooseChannel(picked, 'all', inboxes)).toEqual({ ...picked, channel: 'all' });
   });
 
+  it('keeps the same filters when the chosen channel is already selected, so the list is not reloaded', () => {
+    const onLine = { ...defaultFilterState, channel: 'line', inbox_id: '1' };
+    expect(chooseChannel(onLine, 'line', inboxes)).toBe(onLine);
+    const onAll = { ...defaultFilterState, channel: 'all', inbox_id: '3' };
+    expect(chooseChannel(onAll, 'all', inboxes)).toBe(onAll);
+  });
+
   it('counts applied filters, a missing channel counting as all', () => {
     const saved = { assignee_type: 'me', status: 'open', sort_by: 'latest', inbox_id: '0' };
     expect(filtersAppliedCount(saved as typeof defaultFilterState)).toBe(0);
